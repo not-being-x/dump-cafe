@@ -114,15 +114,12 @@ export const DECOR = [
   ...enBandesPleineLargeur(TABLE),
 ];
 
-const CADRE_DU_LAPTOP = { x: 91, y: 94, largeur: 54, hauteur: 44 };
+const CADRE_DU_LAPTOP = { x: 91, y: 96, largeur: 54, hauteur: 42 };
 // La dalle, relative au cadre du laptop ; DALLE_DU_LAPTOP_DANS_LA_SCENE sert à la lueur de l'écran sur la table.
-const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 27 };
+const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 28 };
 export const DALLE_DU_LAPTOP_DANS_LA_SCENE = {
   ...DALLE_DU_LAPTOP, x: CADRE_DU_LAPTOP.x + DALLE_DU_LAPTOP.x, y: CADRE_DU_LAPTOP.y + DALLE_DU_LAPTOP.y,
 };
-
-// Clavier du laptop : 8 rangées qui s'élargissent vers l'avant (relatives au cadre du laptop).
-const CLAVIER_DU_LAPTOP = trapezeEnRangees({ cx: 26, y: 34, hauteur: 8, demiLargeurHaut: 23, demiLargeurBas: 26, couleur: 'encre' });
 
 // Les formes d'un objet sont placées relativement au coin haut gauche de son cadre.
 export const OBJETS = [
@@ -172,13 +169,14 @@ export const OBJETS = [
   {
     id: 'laptop',
     libelle: 'Ordinateur portable',
-    // Dalle proche du 16:10. L'écran passe franchement devant le bas de la fenêtre (6 px) : pas de contact pile avec le rebord.
+    // Vu de face, à hauteur de table comme les autres objets : l'écran droit, la charnière, puis la base presque
+    // par la tranche (on ne voit pas le clavier). L'écran passe franchement devant le bas de la fenêtre (4 px).
     ...CADRE_DU_LAPTOP,
     formes: [
-      // Capot et clavier en encre : plus sombres que le mur ardoise, ils s'en détachent.
+      // Capot en encre : plus sombre que le mur ardoise, il s'en détache. Bordure du bas plus épaisse, comme un vrai écran.
       { x: 5, y: 0, largeur: 44, hauteur: 1, couleur: 'encre' },
-      { x: 4, y: 1, largeur: 46, hauteur: 31, couleur: 'encre' },
-      { x: 5, y: 32, largeur: 44, hauteur: 1, couleur: 'encre' },
+      { x: 4, y: 1, largeur: 46, hauteur: 32, couleur: 'encre' },
+      { x: 5, y: 33, largeur: 44, hauteur: 1, couleur: 'encre' },
       { x: 26, y: 1, largeur: 1, hauteur: 1, couleur: 'ardoise' },
       { ...DALLE_DU_LAPTOP, couleur: 'bleu-acier' },
       { x: 9, y: 5, largeur: 16, hauteur: 1, couleur: 'menthe' },
@@ -189,19 +187,19 @@ export const OBJETS = [
       { x: 11, y: 20, largeur: 18, hauteur: 1, couleur: 'sarcelle' },
       { x: 9, y: 23, largeur: 7, hauteur: 1, couleur: 'menthe' },
       { x: 17, y: 22, largeur: 1, hauteur: 2, couleur: 'ambre' },
-      { x: 49, y: 1, largeur: 1, hauteur: 31, couleur: 'orange' },
-      { x: 5, y: 33, largeur: 44, hauteur: 1, couleur: 'ardoise' },
-      // Clavier vu en légère perspective : il s'élargit vers l'avant ; son bord droit, côté lampe, est éclairé.
-      ...CLAVIER_DU_LAPTOP,
-      ...CLAVIER_DU_LAPTOP.map(({ x, y, largeur }) => ({ x: x + largeur - 1, y, largeur: 1, hauteur: 1, couleur: 'orange' })),
-      { x: 8, y: 35, largeur: 37, hauteur: 1, couleur: 'prune' },
-      // L'écran éclaire le haut du clavier d'une lueur bleutée.
-      { x: 7, y: 34, largeur: 40, hauteur: 3, couleur: 'bleu-acier', motif: 'quart' },
-      { x: 7, y: 37, largeur: 39, hauteur: 1, couleur: 'prune' },
-      { x: 21, y: 40, largeur: 11, hauteur: 1, couleur: 'ardoise' },
-      { x: 0, y: 42, largeur: 53, hauteur: 1, couleur: 'vieux-rose' },
-      { x: 48, y: 42, largeur: 5, hauteur: 1, couleur: 'bois' },
-      { x: 1, y: 43, largeur: 51, hauteur: 1, couleur: 'encre' },
+      // Côté lampe (à droite), le bord du capot est éclairé.
+      { x: 49, y: 1, largeur: 1, hauteur: 32, couleur: 'orange' },
+      // Charnière dans l'ombre, puis le dessus de la base vu par la tranche, à peine éclairé par l'écran.
+      { x: 10, y: 34, largeur: 34, hauteur: 1, couleur: 'ardoise' },
+      { x: 1, y: 35, largeur: 52, hauteur: 1, couleur: 'prune' },
+      { x: 12, y: 35, largeur: 30, hauteur: 1, couleur: 'bleu-acier', motif: 'damier' },
+      // Face avant de la base, plus large que l'écran : elle est devant lui. Encoche d'ouverture au milieu.
+      { x: 0, y: 36, largeur: 54, hauteur: 5, couleur: 'encre' },
+      { x: 53, y: 36, largeur: 1, hauteur: 5, couleur: 'orange' },
+      { x: 22, y: 36, largeur: 10, hauteur: 1, couleur: 'ardoise' },
+      // Patins : la base repose sur le plateau sans le toucher sur toute sa largeur.
+      { x: 3, y: 41, largeur: 6, hauteur: 1, couleur: 'encre' },
+      { x: 45, y: 41, largeur: 6, hauteur: 1, couleur: 'encre' },
     ],
     etat: 'travaux',
   },
