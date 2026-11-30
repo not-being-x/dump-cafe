@@ -1,3 +1,5 @@
+import { couleur as valeurDeCouleur } from './palette.js';
+
 // Composition bureau, en pixels de la scène (320 × 180). Remplacée par les exports Aseprite au fil des sprites.
 export const LARGEUR_SCENE = 320;
 export const HAUTEUR_SCENE = 180;
@@ -17,6 +19,15 @@ function cadreAutourDe({ x, y, largeur, hauteur }, epaisseur, couleur) {
 
 const CADRE_DU_TABLEAU = { x: 226, y: 58, largeur: 80, hauteur: 52 };
 
+export const COULEUR_DU_MUR = 'prune';
+
+// La table traverse toute la scène : plateau, liseré, face.
+export const TABLE = [
+  { y: 138, hauteur: 5, couleur: 'bois' },
+  { y: 143, hauteur: 1, couleur: 'vieux-rose' },
+  { y: 144, hauteur: 36, couleur: 'ardoise' },
+];
+
 export const DECOR = [
   ...cadreAutourDe(FENETRE, EPAISSEUR_DU_CADRE, 'bois'),
   { x: 119, y: 15, largeur: 2, hauteur: 85, couleur: 'bois' },
@@ -35,9 +46,7 @@ export const DECOR = [
 
   ...cadreAutourDe(CADRE_DU_TABLEAU, 2, 'bois'),
 
-  { x: 0, y: 138, largeur: 320, hauteur: 5, couleur: 'bois' },
-  { x: 0, y: 143, largeur: 320, hauteur: 1, couleur: 'vieux-rose' },
-  { x: 0, y: 144, largeur: 320, hauteur: 36, couleur: 'ardoise' },
+  ...TABLE.map(({ y, hauteur, couleur }) => ({ x: 0, y, largeur: LARGEUR_SCENE, hauteur, couleur })),
 ];
 
 // Les formes d'un objet sont placées relativement au coin haut gauche de son cadre.
@@ -120,4 +129,19 @@ export function alignementDeLaBulle({ x }) {
 export function rectangleDeLaBulle(objet) {
   const x = alignementDeLaBulle(objet) === 'gauche' ? objet.x : objet.x + objet.largeur - BULLE.largeur;
   return { x, y: objet.y - BULLE.ecart - BULLE.hauteur, largeur: BULLE.largeur, hauteur: BULLE.hauteur };
+}
+
+// Autour de la scène, l'écran continue le café : le mur, puis la table sur toute la largeur.
+export const BANDES_DU_PROLONGEMENT = [{ y: 0, couleur: COULEUR_DU_MUR }, ...TABLE.map(({ y, couleur }) => ({ y, couleur }))];
+
+// Dégradé à arrêts nets, aligné sur la scène par --decalage-y et --echelle (posés par cadrerLaScene).
+export function degradeDuProlongement(bandes = BANDES_DU_PROLONGEMENT) {
+  const position = (y) => `calc(var(--decalage-y) + var(--echelle) * ${y}px)`;
+  const arrets = bandes.flatMap(({ couleur }, rang) => {
+    const suivante = bandes[rang + 1];
+    const debut = rang === 0 ? '0%' : position(bandes[rang].y);
+    const fin = suivante ? position(suivante.y) : '100%';
+    return [`${valeurDeCouleur(couleur)} ${debut}`, `${valeurDeCouleur(couleur)} ${fin}`];
+  });
+  return `linear-gradient(to bottom, ${arrets.join(', ')})`;
 }

@@ -7,11 +7,13 @@ paths:
 
 # La scène est le site
 
-Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md`, vision : `VISION.md`.
+Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `0004-decor-prolonge-jusqu-aux-bords.md`, vision : `VISION.md`.
 
 ## Principes
 
 - Une seule page, la scène plein écran. Pas de pages classiques, pas de sections, pas de menu HTML ajouté par-dessus.
+- Le café remplit tout l'écran : la scène reste au facteur entier, placée par des décalages entiers (`cadrerLaScene()`, `--decalage-x`, `--decalage-y`), et le décor se prolonge autour (`.prolongement`, `BANDES_DU_PROLONGEMENT`) : le mur, puis la table sur toute la largeur. Ne jamais recentrer la scène en CSS (`grid`, `translate(-50%)`) : les bandes ne tomberaient plus sur les mêmes pixels.
+- Un élément qui touche un bord de la scène doit se prolonger en bandes horizontales (comme la table) ; sinon il s'arrête avant le bord.
 - Toute fonctionnalité est un **objet du décor** qu'on clique : radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis.
 - Tout est placé dans le **repère 320 × 180** (pixels de la scène), jamais en pixels écran ni en pourcentages. Le conteneur est agrandi d'un facteur **entier** (`--echelle`, `src/scripts/scene/echelle.js`).
 - Les coordonnées d'un élément viennent de son export Aseprite (JSON) quand il existe ; en attendant, de `src/scene/disposition.js` (`FENETRE`, `DECOR`, `OBJETS`), seule source des positions. Jamais de coordonnée tapée dans un composant ou une feuille de style.

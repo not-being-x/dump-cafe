@@ -10,7 +10,7 @@ Tout ce qu'il faut savoir sur le café de nuit. La vision est dans [`VISION.md`]
 | Savoir ce qu'on fait, dans quel ordre | [conception/plan.md](conception/plan.md) puis [journal.md](journal.md) |
 | Savoir pourquoi un choix a été fait | [decisions/](decisions/) |
 | Publier une version, comprendre la CI et le déploiement | [decisions/0002](decisions/0002-versioning-ci-et-deploiement-alwaysdata.md) et [`CHANGELOG.md`](../CHANGELOG.md) |
-| Placer un élément dans la scène | [decisions/0003](decisions/0003-scene-au-repere-320x180.md) |
+| Placer un élément dans la scène | [decisions/0003](decisions/0003-scene-au-repere-320x180.md) et [0004](decisions/0004-decor-prolonge-jusqu-aux-bords.md) (décor prolongé jusqu'aux bords) |
 | Connaître la licence d'un son, d'une police, d'un asset | [credits.md](credits.md) |
 | Savoir ce qui n'est pas encore tranché | [questions-ouvertes.md](questions-ouvertes.md) |
 

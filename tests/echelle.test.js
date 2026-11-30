@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculerEchelle } from '../src/scripts/scene/echelle.js';
+import { calculerCadrage, calculerEchelle } from '../src/scripts/scene/echelle.js';
 
 describe('calculerEchelle', () => {
   it('prend le plus grand facteur entier qui tient dans la fenêtre', () => {
@@ -18,5 +18,16 @@ describe('calculerEchelle', () => {
 
   it('ne descend jamais sous 1', () => {
     expect(calculerEchelle(200, 100)).toBe(1);
+  });
+});
+
+describe('calculerCadrage', () => {
+  it('centre la scène avec des décalages entiers', () => {
+    expect(calculerCadrage(1866, 892)).toEqual({ echelle: 4, decalageX: 293, decalageY: 86 });
+    expect(calculerCadrage(1920, 1080)).toEqual({ echelle: 6, decalageX: 0, decalageY: 0 });
+  });
+
+  it('arrondit vers le bas un décalage impair', () => {
+    expect(calculerCadrage(1281, 723)).toEqual({ echelle: 4, decalageX: 0, decalageY: 1 });
   });
 });

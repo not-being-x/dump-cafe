@@ -7,8 +7,11 @@
   font-display: swap;
 }
 
+// Valeurs avant le script : scène centrée au facteur 1. cadrerLaScene() les remplace par des entiers.
 :root {
   --echelle: 1;
+  --decalage-x: calc(50vw - 160px);
+  --decalage-y: calc(50vh - 90px);
 }
 
 *,
@@ -22,21 +25,28 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: $nuit-profonde;
+  background: $mur;
 }
 
 body {
-  display: grid;
-  place-items: center;
   -webkit-font-smoothing: none;
+}
+
+// Autour de la scène, le café continue jusqu'aux bords de l'écran (mur, table).
+.prolongement {
+  position: fixed;
+  inset: 0;
 }
 
 // Le mur du café : le décor se pose dessus, le paysage n'apparaît que dans la vitre.
 .scene {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 320px;
   height: 180px;
-  transform: scale(var(--echelle));
+  transform: translate(var(--decalage-x), var(--decalage-y)) scale(var(--echelle));
+  transform-origin: 0 0;
   image-rendering: pixelated;
   background: $mur;
 }

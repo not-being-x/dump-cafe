@@ -2,12 +2,14 @@
 import Decor from './Decor.astro';
 import Exterieur from './Exterieur.astro';
 import Objet from './objets/Objet.astro';
-import { OBJETS, insetDeLaVitre } from '../scene/disposition.js';
+import { OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
 
 // Repère de la scène : 320 × 180. Chaque calque y place ses éléments en pixels de la scène.
 const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
+const prolongement = `background: ${degradeDuProlongement()};`;
 ---
 
+<div class="prolongement" style={prolongement} aria-hidden="true"></div>
 <main class="scene" aria-label="Un café de nuit, la pluie tombe derrière la fenêtre">
   <div class="calque calque--exterieur" style={decoupeDeLaVitre}>
     <Exterieur />
@@ -22,10 +24,10 @@ const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
 </main>
 
 <script>
-  import { appliquerEchelle } from '../scripts/scene/echelle.js';
+  import { cadrerLaScene } from '../scripts/scene/echelle.js';
   import { animerLaPluie } from '../scripts/scene/pluie.js';
 
-  appliquerEchelle();
+  cadrerLaScene();
   const canvasDeLaPluie = document.querySelector('.calque--pluie');
   if (canvasDeLaPluie instanceof HTMLCanvasElement) animerLaPluie(canvasDeLaPluie);
 </script>

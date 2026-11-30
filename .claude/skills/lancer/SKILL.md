@@ -19,7 +19,7 @@ npm ci        # active aussi le hook commit-msg (script prepare)
 npm run dev   # http://localhost:4321, rechargement à chaud
 ```
 
-- La scène occupe l'écran, centrée, agrandie d'un facteur entier (`--echelle` sur `<html>`) ; les bords nets.
+- Le café occupe tout l'écran : la scène au facteur entier (`--echelle` sur `<html>`), le mur et la table prolongés jusqu'aux bords ; aucune couture au bord de la scène.
 - Redimensionner la fenêtre : le facteur change par paliers (1920 × 1080 → 6, 1280 × 720 → 4).
 - `npm run dev` ne sert pas le PHP : voir la section 3.
 
@@ -67,6 +67,12 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 3. Tab : le focus parcourt radio, horloge, tableau, laptop, tasse, avec le même contour et la même bulle ; Entrée ne fait rien.
 4. Réglage système « Réduire les animations » : le contour ne scintille plus.
 5. Lecteur d'écran (VoiceOver, Cmd+F5) : chaque objet est annoncé comme un bouton désactivé, « Radio, fermé pour travaux ».
+
+### Tester le plein écran (décision 0004)
+
+1. Quelle que soit la taille de la fenêtre, plus aucune bande vide : le mur au-dessus et sur les côtés, la table (plateau bois, liseré, face ardoise) sur toute la largeur.
+2. Zoomer sur le bord de la scène au niveau de la table : aucune couture, le plateau continue au pixel près.
+3. Redimensionner la fenêtre (dont une taille impaire, ex. 1003 × 701) : la scène change de facteur par paliers, le prolongement suit, toujours sans couture. `getComputedStyle(document.documentElement).getPropertyValue('--decalage-x')` est un nombre entier de px.
 
 ### Tester la pluie (étape 3)
 

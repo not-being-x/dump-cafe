@@ -7,9 +7,22 @@ export function calculerEchelle(largeurFenetre, hauteurFenetre) {
   return Math.max(1, echelle);
 }
 
-export function appliquerEchelle(racine = document.documentElement) {
+// Décalages entiers : la scène et le décor prolongé autour tombent sur les mêmes pixels écran.
+export function calculerCadrage(largeurFenetre, hauteurFenetre) {
+  const echelle = calculerEchelle(largeurFenetre, hauteurFenetre);
+  return {
+    echelle,
+    decalageX: Math.floor((largeurFenetre - LARGEUR_SCENE * echelle) / 2),
+    decalageY: Math.floor((hauteurFenetre - HAUTEUR_SCENE * echelle) / 2),
+  };
+}
+
+export function cadrerLaScene(racine = document.documentElement) {
   const mettreAJour = () => {
-    racine.style.setProperty('--echelle', String(calculerEchelle(window.innerWidth, window.innerHeight)));
+    const { echelle, decalageX, decalageY } = calculerCadrage(window.innerWidth, window.innerHeight);
+    racine.style.setProperty('--echelle', String(echelle));
+    racine.style.setProperty('--decalage-x', `${decalageX}px`);
+    racine.style.setProperty('--decalage-y', `${decalageY}px`);
   };
   mettreAJour();
   window.addEventListener('resize', mettreAJour);

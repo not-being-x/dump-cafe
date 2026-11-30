@@ -1,14 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BANDES_DU_PROLONGEMENT,
+  COULEUR_DU_MUR,
   DECOR,
+  TABLE,
   FENETRE,
   HAUTEUR_SCENE,
   LARGEUR_SCENE,
   OBJETS,
   alignementDeLaBulle,
+  degradeDuProlongement,
   insetDeLaVitre,
   rectangleDeLaBulle,
 } from '../src/scene/disposition.js';
+import { readFileSync } from 'node:fs';
 import { PALETTE } from '../src/scene/palette.js';
 
 const estEntier = (r) => [r.x, r.y, r.largeur, r.hauteur].every(Number.isInteger);
@@ -66,5 +71,31 @@ describe('disposition bureau', () => {
       expect(estEntier(bulle)).toBe(true);
       expect(estDans(bulle, SCENE)).toBe(true);
     }
+  });
+});
+
+describe('prolongement du décor autour de la scène', () => {
+  it('reprend le mur puis chaque bande de la table', () => {
+    expect(BANDES_DU_PROLONGEMENT.map((b) => b.couleur)).toEqual([COULEUR_DU_MUR, ...TABLE.map((t) => t.couleur)]);
+  });
+
+  it('fait traverser toute la scène à la table, jusqu’en bas', () => {
+    const derniere = TABLE.at(-1);
+    expect(derniere.y + derniere.hauteur).toBe(HAUTEUR_SCENE);
+    TABLE.slice(1).forEach((bande, rang) => expect(bande.y).toBe(TABLE[rang].y + TABLE[rang].hauteur));
+  });
+
+  it('a le même mur en JS et en SCSS', () => {
+    const scss = readFileSync(new URL('../src/styles/_palette.scss', import.meta.url), 'utf8');
+    expect(scss).toMatch(new RegExp(`^\\$mur: \\$${COULEUR_DU_MUR};`, 'm'));
+  });
+
+  it('produit un dégradé à arrêts nets, aligné sur la scène', () => {
+    const degrade = degradeDuProlongement();
+    expect(degrade).toMatch(/^linear-gradient\(to bottom, /);
+    expect(degrade).toContain(`${PALETTE.prune} 0%`);
+    expect(degrade).toContain(`${PALETTE.prune} calc(var(--decalage-y) + var(--echelle) * 138px)`);
+    expect(degrade).toContain(`${PALETTE.bois} calc(var(--decalage-y) + var(--echelle) * 138px)`);
+    expect(degrade).toContain(`${PALETTE.ardoise} 100%`);
   });
 });

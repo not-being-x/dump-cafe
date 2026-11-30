@@ -2,6 +2,19 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Le café en plein écran
+
+**Fait**
+
+- Remarque de Romain : la scène ne prenait pas tout l'écran (×4 = 1280 × 720 dans une fenêtre de 1866 × 892). Choix : garder le facteur entier et prolonger le décor (décision [0004](decisions/0004-decor-prolonge-jusqu-aux-bords.md)).
+- `calculerCadrage()` / `cadrerLaScene()` (`src/scripts/scene/echelle.js`) : facteur entier et décalages entiers (`--decalage-x`, `--decalage-y`) ; la scène est placée par `translate` puis `scale`, depuis le coin haut gauche.
+- `TABLE`, `COULEUR_DU_MUR`, `BANDES_DU_PROLONGEMENT`, `degradeDuProlongement()` (`src/scene/disposition.js`) : un dégradé à arrêts nets derrière la scène (`.prolongement`) continue le mur et la table jusqu'aux bords.
+- Vérifié : 49 tests, `validate` ; dans Chrome (1866 × 892) : écran entièrement rempli, scène en (293, 86), aucune couture au bord de la table.
+
+**Reste**
+
+- Romain : vérifier une fenêtre redimensionnée à une taille impaire (l'outil de Claude n'a pas pu redimensionner la fenêtre maximisée ; couvert par les tests).
+
 ## 30/11/2026 — Étape 3 : la pluie (niveau 1)
 
 **Fait**
