@@ -12,7 +12,7 @@ import {
   LARGEUR_SCENE,
   OBJETS,
   INDICATEUR_DE_VOLUME,
-  MENTION_DE_LA_PLUIE,
+  CREDITS_DE_LA_RADIO,
   NOTES_DE_LA_RADIO,
   alignementDeLaBulle,
   degradeDuProlongement,
@@ -221,11 +221,11 @@ describe('radio active', () => {
     expect(INDICATEUR_DE_VOLUME.x + INDICATEUR_DE_VOLUME.largeur).toBeLessThanOrEqual(horloge.x - 2);
   });
 
-  it('fait partir les notes au-dessus de la radio et ancre la mention dans la scène, sous l’étagère', () => {
+  it('fait partir les notes au-dessus de la radio et place les crédits dans la scène, sous l’étagère', () => {
     expect(NOTES_DE_LA_RADIO.y).toBeLessThan(radio.y);
     expect(NOTES_DE_LA_RADIO.x).toBeGreaterThanOrEqual(radio.x);
-    expect(MENTION_DE_LA_PLUIE.xDroit).toBeLessThanOrEqual(LARGEUR_SCENE - 2);
-    expect(MENTION_DE_LA_PLUIE.y).toBeGreaterThan(radio.y + radio.hauteur);
+    expect(CREDITS_DE_LA_RADIO.x).toBeGreaterThanOrEqual(0);
+    expect(CREDITS_DE_LA_RADIO.y).toBeGreaterThan(radio.y + radio.hauteur);
   });
 
 });

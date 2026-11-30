@@ -1,3 +1,5 @@
+import { jouePluie, joueMusique, stationSuivante } from './musique.js';
+
 export const NIVEAUX_DE_VOLUME = 5;
 export const NIVEAU_PAR_DEFAUT = 3;
 // Gain maximal modéré : la pluie accompagne, elle ne couvre pas.
@@ -7,13 +9,17 @@ function volumeValide(volume) {
   return Number.isInteger(volume) && volume >= 1 && volume <= NIVEAUX_DE_VOLUME ? volume : NIVEAU_PAR_DEFAUT;
 }
 
-// La radio ne s'allume jamais seule : seul le volume est retenu d'une visite à l'autre.
+// La radio ne s'allume jamais seule : seul le volume est retenu d'une visite à l'autre, la station repart éteinte.
 export function etatInitialDeLaRadio(volumeRetenu) {
-  return { allumee: false, volume: volumeValide(volumeRetenu) };
+  return { station: 'eteinte', volume: volumeValide(volumeRetenu) };
 }
 
-export function basculer(etat) {
-  return { ...etat, allumee: !etat.allumee };
+export function changerDeStation(etat) {
+  return { ...etat, station: stationSuivante(etat.station) };
+}
+
+export function estAllumee(etat) {
+  return etat.station !== 'eteinte';
 }
 
 export function monterLeVolume(etat) {
@@ -29,8 +35,16 @@ export function gainPourNiveau(niveau) {
   return GAIN_MAXIMAL * (niveau / NIVEAUX_DE_VOLUME) ** 2;
 }
 
-export function gainDeLaRadio(etat) {
-  return etat.allumee ? gainPourNiveau(etat.volume) : 0;
+// La pluie garde le même volume avec ou sans lofi (choix de Romain : à moitié, on ne l'entendait plus) ;
+// la musique est un peu plus présente que la pluie.
+const PART_DE_LA_MUSIQUE = 1.2;
+
+export function gainDeLaPluie(etat) {
+  return jouePluie(etat.station) ? gainPourNiveau(etat.volume) : 0;
+}
+
+export function gainDeLaMusique(etat) {
+  return joueMusique(etat.station) ? gainPourNiveau(etat.volume) * PART_DE_LA_MUSIQUE : 0;
 }
 
 function normaliser(echantillons) {

@@ -3,7 +3,8 @@ import {
   NIVEAUX_DE_VOLUME,
   NIVEAU_PAR_DEFAUT,
   baisserLeVolume,
-  basculer,
+  changerDeStation,
+  estAllumee,
   bruitBlanc,
   bruitBrun,
   bruitRose,
@@ -12,7 +13,8 @@ import {
   changerLeVolumeDe,
   paliersDeMolette,
   etatInitialDeLaRadio,
-  gainDeLaRadio,
+  gainDeLaMusique,
+  gainDeLaPluie,
   gainPourNiveau,
   monterLeVolume,
 } from '../src/scene/radio.js';
@@ -20,7 +22,7 @@ import { creerTirage } from '../src/scene/tirage.js';
 
 describe('état de la radio', () => {
   it('démarre éteinte, même avec un volume retenu (jamais d’autoplay)', () => {
-    expect(etatInitialDeLaRadio(4)).toEqual({ allumee: false, volume: 4 });
+    expect(etatInitialDeLaRadio(4)).toEqual({ station: 'eteinte', volume: 4 });
   });
 
   it('revient au volume par défaut si le volume retenu est invalide', () => {
@@ -29,10 +31,16 @@ describe('état de la radio', () => {
     }
   });
 
-  it('bascule entre allumée et éteinte', () => {
-    const etat = etatInitialDeLaRadio(3);
-    expect(basculer(etat).allumee).toBe(true);
-    expect(basculer(basculer(etat)).allumee).toBe(false);
+  it('passe d’une station à l’autre au clic : pluie, lofi, pluie + lofi, puis éteinte', () => {
+    let etat = etatInitialDeLaRadio(3);
+    const stations = [];
+    for (let clic = 0; clic < 4; clic += 1) {
+      etat = changerDeStation(etat);
+      stations.push(etat.station);
+    }
+    expect(stations).toEqual(['pluie', 'lofi', 'pluie-lofi', 'eteinte']);
+    expect(estAllumee({ station: 'lofi', volume: 3 })).toBe(true);
+    expect(estAllumee({ station: 'eteinte', volume: 3 })).toBe(false);
   });
 
   it('borne le volume de 1 à 5', () => {
@@ -43,12 +51,23 @@ describe('état de la radio', () => {
     expect(etat.volume).toBe(1);
   });
 
-  it('ne produit aucun son éteinte, et un gain qui croît avec le volume allumée', () => {
-    expect(gainDeLaRadio({ allumee: false, volume: 5 })).toBe(0);
-    const gains = [1, 2, 3, 4, 5].map((volume) => gainDeLaRadio({ allumee: true, volume }));
-    gains.slice(1).forEach((gain, rang) => expect(gain).toBeGreaterThan(gains[rang]));
+  it('ne produit aucun son éteinte, et des gains qui croissent avec le volume', () => {
+    expect(gainDeLaPluie({ station: 'eteinte', volume: 5 })).toBe(0);
+    expect(gainDeLaMusique({ station: 'eteinte', volume: 5 })).toBe(0);
+    for (const gain of [gainDeLaPluie, gainDeLaMusique]) {
+      const gains = [1, 2, 3, 4, 5].map((volume) => gain({ station: 'pluie-lofi', volume }));
+      gains.slice(1).forEach((valeur, rang) => expect(valeur).toBeGreaterThan(gains[rang]));
+    }
     expect(gainPourNiveau(NIVEAUX_DE_VOLUME)).toBeLessThanOrEqual(1);
   });
+
+  it('ne joue que ce que la station demande, sans baisser la pluie quand le lofi joue avec elle', () => {
+    expect(gainDeLaMusique({ station: 'pluie', volume: 3 })).toBe(0);
+    expect(gainDeLaPluie({ station: 'lofi', volume: 3 })).toBe(0);
+    expect(gainDeLaPluie({ station: 'pluie-lofi', volume: 3 })).toBe(gainDeLaPluie({ station: 'pluie', volume: 3 }));
+    expect(gainDeLaMusique({ station: 'lofi', volume: 3 })).toBeLessThanOrEqual(1);
+  });
+
 });
 
 describe('bruits de la pluie', () => {
@@ -107,9 +126,9 @@ describe('molette et indicateur', () => {
   });
 
   it('change le volume de plusieurs paliers, toujours borné', () => {
-    expect(changerLeVolumeDe({ allumee: true, volume: 3 }, 2).volume).toBe(5);
-    expect(changerLeVolumeDe({ allumee: true, volume: 3 }, 9).volume).toBe(5);
-    expect(changerLeVolumeDe({ allumee: true, volume: 3 }, -9).volume).toBe(1);
+    expect(changerLeVolumeDe({ station: 'pluie', volume: 3 }, 2).volume).toBe(5);
+    expect(changerLeVolumeDe({ station: 'pluie', volume: 3 }, 9).volume).toBe(5);
+    expect(changerLeVolumeDe({ station: 'pluie', volume: 3 }, -9).volume).toBe(1);
   });
 
   it('dessine 5 barres de plus en plus hautes, pleines jusqu’au volume', () => {

@@ -10,17 +10,18 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 | Question | Bloque |
 | --- | --- |
-| D'où viennent les pistes lofi (sources CC0 envisagées, combien de pistes) ? | É4b |
 | Durées du Pomodoro (25/5 classique, pause longue, réglables ?) et signal de fin (son, clignotement) ? | É5 |
 | URL du profil Mastodon pour `rel="me"` ? | É7 |
 | Compteur de cafés : que compte-t-il (clics sur la tasse, visites) et où le stocker (fichier plat hors racine web, ou pas de stockage) ? | É7 |
 | Nom du dossier du site sur alwaysdata (`DEPLOY_PATH`, ex. `~/www/dump-cafe`) et version PHP du site | É9 (déploiement) |
 | Quand passer à l'offre Plus pour brancher var-dump.dev ? | É9 |
 | Daily PHP (V3) : on le fait ? | après V1 |
-| La pluie enregistrée est en Ogg **Vorbis** (fichier Freesound, copié sans réencodage) : Safari ne la décode peut-être pas et jouerait alors la pluie générée de repli. Réencoder en Opus (ou fournir aussi un `.m4a`) ? À vérifier sur un Safari réel. | É9 (mise en ligne) |
+| La pluie enregistrée est en Ogg **Vorbis** (fichier Freesound, copié sans réencodage) : Safari ne la décode peut-être pas et jouerait alors la pluie générée de repli ; la musique est en Opus (`.opus`), que Safari pourrait aussi refuser (la station lofi s'arrête alors proprement). Fournir aussi des `.m4a` (AAC) ? À vérifier sur un Safari réel. | É9 (mise en ligne) |
 | Musique qui continue d'un Pomodoro à l'autre, ou coupée pendant les pauses ? | É5 |
 
 ## Tranchées
+
+- [x] 30/11/2026 — Musique : d'où, sous quelle licence ? CC0 ou CC BY avec crédit visible du morceau en cours (décision [0009](decisions/0009-musique-cc-by-avec-credit-visible.md)) ; 15 morceaux : Purrple Cat (City Nights), Marcelo Fernández (Coffee Jazz Lofi), HoliznaCC0 (Autumn, Families, Old Age). Free To Use écarté (licence maison incompatible).
 
 - [x] 30/11/2026 — Son de pluie : un enregistrement plutôt que la pluie générée ? Oui : « Rain on Windows, Interior, A » d'InspectorJ (Freesound, CC BY 4.0), mention visible au survol de la radio ; sons d'ambiance en CC0 ou CC BY avec mention, musique en CC0 seulement (décision [0008](decisions/0008-sons-d-ambiance-enregistres.md)).
 - [x] 30/11/2026 — Commande de la radio : la radio elle-même (clic, molette, flèches), sans panneau, indicateur en interface fine (décision [0007](decisions/0007-interface-fine-la-scene-reste-la-commande.md)).

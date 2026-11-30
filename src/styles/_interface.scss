@@ -4,18 +4,14 @@
 // fassent --echelle-interface pixels écran (deux fois plus fins que la scène), toujours un nombre entier.
 .interface-fine {
   position: absolute;
+  // Au-dessus des objets qui la suivent dans la page (horloge, tableau).
+  z-index: 2;
   margin: 0;
   transform: scale(calc(var(--echelle-interface) / var(--echelle)));
   transform-origin: 0 0;
   image-rendering: pixelated;
   pointer-events: none;
 
-  // Ancrée par son bord droit, d'une largeur entière fixée (--largeur) : jamais de translateX(-100%) sur une largeur
-  // de texte qui pourrait être fractionnaire.
-  &--a-droite {
-    width: var(--largeur);
-    transform: scale(calc(var(--echelle-interface) / var(--echelle))) translateX(calc(-1 * var(--largeur)));
-  }
 }
 
 .visuellement-cache {
@@ -52,7 +48,7 @@
   width: 20px;
   height: 24px;
 
-  .objet[data-objet='radio'][data-allumee='true'] ~ & {
+  .objet[data-objet='radio'][data-musique='true'] ~ & {
     display: block;
   }
 }
@@ -111,10 +107,10 @@
   }
 }
 
-// Mention d'attribution de la pluie (CC BY 4.0) : visible au survol et au focus de la radio ou de la mention.
-// Cachée par un découpage, pas par visibility : ses liens restent atteignables au clavier, et s'affichent alors.
-.radio__mention {
-  padding: 1px 3px 0;
+// Crédits de la radio (décisions 0008 et 0009) : station, pluie et morceau en cours, selon ce qui joue.
+// Ancrés à gauche : le texte change avec le morceau, la position reste sur des pixels entiers.
+// Cachés par un découpage, pas par visibility : leurs liens restent atteignables au clavier, et s'affichent alors.
+.radio__credits {
   background: $encre;
   color: $creme;
   font-family: 'Silkscreen', monospace;
@@ -128,6 +124,11 @@
     clip-path: inset(100%);
   }
 
+  &:not([data-station='pluie'], [data-station='pluie-lofi']) .radio__ligne--pluie,
+  &:not([data-station='lofi'], [data-station='pluie-lofi']) .radio__ligne--musique {
+    display: none;
+  }
+
   a {
     color: $ambre;
     text-decoration: none;
@@ -137,5 +138,15 @@
       outline: 1px solid $ambre;
       outline-offset: 0;
     }
+  }
+}
+
+.radio__ligne {
+  margin: 0;
+  padding: 0 3px;
+
+  &:first-child {
+    padding-top: 1px;
+    color: $vieux-rose;
   }
 }

@@ -10,7 +10,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 2 | Scène statique | Palette EQUPIX 15 (tranchée) ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; les cinq objets en « fermé pour travaux » (classe commune `.objet` : survol, focus, bulle) ; ville générée à graine fixe | — | fait |
 | 3 | Pluie | Pluie simple sur le canvas (niveau 1) : ~120 gouttes en biais, pause onglet caché, mouvement réduit | 0.2.0 | fait |
 | 4a | Radio : la pluie | La radio est la commande (clic, molette, flèches ; décision 0007), indicateur de volume et notes en interface fine ; vraie pluie enregistrée (InspectorJ, CC BY 4.0, mention au survol ; décision 0008), pluie générée en repli | — | fait |
-| 4b | Radio : le lofi | Lecteur de pistes lofi CC0 dans le panneau de la radio | — | en attente des sources |
+| 4b | Radio : le lofi | Stations au clic (pluie, lofi, pluie + lofi), 15 morceaux (Purrple Cat City Nights, Coffee Jazz Lofi, 3 HoliznaCC0) en Opus lus en flux, enchaînement aléatoire, morceau suivant (double-clic, N), crédits visibles du morceau en cours (décision 0009) | 0.3.0 | fait |
 | 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
 | 6 | Tasse et objets en travaux | Vapeur animée ; laptop et tableau noir « fermé pour travaux » au survol | — | à faire |
 | 7 | Petits bonus | `rel="me"` Mastodon, compteur de cafés (selon décision) | 0.4.0 | à faire |

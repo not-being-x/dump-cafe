@@ -1,6 +1,6 @@
 ---
 import Objet from './Objet.astro';
-import { INDICATEUR_DE_VOLUME, MENTION_DE_LA_PLUIE, NOTES_DE_LA_RADIO, OBJETS } from '../../scene/disposition.js';
+import { CREDITS_DE_LA_RADIO, INDICATEUR_DE_VOLUME, NOTES_DE_LA_RADIO, OBJETS } from '../../scene/disposition.js';
 import { NIVEAU_PAR_DEFAUT, barresDeVolume } from '../../scene/radio.js';
 
 const radio = OBJETS.find((objet) => objet.id === 'radio');
@@ -15,8 +15,11 @@ const NOTE = [
 ];
 ---
 
-<Objet objet={radio} interrupteur aidesDescriptives="aide-radio" />
-<span id="aide-radio" class="visuellement-cache">Molette ou flèches haut et bas pour le volume.</span>
+<Objet objet={radio} aidesDescriptives="station-radio aide-radio" />
+<span id="aide-radio" class="visuellement-cache">
+  Clic : changer de station (pluie, lofi, pluie et lofi, éteinte). Double-clic ou touche N : morceau suivant. Molette ou flèches
+  haut et bas : volume.
+</span>
 <span class="visuellement-cache" aria-live="polite" data-annonce-radio></span>
 
 <div class="interface-fine radio__volume" style={enCoordonneesDeLaScene(INDICATEUR_DE_VOLUME)} data-visible="false" aria-hidden="true">
@@ -40,17 +43,29 @@ const NOTE = [
   }
 </div>
 
-<p
-  class="interface-fine interface-fine--a-droite radio__mention"
-  style={`left: ${MENTION_DE_LA_PLUIE.xDroit}px; top: ${MENTION_DE_LA_PLUIE.y}px; --largeur: ${MENTION_DE_LA_PLUIE.largeurInterface}px;`}
+<div
+  class="interface-fine radio__credits"
+  style={`left: ${CREDITS_DE_LA_RADIO.x}px; top: ${CREDITS_DE_LA_RADIO.y}px;`}
   data-visible="false"
+  data-station="eteinte"
 >
-  {'pluie : '}<a href="https://freesound.org/people/InspectorJ/sounds/346642/" title="« Rain on Windows, Interior, A » par InspectorJ (www.jshaw.co.uk), Freesound.org" rel="noopener" target="_blank">InspectorJ · Freesound</a>{' · '}<a
-    href="https://creativecommons.org/licenses/by/4.0/deed.fr"
-    rel="noopener license"
-    target="_blank">CC BY 4.0</a
-  >{' · modifié'}
-</p>
+  <p class="radio__ligne" id="station-radio" data-station-affichee>station : éteinte</p>
+  <p class="radio__ligne radio__ligne--pluie">
+    {'pluie : '}<a
+      href="https://freesound.org/people/InspectorJ/sounds/346642/"
+      title="« Rain on Windows, Interior, A » par InspectorJ (www.jshaw.co.uk), Freesound.org"
+      rel="noopener"
+      target="_blank">InspectorJ · Freesound</a
+    >{' · '}<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener license" target="_blank">CC BY 4.0</a
+    >{' · modifié'}
+  </p>
+  <p class="radio__ligne radio__ligne--musique">
+    <a data-morceau-titre rel="noopener" target="_blank"></a>{' · '}<span data-morceau-artiste></span>
+  </p>
+  <p class="radio__ligne radio__ligne--musique">
+    <a data-morceau-licence rel="noopener license" target="_blank"></a>
+  </p>
+</div>
 
 <script>
   import { brancherRadio } from '../../scripts/objets/radio.js';

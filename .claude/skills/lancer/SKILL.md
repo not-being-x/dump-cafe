@@ -101,16 +101,20 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 4. Plante : feuilles en ellipses (mousse, reflets sauge à droite), tiges fines, pot évasé.
 5. Aux bords de la scène : `encre` au-dessus, `ardoise` sur les côtés, table puis `encre` en bas, aucune couture.
 
-### Tester la radio (étape 4a)
+### Tester la radio (étapes 4a et 4b)
 
-1. Survol ou focus de la radio : contour ambre, pas de bulle « fermé pour travaux », curseur pointeur ; à côté, 5 mini-barres de volume et, sous l'étagère, la mention « pluie : InspectorJ · Freesound · CC BY 4.0 · modifié », en pixels deux fois plus fins que la scène.
-2. Clic (ou Entrée, Espace) : la radio s'allume : vraie pluie sur une vitre (enregistrement chargé au premier clic, onglet Réseau : `pluie-vitre.ogg` une seule fois), voyant ambre, petites notes qui s'échappent. Second clic : coupure franche sans claquement.
-3. Molette au survol (ou flèches haut et bas au clavier) : le volume change par paliers, les barres suivent, la page ne défile pas ; l'indicateur reste visible 1,5 s après le réglage.
-4. Écouter 1 minute : la boucle de 30 s ne s'entend pas (fondu enchaîné au chargement).
-5. Glisser la souris de la radio vers la mention : elle reste affichée ; ses liens ouvrent la page Freesound et la licence. Au clavier, Tab passe de la radio aux liens de la mention.
+1. Survol ou focus de la radio : contour ambre, curseur pointeur, mini-barres de volume à côté (pixels deux fois plus fins).
+2. Clics successifs (chacun attend 250 ms, le temps d'écarter un double-clic) :
+   - **pluie** : vraie pluie sur une vitre (`pluie-vitre.ogg` chargé une fois) ;
+   - **lofi** : un morceau démarre (onglet Réseau : un `.opus` lu en flux), notes qui montent ;
+   - **pluie + lofi** : la pluie revient, au même volume qu'en station pluie, avec la musique ;
+   - **éteinte** : coupure franche, voyant éteint.
+3. Crédits sous l'étagère (au survol, au focus, et 2 s après un changement) : « station : … », la ligne de la pluie quand elle joue, le titre et l'artiste du morceau (lien vers la source) puis sa licence (lien vers la licence). Rien quand la radio est éteinte.
+4. Double-clic sur la radio, ou touche N quand elle a le focus : morceau suivant ; le crédit et l'annonce suivent. À la fin d'un morceau, le suivant démarre seul ; aucun morceau ne revient avant que tous soient passés.
+5. Molette au survol ou flèches : volume par paliers, page immobile, indicateur 1,5 s.
 6. Recharger : radio éteinte (pas d'autoplay), volume retenu.
-7. Lecteur d'écran : « Radio, pluie, bouton bascule », l'aide sur la molette et les flèches, puis « Volume 3 sur 5 » à chaque réglage.
-8. Mouvement réduit : une seule note fixe au-dessus de la radio allumée.
+7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
+8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
 ## Problèmes fréquents
 

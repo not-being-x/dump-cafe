@@ -128,7 +128,7 @@ const CLAVIER_DU_LAPTOP = trapezeEnRangees({ cx: 26, y: 34, hauteur: 8, demiLarg
 export const OBJETS = [
   {
     id: 'radio',
-    libelle: 'Radio, pluie',
+    libelle: 'Radio',
     x: 228, y: 30, largeur: 32, hauteur: 14,
     formes: [
       { x: 0, y: 0, largeur: 32, hauteur: 14, couleur: 'vieux-rose' },
@@ -235,9 +235,9 @@ export function insetDeLaVitre({ x, y, largeur, hauteur } = FENETRE) {
 // et le coin haut droit de la mention d'attribution de la pluie (ancrée à droite, sous l'étagère).
 export const INDICATEUR_DE_VOLUME = { x: 263, y: 33, largeur: 8, hauteur: 6 };
 export const NOTES_DE_LA_RADIO = { x: 238, y: 22 };
-// largeurInterface : texte mesuré dans Silkscreen 8 px (260 pixels d'interface) + 3 de marge de chaque côté ;
-// une largeur entière fixée garde l'ancrage à droite sur des pixels entiers. À remesurer si le texte change.
-export const MENTION_DE_LA_PLUIE = { xDroit: 310, y: 49, largeurInterface: 266 };
+// Crédits de la radio : ancrés à gauche (le texte change avec le morceau), sous l'étagère.
+// largeurMaximaleInterface : place disponible jusqu'au bord de la scène quand l'interface est deux fois plus fine.
+export const CREDITS_DE_LA_RADIO = { x: 178, y: 49, largeurMaximaleInterface: 2 * (LARGEUR_SCENE - 2 - 178) };
 
 // Bulle « fermé pour travaux » : texte de 103 px en Silkscreen 8 px, plus 2 px de marge de chaque côté.
 export const BULLE = { largeur: 107, hauteur: 10, ecart: 2 };

@@ -2,6 +2,25 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Étape 4b : la radio joue du lofi
+
+**Fait**
+
+- Sources : Free To Use écarté (licence maison, pas de site web ni d'hébergement) ; licences vérifiées par `verificateur-licences` : HoliznaCC0 (CC0), Marcelo Fernández « Coffee Jazz Lofi » (CC BY 4.0, texte imposé), Purrple Cat « City Nights » (CC BY 4.0, 11 pistes). Téléchargements avec l'accord de Romain (zips OpenGameArt) ou par Romain (itch.io), convertis en Opus 96 kb/s.
+- Décision [0009](decisions/0009-musique-cc-by-avec-credit-visible.md) : musique en CC0 ou CC BY avec crédit visible du morceau en cours. Ordre respecté : crédits (15 lignes), puis copie dans `public/audio/musique/` (33 Mo), puis `MORCEAUX`.
+- `src/scene/musique.js` : `MORCEAUX`, `STATIONS`, `stationSuivante`, `jouePluie`, `joueMusique`, file de lecture aléatoire sans répétition, `lignesDeCredit` ; `src/scene/texte.js` : largeurs des caractères de Silkscreen (relevées dans la police) pour vérifier que les crédits tiennent dans la scène.
+- `src/scripts/audio/musique.js` : lecture en flux (`<audio>` + `createMediaElementSource`), enchaînement, arrêt propre après un tour d'échecs.
+- Radio : état `{ station, volume }`, gains séparés (d'abord la pluie à moitié sous la musique ; à la demande de Romain, elle garde son volume : à moitié, on ne l'entendait plus), clic = station suivante (attente de 250 ms pour écarter un double-clic), double-clic ou N = morceau suivant ; bloc `.radio__credits` (station, pluie, morceau) au-dessus des objets (`z-index`).
+- Revues : `verificateur-licences` (15 morceaux en règle ; le site de Marcelo Fernández, exigé par sa notice, est maintenant lié sur son nom dans le crédit visible) ; `gardien-de-la-scene` suivie : audio préparé dans le geste du clic (Safari), un échec de lecture compté une seule fois et compteur remis à zéro à chaque lecture, station lue par le lecteur d'écran (`aria-describedby`), libellé « Radio », numéro de génération pour la pause, gain de la musique avant l'attente de la pluie, double-clic à 350 ms, annonce seulement sur demande, liens sans `href` vide, `*.opus` binaire, `rsync --link-dest` au déploiement (pas trois copies de la musique sur le serveur).
+- Vérifié : 132 tests (dont : chaque morceau a son fichier et sa ligne de crédits), `validate` ; Chrome : pluie, lofi (morceau lu en flux, crédits et annonce), double-clic et N (morceau suivant), pluie + lofi, éteinte (contexte suspendu, musique en pause), console sans erreur.
+
+**Reste**
+
+- Romain : écouter l'équilibre pluie et musique, et l'enchaînement.
+- Safari : vérifier la lecture de l'Opus et du Vorbis (question ouverte).
+- Release 0.3.0.
+- Avant d'ajouter d'autres morceaux : envisager Git LFS (chaque fichier remplacé reste dans l'historique). Vérifier l'espace disque de l'offre alwaysdata (environ 33 Mo de musique par version, liens physiques entre versions).
+
 ## 30/11/2026 — Radio sans panneau, interface fine et vraie pluie
 
 **Fait**

@@ -9,4 +9,5 @@
 *.ico binary
 *.mp3 binary
 *.ogg binary
+*.opus binary
 *.woff2 binary

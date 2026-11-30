@@ -24,7 +24,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
-- Musique uniquement sous **licence libre** (CC0 ou équivalent) ; sons d'ambiance en CC0 ou CC BY avec mention visible dans la scène (décision 0008). Tout est noté dans `docs/credits.md` avant l'ajout.
+- Musique et sons d'ambiance en **CC0 ou CC BY avec crédit visible dans la scène** (décisions 0008 et 0009), jamais NC, ND, SA ni licence maison. Tout est noté dans `docs/credits.md` avant l'ajout.
 - **Pas de panneau aux pixels de la scène** : l'objet est la commande, les indications sont en interface fine, pixels deux fois plus fins (décision 0007).
 - Aucune exécution de code d'un visiteur côté serveur. Pas de base de données en V1.
 - `localStorage` toujours dans un `try/catch`, jamais pour des données importantes.
@@ -41,17 +41,17 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
 src/scripts/scene/           mise à l'échelle, boucle d'animation
 src/scripts/objets/          un module de comportement par objet (radio.js)
-src/scripts/audio/           graphes Web Audio (pluie.js)
+src/scripts/audio/           graphes Web Audio (pluie.js, musique.js)
 src/scripts/preferences.js   localStorage protégé (try/catch)
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
 src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
-public/                      coffee.php, .htaccess, audio/ (pluie-vitre.ogg)
+public/                      coffee.php, .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
 tests/                       Vitest (logique pure)
 ```
 
@@ -70,12 +70,14 @@ tests/                       Vitest (logique pure)
 
 - **Étape 4a (radio : la pluie) faite** : la radio est le premier objet actif et sa propre commande (décision 0007) : clic pour allumer (`aria-pressed`), molette ou flèches pour le volume (1 à 5, retenu par `src/scripts/preferences.js`) ; indicateur de volume, notes et mention d'attribution en **interface fine** (`.interface-fine`, `--echelle-interface`, pixels deux fois plus fins) ; vraie pluie enregistrée `public/audio/pluie-vitre.ogg` (InspectorJ, CC BY 4.0, décision 0008) lue en Web Audio en boucle fondue, pluie générée en repli (`src/scripts/audio/pluie.js`) ; contexte audio créé au premier clic, suspendu à l'extinction.
 
+- **Étape 4b (radio : le lofi) faite** : stations au clic (éteinte → pluie → lofi → pluie + lofi), molette ou flèches pour le volume, double-clic ou N pour le morceau suivant ; 15 morceaux dans `public/audio/musique/` (Opus 96 kb/s, `MORCEAUX` de `src/scene/musique.js`) lus en flux (`src/scripts/audio/musique.js`), enchaînés au hasard sans répétition ; la pluie garde son volume quand le lofi joue avec elle ; bloc `.radio__credits` en interface fine : station, pluie, morceau en cours avec liens (décision 0009).
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
 2. Scène statique (**faite**)
 3. Pluie niveau 1 → 0.2.0 (**faite**, release à publier)
-4. Radio : 4a pluie Web Audio (**faite**), 4b lofi (en attente des sources CC0)
+4. Radio : 4a pluie (**faite**), 4b lofi (**faite**) → 0.3.0
 5. Horloge Pomodoro → 0.3.0
 6. Tasse fumante, laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0

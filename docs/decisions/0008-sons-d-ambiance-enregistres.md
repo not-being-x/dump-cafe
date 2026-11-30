@@ -1,6 +1,6 @@
 # 0008 — Sons d'ambiance enregistrés : CC BY accepté avec mention visible
 
-Date : 30/11/2026 · Statut : acceptée · Décidé par : Romain
+Date : 30/11/2026 · Statut : acceptée, complétée par [0009](0009-musique-cc-by-avec-credit-visible.md) · Décidé par : Romain
 
 ## Contexte
 

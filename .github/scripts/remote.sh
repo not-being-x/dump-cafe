@@ -13,7 +13,9 @@ case "$action" in
     version="${2:?version manquante}"
     build="${3:?dossier du build manquant}"
     ssh deploy mkdir -p "$DEPLOY_PATH/releases/$version"
-    rsync -az --delete "$build/" "deploy:$DEPLOY_PATH/releases/$version/"
+    # --link-dest : les fichiers identiques à la version en ligne (musique, sons) deviennent des liens physiques,
+    # au lieu d'une copie par version gardée.
+    rsync -az --delete --link-dest="$DEPLOY_PATH/current/" "$build/" "deploy:$DEPLOY_PATH/releases/$version/"
     ssh deploy bash -s -- "$DEPLOY_PATH" "$version" "$VERSIONS_GARDEES" <<'DISTANT'
 set -euo pipefail
 cd "$1"
