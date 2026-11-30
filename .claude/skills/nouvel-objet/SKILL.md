@@ -9,13 +9,11 @@ argument-hint: "<objet> [ce qu'il fait]"
 Lire d'abord `.claude/rules/scene.md`, `.claude/rules/animations-et-audio.md` et la partie concernée de `VISION.md`.
 
 1. **Cadrer** : ce que fait l'objet au clic, son ou ses états (repos, survol, actif, inactif), le panneau éventuel. Si `VISION.md` ou `docs/questions-ouvertes.md` laisse un point ouvert, demander à Romain.
-2. **Sprite** :
-   - export Aseprite (PNG + JSON) dans `src/assets/objets/<objet>.*` s'il existe ;
-   - sinon un rectangle provisoire de la palette, aux coordonnées de `VISION.md` (« Disposition bureau »), marqué `// À trancher : sprite définitif`.
-3. **Composant** `src/components/objets/<Objet>.astro` : un `<button class="objet objet--<objet>">` positionné en pixels de la scène (`left`, `top`, `width`, `height` issus du JSON), `aria-label` en français, ajouté dans `calque--objets` de `Scene.astro`.
-4. **Survol** : léger contour ou scintillement (classe commune `.objet`), curseur pointeur, focus clavier visible.
-5. **Comportement** `src/scripts/objets/<objet>.js` : une fonction `brancher<Objet>(element)` appelée depuis le composant. Logique pure séparée (fonctions exportées) pour être testée.
-6. **Objet inactif** : `data-etat="travaux"`, bulle « fermé pour travaux » au survol, aucun effet au clic.
+2. **Entrée dans `OBJETS`** (`src/scene/disposition.js`) : les cinq objets de la vision y sont déjà, en `etat: 'travaux'`. Pour un nouvel objet, ajouter `id`, `libelle`, cadre (`x`, `y`, `largeur`, `hauteur`) et `formes` (rectangles relatifs au cadre, couleurs de la palette), sans chevaucher la vitre ni un autre objet (`tests/disposition.test.js` le vérifie).
+3. **Sprite** : export Aseprite (PNG + JSON) dans `src/assets/objets/<objet>.*` s'il existe ; le cadre de `OBJETS` reprend alors ses coordonnées. Sinon les `formes` provisoires restent.
+4. **Activer** : passer `etat` à `'actif'`. Le composant générique `src/components/objets/Objet.astro` rend déjà le `<button>` positionné, l'`aria-label`, le survol et le focus (`src/styles/_objets.scss`). Si l'objet a besoin de plus (panneau, sprite animé), créer `src/components/objets/<Objet>.astro` qui réutilise `Objet.astro`, et l'utiliser dans `Scene.astro`.
+5. **Comportement** `src/scripts/objets/<objet>.js` : une fonction `brancher<Objet>(element)` appelée depuis un `<script>` du composant, qui trouve son bouton par `[data-objet="<id>"]`. Logique pure séparée (fonctions exportées) pour être testée. Curseur `pointer` une fois actif.
+6. **Objet inactif** : `etat: 'travaux'` suffit (bulle « fermé pour travaux » au survol et au focus, `aria-disabled`, aucun effet au clic).
 7. **Tests** : `tests/<objet>.test.js` pour la logique pure.
 8. **Mobile** : noter si l'objet passe dans la barre de contrôle en portrait (`VISION.md`, « Mobile »).
 9. **Recette** : ajouter « Tester <objet> » dans le skill `lancer` (section 5).

@@ -1,0 +1,9 @@
+---
+import Rectangles from './Rectangles.astro';
+import { genererExterieur, rectanglesDansLOrdre } from '../scene/exterieur.js';
+
+// Généré au build : aucun JS envoyé au navigateur.
+const rectangles = rectanglesDansLOrdre(genererExterieur());
+---
+
+<Rectangles rectangles={rectangles} />

@@ -57,9 +57,22 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 3. Section 3 : test de fumée vert, `curl -i http://127.0.0.1:8080/coffee.php` répond `418`.
 4. `echo "truc" > /tmp/m && scripts/git-hooks/commit-msg /tmp/m` refuse ; `echo "feat(scene): poser la scene" > /tmp/m && scripts/git-hooks/commit-msg /tmp/m` accepte.
 
+### Tester la scène statique (étape 2)
+
+1. `npm run dev` : le café en formes de la palette EQUPIX 15 :
+   - fenêtre au centre-gauche avec croisillon, ville de nuit derrière (deux rangées d'immeubles, fenêtres allumées, rue, lampadaire), rien ne déborde de la vitre ;
+   - plante à gauche, étagère à droite avec radio et horloge, tableau noir dessous, table au premier plan avec laptop et tasse ;
+   - bords nets, aucun flou.
+2. Survol de chaque objet : contour ambre qui scintille, bulle « FERMÉ POUR TRAVAUX » en Silkscreen, au-dessus de l'objet, accent compris, et dans la scène (collée au bord droit pour la radio, l'horloge et le tableau, au bord gauche pour le laptop et la tasse). Clic : rien ne se passe.
+3. Tab : le focus parcourt radio, horloge, tableau, laptop, tasse, avec le même contour et la même bulle ; Entrée ne fait rien.
+4. Réglage système « Réduire les animations » : le contour ne scintille plus.
+5. Lecteur d'écran (VoiceOver, Cmd+F5) : chaque objet est annoncé comme un bouton désactivé, « Radio, fermé pour travaux ».
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.
 - **`node_modules absent`** dans `validate` : `npm ci`.
 - **Port 4321 pris** : `npm run dev -- --port 4322`.
 - **Pixels flous** : facteur non entier (zoom du navigateur différent de 100 %) ou `image-rendering` manquant sur un sprite.
+- **`Dev server already running`** : un `npm run dev` tourne déjà (`npx astro dev status`, `npx astro dev stop`).
+- **Erreur ESLint « The keyword 'interface' is reserved »** dans un `.astro` : pas de TypeScript dans les composants (JS vanilla), retirer l'`interface Props`.

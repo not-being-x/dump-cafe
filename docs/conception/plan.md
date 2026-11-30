@@ -6,8 +6,8 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 
 | # | Étape | Contenu | Version | État |
 | --- | --- | --- | --- | --- |
-| 1 | Socle | `CLAUDE.md`, `.claude/`, `docs/`, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt` | 0.1.0 | en cours |
-| 2 | Scène statique | Palette EQUPIX 15 (tranchée) ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; classe commune `.objet` (survol, focus) | — | à faire |
+| 1 | Socle | `CLAUDE.md`, `.claude/`, `docs/`, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt` | 0.1.0 | fait |
+| 2 | Scène statique | Palette EQUPIX 15 (tranchée) ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; les cinq objets en « fermé pour travaux » (classe commune `.objet` : survol, focus, bulle) ; ville générée à graine fixe | — | fait |
 | 3 | Pluie | Pluie simple sur le canvas (niveau 1), pause onglet caché, mouvement réduit | 0.2.0 | à faire |
 | 4 | Radio | Pluie générée en Web Audio, lecteur lofi (pistes CC0), volume et coupure | — | à faire |
 | 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |

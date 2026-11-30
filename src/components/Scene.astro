@@ -1,12 +1,24 @@
 ---
+import Decor from './Decor.astro';
+import Exterieur from './Exterieur.astro';
+import Objet from './objets/Objet.astro';
+import { OBJETS, insetDeLaVitre } from '../scene/disposition.js';
+
 // Repère de la scène : 320 × 180. Chaque calque y place ses éléments en pixels de la scène.
+const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
 ---
 
 <main class="scene" aria-label="Un café de nuit, la pluie tombe derrière la fenêtre">
-  <div class="calque calque--exterieur"></div>
-  <canvas class="calque calque--pluie" width="320" height="180"></canvas>
-  <div class="calque calque--decor"></div>
-  <div class="calque calque--objets"></div>
+  <div class="calque calque--exterieur" style={decoupeDeLaVitre}>
+    <Exterieur />
+  </div>
+  <canvas class="calque calque--pluie" width="320" height="180" style={decoupeDeLaVitre}></canvas>
+  <div class="calque calque--decor">
+    <Decor />
+  </div>
+  <div class="calque calque--objets">
+    {OBJETS.map((objet) => <Objet objet={objet} />)}
+  </div>
 </main>
 
 <script>

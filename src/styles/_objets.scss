@@ -1,0 +1,65 @@
+@use 'palette' as *;
+
+.objet {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &[data-etat='travaux'] {
+    cursor: not-allowed;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 1px;
+    animation: scintiller 1s steps(1) infinite;
+  }
+
+  &:focus:not(:focus-visible, :hover) {
+    outline: none;
+  }
+}
+
+.objet__forme {
+  display: block;
+}
+
+.objet__bulle {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  padding: 0 2px;
+  background: $creme;
+  color: $encre;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  // Ligne de base à 9 px du haut : 1 px libre au-dessus des accents, qui montent à 8 px.
+  line-height: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+
+  .objet:hover &,
+  .objet:focus-visible & {
+    display: block;
+  }
+}
+
+@keyframes scintiller {
+  50% {
+    outline-color: $creme;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .objet:hover,
+  .objet:focus-visible {
+    animation: none;
+  }
+}

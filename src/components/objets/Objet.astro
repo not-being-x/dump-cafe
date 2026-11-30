@@ -1,0 +1,31 @@
+---
+import Rectangles from '../Rectangles.astro';
+import { rectangleDeLaBulle } from '../../scene/disposition.js';
+
+const { objet } = Astro.props;
+const estEnTravaux = objet.etat === 'travaux';
+const position = `left: ${objet.x}px; top: ${objet.y}px; width: ${objet.largeur}px; height: ${objet.hauteur}px;`;
+
+// La bulle est positionnée par rapport au bouton : on retire le coin de l'objet.
+const bulle = rectangleDeLaBulle(objet);
+const positionDeLaBulle = `left: ${bulle.x - objet.x}px; top: ${bulle.y - objet.y}px; width: ${bulle.largeur}px; height: ${bulle.hauteur}px;`;
+---
+
+<button
+  type="button"
+  class="objet"
+  data-objet={objet.id}
+  data-etat={objet.etat}
+  aria-disabled={estEnTravaux ? 'true' : undefined}
+  aria-label={estEnTravaux ? `${objet.libelle}, fermé pour travaux` : objet.libelle}
+  style={position}
+>
+  <Rectangles rectangles={objet.formes} largeur={objet.largeur} hauteur={objet.hauteur} class="objet__forme" />
+  {
+    estEnTravaux && (
+      <span class="objet__bulle" style={positionDeLaBulle} aria-hidden="true">
+        fermé pour travaux
+      </span>
+    )
+  }
+</button>

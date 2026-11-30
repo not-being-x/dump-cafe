@@ -14,7 +14,11 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md`, vis
 - Une seule page, la scène plein écran. Pas de pages classiques, pas de sections, pas de menu HTML ajouté par-dessus.
 - Toute fonctionnalité est un **objet du décor** qu'on clique : radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis.
 - Tout est placé dans le **repère 320 × 180** (pixels de la scène), jamais en pixels écran ni en pourcentages. Le conteneur est agrandi d'un facteur **entier** (`--echelle`, `src/scripts/scene/echelle.js`).
-- Les coordonnées d'un élément viennent de son export Aseprite (JSON), pas d'une valeur tapée à l'œil quand l'export existe.
+- Les coordonnées d'un élément viennent de son export Aseprite (JSON) quand il existe ; en attendant, de `src/scene/disposition.js` (`FENETRE`, `DECOR`, `OBJETS`), seule source des positions. Jamais de coordonnée tapée dans un composant ou une feuille de style.
+- Couleurs en JS (SVG généré, canvas) : `couleur('ambre')` de `src/scene/palette.js`, jamais une valeur hexadécimale. `tests/palette.test.js` garde `palette.js` et `_palette.scss` identiques.
+- Formes provisoires : listes de rectangles rendues en SVG par `src/components/Rectangles.astro` (`shape-rendering="crispEdges"`). L'extérieur est généré au build par `src/scene/exterieur.js` (graine fixe `GRAINE_DU_PAYSAGE`) : changer la graine change la ville.
+- Le paysage et la pluie sont découpés à la vitre (`insetDeLaVitre()`), le mur est le fond de `.scene` (`$mur`).
+- Texte dans la scène : police **Silkscreen** en 8 px (sa grille native), jamais une autre taille.
 
 ## Calques (du fond vers l'avant)
 
@@ -25,9 +29,10 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md`, vis
 
 ## Brancher un objet (skill `nouvel-objet`)
 
-- Un composant `src/components/objets/<Objet>.astro` (sprite et position) + un module `src/scripts/objets/<objet>.js` (comportement). Un objet ne touche pas aux autres objets.
+- Chaque objet a son entrée dans `OBJETS` (`src/scene/disposition.js`) et est rendu par le composant générique `src/components/objets/Objet.astro` (bouton, formes, bulle). Un objet activé reçoit son module `src/scripts/objets/<objet>.js` (comportement) et, s'il en a besoin, son propre composant `src/components/objets/<Objet>.astro` qui réutilise `Objet.astro`. Un objet ne touche pas aux autres objets.
 - Repérable au survol : léger contour ou scintillement, et un curseur pointeur. Accessible au clavier (`<button>` avec `aria-label`).
-- Un objet pas encore actif affiche « fermé pour travaux » au survol, sans rien faire au clic.
+- Un objet pas encore actif affiche « fermé pour travaux » au survol et au focus, avec le curseur `not-allowed`, sans rien faire au clic. Un objet actif prend le curseur `pointer`.
+- La bulle se place en pixels entiers (`rectangleDeLaBulle()`, `BULLE` dans `disposition.js`) : jamais de `%` ni de centrage par `translate`, qui tombent sur un demi-pixel. Si le texte change, remesurer sa largeur en Silkscreen 8 px.
 - Un panneau ouvert par un objet (minuteur, liens) reste dans le style pixel et dans le repère.
 
 ## Navigateur

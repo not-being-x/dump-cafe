@@ -1,0 +1,18 @@
+---
+import { couleur } from '../scene/palette.js';
+import { HAUTEUR_SCENE, LARGEUR_SCENE } from '../scene/disposition.js';
+
+const { rectangles, largeur = LARGEUR_SCENE, hauteur = HAUTEUR_SCENE, class: classe } = Astro.props;
+---
+
+<svg
+  class={classe}
+  width={largeur}
+  height={hauteur}
+  viewBox={`0 0 ${largeur} ${hauteur}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  {rectangles.map((r) => <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} fill={couleur(r.couleur)} />)}
+</svg>

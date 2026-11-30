@@ -38,24 +38,27 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
+src/scene/                   données : palette.js, disposition.js (FENETRE, DECOR, OBJETS), exterieur.js (ville générée)
 src/components/Scene.astro   la scène et ses calques
-src/components/objets/       un composant par objet interactif
+src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
+src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
 src/scripts/scene/           mise à l'échelle, boucle d'animation
 src/scripts/objets/          un module de comportement par objet
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
-src/assets/                  exports Aseprite (PNG + JSON de coordonnées)
+src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
 public/                      coffee.php, .htaccess, audio/
 tests/                       Vitest (logique pure)
 ```
 
 ## Ce qui existe déjà
 
-- **Étape 1 (socle) en cours** : configuration Claude, docs, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt`. Détail : `docs/journal.md`.
+- **Étape 1 (socle) faite, v0.1.0** : configuration Claude, docs, CI/CD, squelette Astro (scène au facteur entier), `/coffee` en 418, `/version.txt`.
+- **Étape 2 (scène statique) faite** : palette EQUPIX 15 ; décor et objets en rectangles de la palette (SVG rendu au build) aux coordonnées de `src/scene/disposition.js` ; ville de nuit générée à graine fixe, découpée à la vitre ; les cinq objets (radio, horloge, tableau, laptop, tasse) en boutons « fermé pour travaux » (contour ambre, bulle en Silkscreen 8 px, clavier). Détail : `docs/journal.md`.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 
-1. Socle → 0.1.0 (**en cours**)
-2. Scène statique (palette, décor en rectangles aux bonnes coordonnées)
+1. Socle → 0.1.0 (**fait**)
+2. Scène statique (**faite**)
 3. Pluie niveau 1 → 0.2.0
 4. Radio : pluie Web Audio + lofi
 5. Horloge Pomodoro → 0.3.0

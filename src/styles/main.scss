@@ -1,4 +1,11 @@
 @use 'palette' as *;
+@use 'objets';
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../assets/polices/silkscreen.woff2') format('woff2');
+  font-display: swap;
+}
 
 :root {
   --echelle: 1;
@@ -21,15 +28,17 @@ body {
 body {
   display: grid;
   place-items: center;
+  -webkit-font-smoothing: none;
 }
 
+// Le mur du café : le décor se pose dessus, le paysage n'apparaît que dans la vitre.
 .scene {
   position: relative;
   width: 320px;
   height: 180px;
   transform: scale(var(--echelle));
   image-rendering: pixelated;
-  background: $nuit;
+  background: $mur;
 }
 
 .calque {
@@ -37,4 +46,10 @@ body {
   inset: 0;
   width: 320px;
   height: 180px;
+}
+
+.calque--exterieur,
+.calque--pluie,
+.calque--decor {
+  pointer-events: none;
 }
