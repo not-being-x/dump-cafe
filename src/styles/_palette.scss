@@ -1,6 +1,25 @@
-// Palette provisoire : à remplacer par la palette Lospec retenue (question ouverte).
-$nuit-profonde: #0b0e1a;
-$nuit: #1b2340;
-$pluie: #6c7fa8;
-$bois-sombre: #3b2620;
-$lumiere-chaude: #f2b65e;
+// EQUPIX 15 (Night, Lospec) : les seules couleurs autorisées dans la scène.
+// https://lospec.com/palette-list/equpix15
+
+$encre: #101024;
+$ardoise: #2a2a3a;
+$prune: #523c4e;
+$mousse: #3e5442;
+$vieux-rose: #84545c;
+$bleu-acier: #38607c;
+$sauge: #5c7a56;
+$bois: #b27e56;
+$rouge: #d44e52;
+$sarcelle: #55a894;
+$herbe: #80ac40;
+$orange: #ec8a4b;
+$menthe: #8bd0ba;
+$ambre: #ffcc68;
+$creme: #fff8c0;
+
+// Rôles dans la scène : dehors les bleus nuit, dedans les tons chauds.
+$nuit-profonde: $encre;
+$nuit: $ardoise;
+$pluie: $bleu-acier;
+$bois-sombre: $prune;
+$lumiere-chaude: $ambre;

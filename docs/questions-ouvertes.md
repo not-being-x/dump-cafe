@@ -10,7 +10,6 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 | Question | Bloque |
 | --- | --- |
-| Quelle palette (Lospec ou maison, combien de couleurs) ? | É2 |
 | D'où viennent les pistes lofi (sources CC0 envisagées, combien de pistes) ? | É4 |
 | Durées du Pomodoro (25/5 classique, pause longue, réglables ?) et signal de fin (son, clignotement) ? | É5 |
 | URL du profil Mastodon pour `rel="me"` ? | É7 |
@@ -25,3 +24,4 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 - [x] 30/11/2026 — Branches : `dev` et `prod`, comme rp-one-piece (décision [0002](decisions/0002-versioning-ci-et-deploiement-alwaysdata.md)).
 - [x] 30/11/2026 — Déploiement : par la CI sur un tag, sauté tant que les secrets SSH manquent (décision 0002).
 - [x] 30/11/2026 — Claude ne commite ni ne pousse : il donne les commandes et un message d'une ligne.
+- [x] 30/11/2026 — Quelle palette ? [EQUPIX 15](https://lospec.com/palette-list/equpix15) (15 couleurs, par Night), dans `src/styles/_palette.scss`.

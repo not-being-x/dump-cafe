@@ -19,6 +19,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003).
 - Calques : extérieur → pluie (canvas) → décor fixe → objets interactifs.
+- **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
 - Musique uniquement sous **licence libre** (CC0 ou équivalent), notée dans `docs/credits.md` avant l'ajout.
@@ -67,7 +68,7 @@ Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 
-Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : la palette (étape 2), les sources de musique CC0 (étape 4), les durées du Pomodoro (étape 5). Une réponse s'enregistre avec le skill `trancher`.
+Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : les sources de musique CC0 (étape 4), les durées du Pomodoro (étape 5). Une réponse s'enregistre avec le skill `trancher`.
 
 ## Versions et CI
 
