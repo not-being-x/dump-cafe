@@ -1,0 +1,14 @@
+---
+paths:
+  - "**/*.php"
+  - "public/.htaccess"
+---
+
+# PHP (dynamique léger)
+
+- PHP 8.5, `declare(strict_types=1);`, un fichier par besoin dans `public/` (`coffee.php`, compteur…), servi par l'Apache d'alwaysdata.
+- Les routes propres (`/coffee`) passent par `public/.htaccess`. En local, `php -S` ignore le `.htaccess` : tester `coffee.php` directement.
+- **Jamais** d'exécution de code fourni par un visiteur (`eval`, `include` d'un chemin reçu, `exec`, `shell_exec`…). Le futur Daily PHP tourne dans le navigateur (WebAssembly), jamais sur le serveur.
+- Pas de base de données en V1. Un compteur stocke dans un fichier hors de la racine web, avec verrou (`flock`).
+- Toute entrée (`$_GET`, `$_POST`, en-têtes) est validée et bornée ; sortie échappée selon le type de contenu.
+- Pas de dépendance Composer sans ADR.

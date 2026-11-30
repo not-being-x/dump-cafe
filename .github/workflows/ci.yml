@@ -1,0 +1,280 @@
+name: CI/CD
+
+# dev : validate → build ; prod et pull requests : + test ; tags v* (npm run release:*) : + release, deploy → verify
+# Pipeline complet sur dev à la demande : Actions > CI/CD > Run workflow
+on:
+  push:
+    branches: [dev, prod]
+    tags: ['v*.*.*']
+    paths-ignore: ['**/*.md', '.claude/**', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
+  PHP_VERSION: '8.5'
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - name: Dépendances
+        run: npm ci
+
+      - name: Astro check, ESLint, syntaxe PHP
+        run: npm run validate
+
+      - name: Audit des dépendances
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Messages de commit (Conventional Commits)
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && env.IS_RELEASE != 'true')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "::notice::Nouvelle branche, vérification des messages sautée"
+            exit 0
+          fi
+          pattern='^(feat|fix|refactor|style|perf|docs|chore|build|ci|test|revert)(\(.+\))?!?: '
+          invalid=$(git log --no-merges --format='%h %s' "$BASE_SHA..$HEAD_SHA" \
+            | while read -r hash subject; do [[ "$subject" =~ $pattern ]] || echo "$hash $subject"; done)
+          if [ -n "$invalid" ]; then
+            echo "::error::Commits hors Conventional Commits (absents du CHANGELOG) :"
+            echo "$invalid"
+            exit 1
+          fi
+
+      - name: Cohérence de la release (tag, prod, version, CHANGELOG)
+        if: env.IS_RELEASE == 'true'
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          git fetch origin prod
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/prod \
+            || { echo "::error::Le tag $GITHUB_REF_NAME ne pointe pas sur un commit de prod"; exit 1; }
+          [ "$(node -p "require('./package.json').version")" = "$VERSION" ] \
+            || { echo "::error::package.json n'est pas en $VERSION"; exit 1; }
+          grep -qE "^## \[${VERSION//./\\.}\]" CHANGELOG.md \
+            || { echo "::error::Aucune section $VERSION dans CHANGELOG.md"; exit 1; }
+
+  build:
+    name: Build
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Build Astro
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Résumé
+        run: |
+          echo "### Site construit : $(cat dist/version.txt) ($(du -sh dist | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+
+  test:
+    name: Test
+    needs: build
+    if: github.ref != 'refs/heads/dev' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Vitest
+        run: |
+          npm ci
+          npm test
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - name: Test de fumée du build
+        env:
+          BASE_URL: http://127.0.0.1:8080
+        run: |
+          php -S 127.0.0.1:8080 -t dist > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 1 20); do curl -so /dev/null "$BASE_URL" && break; sleep 1; done
+          # php -S ignore le .htaccess : /coffee n'existe qu'en ligne, on teste coffee.php directement
+          COFFEE_PATH=/coffee.php bash .github/scripts/smoke-test.sh \
+            || { cat "$RUNNER_TEMP/server.log"; exit 1; }
+
+  release:
+    name: Deploy — GitHub Release
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Notes de version (section du CHANGELOG)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          HEADING="^## \\[${VERSION//./\\.}\\]" awk '
+            $0 ~ ENVIRON["HEADING"] { found = 1; next }
+            found && /^## \[[0-9]+\.[0-9]+\.[0-9]+/ { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          name: ${{ github.ref_name }}
+          body_path: ${{ runner.temp }}/notes.md
+
+  deploy:
+    name: Deploy — alwaysdata
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    outputs:
+      deployed: ${{ steps.secrets.outputs.enabled == 'true' && steps.deploy.outcome == 'success' }}
+    env:
+      HOST: ${{ secrets.HOST }}
+      PORT: ${{ secrets.PORT || '22' }}
+      SSH_USER: ${{ secrets.USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+    steps:
+      - name: Secrets de déploiement
+        id: secrets
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_KEY" ] || [ -z "$DEPLOY_PATH" ]; then
+            echo "::notice::Secrets HOST/USER/SSH_KEY/DEPLOY_PATH absents : pas de déploiement (la GitHub Release est créée)"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.enabled == 'true'
+
+      - uses: actions/download-artifact@v8
+        if: steps.secrets.outputs.enabled == 'true'
+        with:
+          name: site
+          path: dist
+
+      - name: Clé et hôte SSH
+        if: steps.secrets.outputs.enabled == 'true'
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: bash .github/scripts/setup-ssh.sh
+
+      - name: Mise en ligne (rsync, bascule du lien current)
+        id: deploy
+        if: steps.secrets.outputs.enabled == 'true'
+        run: bash .github/scripts/remote.sh deploy "${GITHUB_REF_NAME#v}" dist
+
+      - name: Résumé
+        if: steps.secrets.outputs.enabled == 'true'
+        run: echo "### Déployé ${GITHUB_REF_NAME} dans \`$DEPLOY_PATH/current\`" >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Verify
+    needs: deploy
+    if: needs.deploy.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test de fumée du site en ligne
+        if: env.SITE_URL != ''
+        run: |
+          for attempt in 1 2 3 4; do
+            BASE_URL="$SITE_URL" EXPECTED_VERSION="${GITHUB_REF_NAME#v}" bash .github/scripts/smoke-test.sh && {
+              echo "### Vérifié : $SITE_URL sert la version ${GITHUB_REF_NAME#v}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            }
+            echo "Tentative $attempt en échec, nouvel essai dans 15 s"
+            sleep 15
+          done
+          exit 1
+
+      - name: Sans SITE_URL
+        if: env.SITE_URL == ''
+        run: |
+          echo "::warning::Variable SITE_URL absente, déploiement non vérifié et pas de rollback automatique"
+
+  rollback:
+    name: Verify — rollback
+    needs: [deploy, verify]
+    if: failure() && needs.deploy.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Clé et hôte SSH
+        env:
+          HOST: ${{ secrets.HOST }}
+          PORT: ${{ secrets.PORT || '22' }}
+          SSH_USER: ${{ secrets.USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: bash .github/scripts/setup-ssh.sh
+
+      - name: Restauration de la version précédente
+        run: |
+          bash .github/scripts/remote.sh rollback
+          echo "### ⚠️ Vérification en échec : version précédente restaurée" >> "$GITHUB_STEP_SUMMARY"

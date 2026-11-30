@@ -1,0 +1,23 @@
+# Documentation de dump-cafe
+
+Tout ce qu'il faut savoir sur le café de nuit. La vision est dans [`VISION.md`](../VISION.md), le résumé pour Claude dans [`CLAUDE.md`](../CLAUDE.md).
+
+## Quoi lire
+
+| Je veux… | Je lis |
+| --- | --- |
+| Comprendre le projet et l'ambiance | [`VISION.md`](../VISION.md) |
+| Savoir ce qu'on fait, dans quel ordre | [conception/plan.md](conception/plan.md) puis [journal.md](journal.md) |
+| Savoir pourquoi un choix a été fait | [decisions/](decisions/) |
+| Publier une version, comprendre la CI et le déploiement | [decisions/0002](decisions/0002-versioning-ci-et-deploiement-alwaysdata.md) et [`CHANGELOG.md`](../CHANGELOG.md) |
+| Placer un élément dans la scène | [decisions/0003](decisions/0003-scene-au-repere-320x180.md) |
+| Connaître la licence d'un son, d'une police, d'un asset | [credits.md](credits.md) |
+| Savoir ce qui n'est pas encore tranché | [questions-ouvertes.md](questions-ouvertes.md) |
+
+## Où ranger quoi
+
+- **`conception/`** : le plan par étapes. On le met à jour quand une question est tranchée, pour qu'il reste la référence.
+- **`decisions/`** : un fichier par décision importante, numéroté, à partir de [decisions/modele.md](decisions/modele.md). On ne réécrit pas une décision : on en écrit une nouvelle qui la remplace.
+- **`questions-ouvertes.md`** : les questions en suspens. Une question tranchée y est cochée avec la date et la réponse.
+- **`journal.md`** : l'avancement, étape par étape.
+- **`credits.md`** : chaque contenu d'un tiers, avec sa licence.

@@ -1,0 +1,25 @@
+# Plan de développement
+
+Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; celles marquées d'une version donnent une release. La vision complète est dans [`VISION.md`](../../VISION.md).
+
+## V1 — Le café chill
+
+| # | Étape | Contenu | Version | État |
+| --- | --- | --- | --- | --- |
+| 1 | Socle | `CLAUDE.md`, `.claude/`, `docs/`, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt` | 0.1.0 | en cours |
+| 2 | Scène statique | Palette choisie ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; classe commune `.objet` (survol, focus) | — | à faire |
+| 3 | Pluie | Pluie simple sur le canvas (niveau 1), pause onglet caché, mouvement réduit | 0.2.0 | à faire |
+| 4 | Radio | Pluie générée en Web Audio, lecteur lofi (pistes CC0), volume et coupure | — | à faire |
+| 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
+| 6 | Tasse et objets en travaux | Vapeur animée ; laptop et tableau noir « fermé pour travaux » au survol | — | à faire |
+| 7 | Petits bonus | `rel="me"` Mastodon, compteur de cafés (selon décision) | 0.4.0 | à faire |
+| 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas | 0.5.0 | à faire |
+| 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement, sprites définitifs | 1.0.0 | à faire |
+
+Les sprites dessinés à la main remplacent les rectangles au fil des étapes, sans attendre l'étape 9.
+
+## Après la V1
+
+- **Pluie enrichie** : deux couches (parallaxe) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare).
+- **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList).
+- **V3 — Daily PHP** (pas encore décidé) via le laptop : PHP en WebAssembly dans un Web Worker, défis à graine datée, série stockée dans le navigateur.

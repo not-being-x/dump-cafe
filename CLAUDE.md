@@ -1,0 +1,84 @@
+# dump-cafe — contexte du projet
+
+Site perso et projet fun de Romain, hébergé sur **var-dump.dev** (alwaysdata). Un **café de nuit en pixel art** : on y pose son navigateur pour travailler au calme, vue sur une rue de nuit sous la pluie, musique lofi, tasse fumante. Pas de visée commerciale ni de SEO.
+La vision complète est dans `VISION.md` (texte de Romain, fait foi).
+
+## Où trouver quoi
+
+- `VISION.md` : la vision, la feuille de route V1/V2/V3, la direction artistique, l'hébergement.
+- `docs/` (index : `docs/README.md`) : plan par étapes (`conception/plan.md`), décisions (`decisions/`), avancement (`journal.md`), questions en suspens (`questions-ouvertes.md`), licences (`credits.md`).
+- `.claude/rules/` : consignes chargées selon les fichiers touchés (scène, pixel art et assets, animations et audio, PHP, git et versions, documentation, nommage et commentaires).
+- `.claude/agents/` : `gardien-de-la-scene`, `auditeur-securite`, `verificateur-licences`.
+- `.claude/skills/` : `lancer`, `nouvel-objet`, `trancher`, `fin-etape`.
+- `.claude/scripts/` : hooks (protection des `.env`, `php -l`, ESLint).
+- `scripts/` : `validate.sh` (même validation en local et en CI), `release.mjs` et `changelog.mjs`, hook git `commit-msg`.
+- `.github/workflows/ci.yml` : CI/CD (voir « Versions et CI »).
+
+## Principes (importants)
+
+- **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
+- **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003).
+- Calques : extérieur → pluie (canvas) → décor fixe → objets interactifs.
+- Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
+- **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
+- Musique uniquement sous **licence libre** (CC0 ou équivalent), notée dans `docs/credits.md` avant l'ajout.
+- Aucune exécution de code d'un visiteur côté serveur. Pas de base de données en V1.
+- `localStorage` toujours dans un `try/catch`, jamais pour des données importantes.
+
+## Stack (décidée, décision 0001)
+
+- **Astro 7** en sortie statique, **SCSS**, **JS vanilla** ; `<canvas>` et **Web Audio API**.
+- **PHP 8.5** pour le dynamique léger, dans `public/` (`coffee.php` → `/coffee` en 418 via `.htaccess`).
+- Node 24 (`.nvmrc`). Outils : `astro check` (TypeScript 6, vérifie aussi le JS), ESLint, Vitest (`tests/`).
+- En local, sur macOS, sans Docker : `npm run dev` (Astro) et `php -S` sur `dist/` pour le PHP (skill `lancer`).
+
+## Structure
+
+```text
+src/pages/index.astro        la page unique
+src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
+src/components/Scene.astro   la scène et ses calques
+src/components/objets/       un composant par objet interactif
+src/scripts/scene/           mise à l'échelle, boucle d'animation
+src/scripts/objets/          un module de comportement par objet
+src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
+src/assets/                  exports Aseprite (PNG + JSON de coordonnées)
+public/                      coffee.php, .htaccess, audio/
+tests/                       Vitest (logique pure)
+```
+
+## Ce qui existe déjà
+
+- **Étape 1 (socle) en cours** : configuration Claude, docs, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt`. Détail : `docs/journal.md`.
+
+## Étapes (détail : `docs/conception/plan.md`)
+
+1. Socle → 0.1.0 (**en cours**)
+2. Scène statique (palette, décor en rectangles aux bonnes coordonnées)
+3. Pluie niveau 1 → 0.2.0
+4. Radio : pluie Web Audio + lofi
+5. Horloge Pomodoro → 0.3.0
+6. Tasse fumante, laptop et tableau noir « fermé pour travaux »
+7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0
+8. Mobile portrait → 0.5.0
+9. Mise en ligne sur var-dump.dev → 1.0.0
+
+Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V3 Daily PHP (pas décidée).
+
+## Questions ouvertes (à demander à Romain, ne pas inventer)
+
+Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : la palette (étape 2), les sources de musique CC0 (étape 4), les durées du Pomodoro (étape 5). Une réponse s'enregistre avec le skill `trancher`.
+
+## Versions et CI
+
+- Branches : `dev` (travail) et `prod` (releases). Commits en Conventional Commits : type anglais, description française (`feat(pluie): animer la pluie sur le canvas`).
+- SemVer : 0.1.0 à la première release (le socle), 1.0.0 à la mise en ligne sur var-dump.dev. `npm run release:patch|minor|major` sur `prod` uniquement, puis ramener le commit de release sur `dev` (`git merge --ff-only prod`).
+- CI : `dev` → validate + build ; `prod`/PR → + test (Vitest, test de fumée) ; tag → + GitHub Release, déploiement rsync sur alwaysdata (lien `current`), vérification, rollback. Déploiement sauté tant que les secrets manquent (décision 0002).
+- **Claude ne commite et ne pousse jamais** : il donne à Romain les commandes à taper et un message de commit d'une ligne.
+- `npm run validate` et `npm test` avant de pousser. Détail : `.claude/rules/git-et-versions.md`.
+
+## Conventions
+
+- Code : des noms explicites plutôt que des commentaires ; un commentaire seulement si nécessaire, court et en français (`.claude/rules/nommage-et-commentaires.md`).
+- Langue : français pour les textes de la scène, les messages et la documentation ; vocabulaire de la scène en français dans le code (`scene`, `calque`, `pluie`, `tasse`).
+- Secrets : aucun pour l'instant ; jamais de `.env` lu, affiché ou commité. Les secrets de déploiement vivent dans GitHub.

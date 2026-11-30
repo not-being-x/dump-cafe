@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Refuse un message hors Conventional Commits : il n'apparaîtrait pas dans le CHANGELOG.
+premiere_ligne="$(head -n 1 "$1")"
+motif='^(feat|fix|refactor|style|perf|docs|chore|build|ci|test|revert)(\(.+\))?!?: .+'
+
+case "$premiere_ligne" in
+  Merge\ *|Revert\ *|fixup!*|squash!*) exit 0 ;;
+esac
+
+if [[ ! "$premiere_ligne" =~ $motif ]]; then
+  echo "✗ Message hors Conventional Commits : « $premiere_ligne »" >&2
+  echo "  Attendu : type(portée facultative): description — ex. feat(pluie): animer la pluie sur le canvas" >&2
+  echo "  Types : feat fix refactor style perf docs chore build ci test revert" >&2
+  exit 1
+fi

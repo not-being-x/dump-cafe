@@ -1,0 +1,40 @@
+@use 'palette' as *;
+
+:root {
+  --echelle: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: $nuit-profonde;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.scene {
+  position: relative;
+  width: 320px;
+  height: 180px;
+  transform: scale(var(--echelle));
+  image-rendering: pixelated;
+  background: $nuit;
+}
+
+.calque {
+  position: absolute;
+  inset: 0;
+  width: 320px;
+  height: 180px;
+}

@@ -1,0 +1,65 @@
+---
+name: lancer
+description: Lance dump-cafe en local (serveur de dev Astro, build et prévisualisation, PHP pour /coffee), lance les tests et la validation comme la CI, et donne la recette de chaque étape. À utiliser pour lancer, relancer ou vérifier le site en local, ou pour diagnostiquer un problème de build.
+---
+
+# Lancer dump-cafe en local
+
+Environnement : macOS, Node 24 (`.nvmrc`), PHP 8.5 en local. Pas de Docker.
+
+## 1. Préparer
+
+```bash
+npm ci        # active aussi le hook commit-msg (script prepare)
+```
+
+## 2. Développer
+
+```bash
+npm run dev   # http://localhost:4321, rechargement à chaud
+```
+
+- La scène occupe l'écran, centrée, agrandie d'un facteur entier (`--echelle` sur `<html>`) ; les bords nets.
+- Redimensionner la fenêtre : le facteur change par paliers (1920 × 1080 → 6, 1280 × 720 → 4).
+- `npm run dev` ne sert pas le PHP : voir la section 3.
+
+## 3. Build, PHP et test de fumée
+
+```bash
+npm run build
+php -S 127.0.0.1:8080 -t dist
+# dans un autre terminal :
+BASE_URL=http://127.0.0.1:8080 COFFEE_PATH=/coffee.php bash .github/scripts/smoke-test.sh
+```
+
+- Attendu : `✓ Scène servie, /coffee.php en 418, version X.Y.Z`.
+- `php -S` ignore `.htaccess` : `/coffee` (sans `.php`) ne marche qu'en ligne, sur l'Apache d'alwaysdata.
+- `npm run preview` sert le build sans PHP.
+
+## 4. Vérifier comme la CI
+
+```bash
+npm test            # Vitest
+npm run validate    # astro check, ESLint, php -l
+npm audit --omit=dev --audit-level=high
+```
+
+Après un push de Romain : `gh run list`, `gh run view --log-failed`.
+
+## 5. Recettes par étape
+
+Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill `fin-etape`) : ce que Romain fait, ce qu'il doit voir.
+
+### Tester le socle (étape 1)
+
+1. `npm run dev` : fond bleu nuit, rectangle 320 × 180 centré et agrandi, sans flou.
+2. Fenêtre en 1280 × 720 puis 1920 × 1080 : `getComputedStyle(document.documentElement).getPropertyValue('--echelle')` vaut 4 puis 6.
+3. Section 3 : test de fumée vert, `curl -i http://127.0.0.1:8080/coffee.php` répond `418`.
+4. `echo "truc" > /tmp/m && scripts/git-hooks/commit-msg /tmp/m` refuse ; `echo "feat(scene): poser la scene" > /tmp/m && scripts/git-hooks/commit-msg /tmp/m` accepte.
+
+## Problèmes fréquents
+
+- **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.
+- **`node_modules absent`** dans `validate` : `npm ci`.
+- **Port 4321 pris** : `npm run dev -- --port 4322`.
+- **Pixels flous** : facteur non entier (zoom du navigateur différent de 100 %) ou `image-rendering` manquant sur un sprite.
