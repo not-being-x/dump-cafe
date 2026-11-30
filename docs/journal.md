@@ -2,6 +2,29 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Ambiance : lumière, ombres, pluie niveau 2
+
+**Fait**
+
+- Romain a reçu un retour visuel (intérieur sans chaleur, bas d'écran vide, pluie uniforme, premier rang d'immeubles plat, objets bruts) et a choisi de tout traiter, avec du tramage de la palette plutôt que de la transparence (décision [0005](decisions/0005-lumiere-et-ombre-par-tramage.md)).
+- `src/scene/tramage.js` : damier de Bayer 4 × 4 (`couleurTramee`) et tramage en lignes (`rangeesTramees`, `regrouperLesRangees`).
+- `src/scene/lumiere.js` : lampe suspendue (fil, abat-jour en escalier, ampoule), halo `vieux-rose` tramé sur le mur (canvas `calque--lumiere` dessiné une fois), flaque orange et ambre sur le plateau ; reflets sur le laptop et la tasse.
+- `src/scene/disposition.js` : `MUR` (plafond tramé en lignes), `TABLE` en rangées (plateau, liseré, ombre, moulure, face qui plonge vers l'`encre`), plante avec feuilles et bord du pot, laptop avec écran de code et clavier, tasse sur soucoupe ; `BANDES_DU_PROLONGEMENT` reprend toutes les rangées.
+- Pluie niveau 2 (`COUCHES_DE_LA_PLUIE`) : couche lointaine (80 gouttes de 2-3 px, 50-70 px/s, `bleu-acier`) puis proche (45 gouttes de 4-7 px, 120-170 px/s, `sarcelle`), même vent.
+- `src/scene/exterieur.js` : premier rang en `bleu-acier`, `mousse` ou `prune`, sommets plus variés, arête sombre, antennes, cheminées, réservoirs.
+- Vérifié : 73 tests, `validate`, build, test de fumée ; dans Chrome (1866 × 892) : rendu conforme, captures avant et après ; pluie 0,07 ms de script par image, halo 1,1 ms une seule fois.
+- Revue `gardien-de-la-scene` suivie : rosace de la lampe à 2 px du bord haut (fil non coupé par le prolongement sur un écran plus haut que 16:9), `LAMPE`, `RAYON_DU_HALO` et `FLAQUE` dans `disposition.js`, pas d'arête sur un immeuble coupé par le cadre, statut de 0003.
+
+**Reste**
+
+- Romain : regarder en 4:3 (fenêtre non redimensionnable par l'outil de Claude) ; ajuster à l'œil la position de la lampe et la force du halo si besoin (`LAMPE`, `RAYON_DU_HALO`).
+- Vapeur de la tasse : étape 6.
+
+**Problèmes rencontrés**
+
+- Le halo ne peut pas être dessiné dans le décor SVG sans des milliers de rectangles : canvas dessiné une fois.
+- Le mur uni ne doit pas être redessiné par le décor, sinon il cacherait le halo : seules les rangées du plafond y sont.
+
 ## 30/11/2026 — Le café en plein écran
 
 **Fait**

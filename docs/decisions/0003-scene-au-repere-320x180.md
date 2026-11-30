@@ -1,6 +1,6 @@
 # 0003 — La scène est le site, au repère 320 × 180
 
-Date : 30/11/2026 · Statut : acceptée, complétée par [0004](0004-decor-prolonge-jusqu-aux-bords.md) · Décidé par : Romain
+Date : 30/11/2026 · Statut : acceptée, complétée par [0004](0004-decor-prolonge-jusqu-aux-bords.md) et [0005](0005-lumiere-et-ombre-par-tramage.md) (calques) · Décidé par : Romain
 
 ## Contexte
 

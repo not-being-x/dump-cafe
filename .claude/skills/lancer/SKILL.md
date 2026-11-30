@@ -83,6 +83,16 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 5. Réglages système > Accessibilité > Affichage > « Réduire les animations » (ou DevTools > Rendering > `prefers-reduced-motion: reduce`) : pluie plus clairsemée et deux fois plus lente, sans recharger la page.
 6. Console du navigateur : aucune erreur. DevTools > Performance : chaque image prend bien moins de 1 ms de script.
 
+### Tester l'ambiance (lumière, ombres, pluie niveau 2)
+
+1. Lampe suspendue au-dessus de la table (fil depuis le plafond, devant la vitre) ; halo `vieux-rose` tramé sur le mur autour d'elle, sans déborder sur la vitre ni son cadre ; flaque orange et ambre sur le plateau ; bord droit du laptop et côté gauche de la tasse éclairés.
+2. Plafond assombri en lignes vers le haut ; au-dessus de la scène, l'écran continue en `ardoise`.
+3. Sous le plateau : ombre, face `ardoise` avec moulure, puis passage en lignes vers `encre` ; sous la scène, l'écran continue en `encre`. Zoomer sur les bords gauche et droit de la scène : aucune couture, ni au plafond ni sur la table.
+4. Pluie en deux couches : petites gouttes `bleu-acier` lentes derrière, traits `sarcelle` rapides devant, même angle.
+5. Premier rang d'immeubles : couleurs variées (`bleu-acier`, `mousse`, `prune`), arête sombre à droite, antennes, cheminées ou réservoirs sur certains toits.
+6. Laptop : lignes de code à l'écran, clavier au premier plan ; plante avec feuilles qui dépassent ; tasse sur sa soucoupe.
+7. Fenêtre en 4:3 (ex. 1024 × 768) : le bas de l'écran est une ombre franche sous la table, pas une bande grise plate.
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.

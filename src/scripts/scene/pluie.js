@@ -1,16 +1,22 @@
 import { HAUTEUR_SCENE, LARGEUR_SCENE } from '../../scene/disposition.js';
 import { couleur } from '../../scene/palette.js';
-import { avancerPluie, creerPluie, pixelsDeLaGoutte, reglagesDeLaPluie } from '../../scene/pluie.js';
+import { COUCHES_DE_LA_PLUIE, avancerPluie, creerPluie, pixelsDeLaGoutte, reglagesDeLaPluie } from '../../scene/pluie.js';
 import { creerTirage } from '../../scene/tirage.js';
 import { demarrerBoucle } from './boucle.js';
 
+function creerLesCouches(tirage, mouvementReduit) {
+  return COUCHES_DE_LA_PLUIE.map((couche) => {
+    const reglages = reglagesDeLaPluie(mouvementReduit, couche);
+    return { reglages, gouttes: creerPluie({ tirage, reglages }) };
+  });
+}
+
 // Tout le canvas est effacé : des traînées débordent de la vitre, cachées aujourd'hui par le découpage seulement.
-function dessinerLaPluie(contexte, gouttes, reglages) {
+function dessinerLaPluie(contexte, couches) {
   contexte.clearRect(0, 0, LARGEUR_SCENE, HAUTEUR_SCENE);
-  for (const nomDeCouleur of ['bleu-acier', 'menthe']) {
-    contexte.fillStyle = couleur(nomDeCouleur);
+  for (const { reglages, gouttes } of couches) {
+    contexte.fillStyle = couleur(reglages.couleur);
     for (const goutte of gouttes) {
-      if (goutte.couleur !== nomDeCouleur) continue;
       for (const pixel of pixelsDeLaGoutte(goutte, reglages.biais)) contexte.fillRect(pixel.x, pixel.y, 1, 1);
     }
   }
@@ -23,18 +29,16 @@ export function animerLaPluie(canvas) {
 
   const tirage = creerTirage(Date.now());
   const preferenceDeMouvement = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reglages = reglagesDeLaPluie(preferenceDeMouvement.matches);
-  let gouttes = creerPluie({ tirage, reglages });
+  let couches = creerLesCouches(tirage, preferenceDeMouvement.matches);
 
   const suivreLaPreference = (evenement) => {
-    reglages = reglagesDeLaPluie(evenement.matches);
-    gouttes = creerPluie({ tirage, reglages });
+    couches = creerLesCouches(tirage, evenement.matches);
   };
   preferenceDeMouvement.addEventListener('change', suivreLaPreference);
 
   const arreterLaBoucle = demarrerBoucle((deltaEnSecondes) => {
-    avancerPluie(gouttes, deltaEnSecondes, { tirage, reglages });
-    dessinerLaPluie(contexte, gouttes, reglages);
+    for (const { reglages, gouttes } of couches) avancerPluie(gouttes, deltaEnSecondes, { tirage, reglages });
+    dessinerLaPluie(contexte, couches);
   });
 
   return function arreter() {

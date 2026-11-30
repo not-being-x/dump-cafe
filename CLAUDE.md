@@ -18,7 +18,8 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 
 - **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
-- Calques : extérieur → pluie (canvas) → décor fixe → objets interactifs.
+- Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches) → décor fixe → objets interactifs.
+- Lumière et ombre **par tramage** de la palette, jamais par transparence : damier loin des bords (halo), lignes horizontales près des bords (plafond, bas de la table).
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
@@ -38,7 +39,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js, tirage.js
+src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, halo), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -58,6 +59,8 @@ tests/                       Vitest (logique pure)
 - **Étape 3 (pluie niveau 1) faite** : environ 120 gouttes de 3 à 6 px en biais (1 pour 4), `menthe` et `bleu-acier`, sur le canvas découpé à la vitre ; logique pure dans `src/scene/pluie.js`, dessin dans `src/scripts/scene/pluie.js`, boucle commune `demarrerBoucle()` (`src/scripts/scene/boucle.js`, pause onglet caché) ; mouvement réduit : 40 % des gouttes, moitié de la vitesse.
 
 - **Plein écran** (30/11/2026, décision 0004) : la scène reste au facteur entier, le mur et la table se prolongent jusqu'aux bords (`cadrerLaScene()`, `degradeDuProlongement()`).
+
+- **Ambiance** (30/11/2026, retour visuel reçu par Romain) : lampe suspendue et halo tramé, flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 

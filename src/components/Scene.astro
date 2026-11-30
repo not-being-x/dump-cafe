@@ -11,6 +11,7 @@ const prolongement = `background: ${degradeDuProlongement()};`;
 
 <div class="prolongement" style={prolongement} aria-hidden="true"></div>
 <main class="scene" aria-label="Un café de nuit, la pluie tombe derrière la fenêtre">
+  <canvas class="calque calque--lumiere" width="320" height="180" aria-hidden="true"></canvas>
   <div class="calque calque--exterieur" style={decoupeDeLaVitre}>
     <Exterieur />
   </div>
@@ -25,9 +26,12 @@ const prolongement = `background: ${degradeDuProlongement()};`;
 
 <script>
   import { cadrerLaScene } from '../scripts/scene/echelle.js';
+  import { dessinerLaLumiere } from '../scripts/scene/lumiere.js';
   import { animerLaPluie } from '../scripts/scene/pluie.js';
 
   cadrerLaScene();
+  const canvasDeLaLumiere = document.querySelector('.calque--lumiere');
+  if (canvasDeLaLumiere instanceof HTMLCanvasElement) dessinerLaLumiere(canvasDeLaLumiere);
   const canvasDeLaPluie = document.querySelector('.calque--pluie');
   if (canvasDeLaPluie instanceof HTMLCanvasElement) animerLaPluie(canvasDeLaPluie);
 </script>

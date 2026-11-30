@@ -13,6 +13,20 @@ describe('extérieur généré', () => {
     expect(genererExterieur(42)).not.toEqual(genererExterieur(43));
   });
 
+  it('varie les couleurs du premier rang, et ajoute arêtes et toits', () => {
+    const [, premierRang] = genererExterieur().rangees;
+    expect(new Set(premierRang.immeubles.map((i) => i.couleur)).size).toBeGreaterThanOrEqual(2);
+    expect(premierRang.details.length).toBeGreaterThan(premierRang.immeubles.length / 2);
+  });
+
+  it('ne pose pas d’arête contre le cadre droit de la vitre', () => {
+    for (const graine of [1, 2026, 99999]) {
+      const [, premierRang] = genererExterieur(graine).rangees;
+      const aretes = premierRang.details.filter((d) => d.largeur === 1 && d.hauteur > 5);
+      for (const arete of aretes) expect(arete.x).toBeLessThan(FENETRE.x + FENETRE.largeur - 1);
+    }
+  });
+
   it('tire des nombres entre 0 et 1', () => {
     const tirage = creerTirage(7);
     for (let i = 0; i < 1000; i += 1) {

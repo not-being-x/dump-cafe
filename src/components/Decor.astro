@@ -1,6 +1,7 @@
 ---
 import Rectangles from './Rectangles.astro';
 import { DECOR } from '../scene/disposition.js';
+import { decorDeLaLumiere } from '../scene/lumiere.js';
 ---
 
-<Rectangles rectangles={DECOR} />
+<Rectangles rectangles={[...DECOR, ...decorDeLaLumiere()]} />

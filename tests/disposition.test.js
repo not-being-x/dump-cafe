@@ -3,6 +3,7 @@ import {
   BANDES_DU_PROLONGEMENT,
   COULEUR_DU_MUR,
   DECOR,
+  MUR,
   TABLE,
   FENETRE,
   HAUTEUR_SCENE,
@@ -75,14 +76,27 @@ describe('disposition bureau', () => {
 });
 
 describe('prolongement du décor autour de la scène', () => {
-  it('reprend le mur puis chaque bande de la table', () => {
-    expect(BANDES_DU_PROLONGEMENT.map((b) => b.couleur)).toEqual([COULEUR_DU_MUR, ...TABLE.map((t) => t.couleur)]);
+  const rangees = [...MUR, ...TABLE];
+
+  it('couvre la scène de 0 à 180 en rangées contiguës : le mur, puis la table', () => {
+    expect(rangees[0].y).toBe(0);
+    rangees.slice(1).forEach((r, i) => expect(r.y).toBe(rangees[i].y + rangees[i].hauteur));
+    expect(rangees.at(-1).y + rangees.at(-1).hauteur).toBe(HAUTEUR_SCENE);
+    expect(TABLE[0]).toMatchObject({ y: 138, couleur: 'bois' });
   });
 
-  it('fait traverser toute la scène à la table, jusqu’en bas', () => {
-    const derniere = TABLE.at(-1);
-    expect(derniere.y + derniere.hauteur).toBe(HAUTEUR_SCENE);
-    TABLE.slice(1).forEach((bande, rang) => expect(bande.y).toBe(TABLE[rang].y + TABLE[rang].hauteur));
+  it('assombrit le plafond vers le haut et plonge le bas de la table dans l’ombre', () => {
+    expect(MUR[0].couleur).toBe('ardoise');
+    expect(MUR.at(-1).couleur).toBe(COULEUR_DU_MUR);
+    expect(TABLE.at(-1).couleur).toBe('encre');
+  });
+
+  it('reprend exactement les rangées du mur et de la table, regroupées', () => {
+    const couleurAuY = (bandes, y) => bandes.filter((b) => b.y <= y).at(-1).couleur;
+    for (let y = 0; y < HAUTEUR_SCENE; y += 1) {
+      expect(couleurAuY(BANDES_DU_PROLONGEMENT, y)).toBe(couleurAuY(rangees, y));
+    }
+    BANDES_DU_PROLONGEMENT.slice(1).forEach((b, i) => expect(b.couleur).not.toBe(BANDES_DU_PROLONGEMENT[i].couleur));
   });
 
   it('a le même mur en JS et en SCSS', () => {
@@ -90,12 +104,12 @@ describe('prolongement du décor autour de la scène', () => {
     expect(scss).toMatch(new RegExp(`^\\$mur: \\$${COULEUR_DU_MUR};`, 'm'));
   });
 
-  it('produit un dégradé à arrêts nets, aligné sur la scène', () => {
+  it('produit un dégradé à arrêts nets, aligné sur la scène, de l’ardoise du plafond à l’encre du sol', () => {
     const degrade = degradeDuProlongement();
     expect(degrade).toMatch(/^linear-gradient\(to bottom, /);
-    expect(degrade).toContain(`${PALETTE.prune} 0%`);
+    expect(degrade).toContain(`${PALETTE.ardoise} 0%`);
     expect(degrade).toContain(`${PALETTE.prune} calc(var(--decalage-y) + var(--echelle) * 138px)`);
     expect(degrade).toContain(`${PALETTE.bois} calc(var(--decalage-y) + var(--echelle) * 138px)`);
-    expect(degrade).toContain(`${PALETTE.ardoise} 100%`);
+    expect(degrade).toContain(`${PALETTE.encre} 100%`);
   });
 });

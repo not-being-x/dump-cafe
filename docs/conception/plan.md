@@ -20,6 +20,7 @@ Les sprites dessinés à la main remplacent les rectangles au fil des étapes, s
 
 ## Après la V1
 
-- **Pluie enrichie** : deux couches (parallaxe) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare).
+- **Pluie enrichie** : deux couches (parallaxe, **fait le 30/11/2026**, en avance) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare).
+- **Ambiance** (fait le 30/11/2026) : lampe et halo tramé, ombres du plafond et de la table, ville et objets enrichis.
 - **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList).
 - **V3 — Daily PHP** (pas encore décidé) via le laptop : PHP en WebAssembly dans un Web Worker, défis à graine datée, série stockée dans le navigateur.

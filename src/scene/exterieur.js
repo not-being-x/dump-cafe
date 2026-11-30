@@ -16,13 +16,43 @@ const TAILLE_FENETRE = 2;
 const PAS_HORIZONTAL = 4;
 const PAS_VERTICAL = 5;
 
+// Couleurs tirées par immeuble : une couleur répétée pèse plus lourd.
 const RANGEES = [
-  { couleur: 'ardoise', largeurs: [10, 22], sommets: [30, 52], probabiliteDeTrou: 0, probabiliteAllumee: 0.12 },
-  { couleur: 'bleu-acier', largeurs: [14, 30], sommets: [48, 72], probabiliteDeTrou: 0.3, probabiliteAllumee: 0.25 },
+  { couleurs: ['ardoise'], largeurs: [10, 22], sommets: [30, 52], probabiliteDeTrou: 0, probabiliteAllumee: 0.12, avecDetails: false },
+  {
+    couleurs: ['bleu-acier', 'bleu-acier', 'bleu-acier', 'mousse', 'prune'],
+    largeurs: [12, 28],
+    sommets: [42, 74],
+    probabiliteDeTrou: 0.3,
+    probabiliteAllumee: 0.25,
+    avecDetails: true,
+  },
 ];
+
+const COULEUR_DE_L_ARETE = { 'bleu-acier': 'ardoise', mousse: 'ardoise', prune: 'encre', ardoise: 'encre' };
+
+// Arête sombre à droite (volume) et, parfois, un détail sur le toit : antenne, cheminée ou réservoir.
+// L'arête n'est posée que si le vrai bord droit de l'immeuble est visible (pas coupé par le cadre).
+function detailsDeLImmeuble(tirage, immeuble, vitre, bordDroitEstVisible) {
+  const details = bordDroitEstVisible
+    ? [{ x: immeuble.x + immeuble.largeur - 1, y: immeuble.y, largeur: 1, hauteur: immeuble.hauteur, couleur: COULEUR_DE_L_ARETE[immeuble.couleur] }]
+    : [];
+  const tirageDuToit = tirage();
+  const place = immeuble.largeur - 6;
+  if (place < 1 || tirageDuToit > 0.6) return details;
+  const x = immeuble.x + 2 + Math.floor(tirage() * place);
+  const toit = tirageDuToit < 0.25
+    ? { x, y: immeuble.y - 5, largeur: 1, hauteur: 5, couleur: 'encre' }
+    : tirageDuToit < 0.45
+      ? { x, y: immeuble.y - 3, largeur: 2, hauteur: 3, couleur: 'ardoise' }
+      : { x, y: immeuble.y - 4, largeur: 4, hauteur: 4, couleur: 'ardoise' };
+  if (toit.y >= vitre.y && toit.x + toit.largeur <= vitre.x + vitre.largeur) details.push(toit);
+  return details;
+}
 
 function genererRangee(tirage, rangee, vitre, solY) {
   const immeubles = [];
+  const details = [];
   const fenetresAllumees = [];
   const finX = vitre.x + vitre.largeur;
   let x = vitre.x - entierEntre(tirage, 0, 6);
@@ -35,7 +65,10 @@ function genererRangee(tirage, rangee, vitre, solY) {
       const debut = Math.max(x, vitre.x);
       const fin = Math.min(x + largeur, finX);
       if (fin > debut) {
-        immeubles.push({ x: debut, y: sommetY, largeur: fin - debut, hauteur: solY - sommetY, couleur: rangee.couleur });
+        const couleur = rangee.couleurs[Math.floor(tirage() * rangee.couleurs.length)];
+        const immeuble = { x: debut, y: sommetY, largeur: fin - debut, hauteur: solY - sommetY, couleur };
+        immeubles.push(immeuble);
+        if (rangee.avecDetails) details.push(...detailsDeLImmeuble(tirage, immeuble, vitre, x + largeur <= finX));
         for (let fy = sommetY + 3; fy + TAILLE_FENETRE <= solY - 3; fy += PAS_VERTICAL) {
           for (let fx = x + 2; fx + TAILLE_FENETRE <= x + largeur - 2; fx += PAS_HORIZONTAL) {
             const estDansLaVitre = fx >= vitre.x && fx + TAILLE_FENETRE <= finX;
@@ -50,7 +83,7 @@ function genererRangee(tirage, rangee, vitre, solY) {
     }
     x += largeur + (estUnTrou ? 0 : entierEntre(tirage, 0, 2));
   }
-  return { immeubles, fenetresAllumees };
+  return { immeubles, details, fenetresAllumees };
 }
 
 export function genererExterieur(graine = GRAINE_DU_PAYSAGE, vitre = FENETRE) {
@@ -79,5 +112,5 @@ export function genererExterieur(graine = GRAINE_DU_PAYSAGE, vitre = FENETRE) {
 
 // Du fond vers l'avant : chaque rangée avec ses fenêtres, pour que la rangée proche cache la lointaine.
 export function rectanglesDansLOrdre({ ciel, rangees, rue }) {
-  return [...ciel, ...rangees.flatMap(({ immeubles, fenetresAllumees }) => [...immeubles, ...fenetresAllumees]), ...rue];
+  return [...ciel, ...rangees.flatMap(({ immeubles, details, fenetresAllumees }) => [...immeubles, ...details, ...fenetresAllumees]), ...rue];
 }
