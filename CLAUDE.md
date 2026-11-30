@@ -60,7 +60,7 @@ tests/                       Vitest (logique pure)
 
 - **Plein écran** (30/11/2026, décision 0004) : la scène reste au facteur entier, le mur et la table se prolongent jusqu'aux bords (`cadrerLaScene()`, `degradeDuProlongement()`).
 
-- **Ambiance** (30/11/2026, retour visuel reçu par Romain) : lampe suspendue et halo tramé, flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
+- **Ambiance** (30/11/2026, retours visuels reçus par Romain) : lampe de bureau sur la table à droite de la tasse (`LAMPE`, rien devant la vitre), halo en zone pleine et anneau en damier (`HALO`), flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 

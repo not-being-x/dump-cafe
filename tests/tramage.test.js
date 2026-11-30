@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { couleurTramee, rangeesTramees, regrouperLesRangees, seuilDeBayer } from '../src/scene/tramage.js';
+import { couleurEnZones, couleurTramee, rangeesTramees, regrouperLesRangees, seuilDeBayer } from '../src/scene/tramage.js';
 
 const blocDe4Par4 = (rappel) => Array.from({ length: 16 }, (_, i) => rappel(i % 4, Math.floor(i / 4)));
 
@@ -59,5 +59,27 @@ describe('regrouperLesRangees', () => {
       { y: 1, hauteur: 2, couleur: 'a' },
       { y: 3, hauteur: 1, couleur: 'b' },
     ])).toEqual([{ y: 0, hauteur: 3, couleur: 'a' }, { y: 3, hauteur: 1, couleur: 'b' }]);
+  });
+});
+
+describe('couleurEnZones', () => {
+  const zones = [{ jusqua: 5, couleur: 'ambre' }, { jusqua: 12, couleur: 'orange' }];
+
+  it('donne une couleur pleine au cœur de chaque zone', () => {
+    for (const [x, y] of [[0, 0], [1, 0], [0, 1]]) {
+      expect(couleurEnZones(1, zones, x, y)).toBe('ambre');
+      expect(couleurEnZones(7, zones, x, y)).toBe('orange');
+    }
+  });
+
+  it('alterne en damier régulier dans la frange, vers la zone suivante puis vers rien', () => {
+    expect(couleurEnZones(4, zones, 0, 0)).toBe('ambre');
+    expect(couleurEnZones(4, zones, 1, 0)).toBe('orange');
+    expect(couleurEnZones(11, zones, 0, 0)).toBe('orange');
+    expect(couleurEnZones(11, zones, 1, 0)).toBeNull();
+  });
+
+  it('ne donne rien au-delà de la dernière zone', () => {
+    expect(couleurEnZones(12, zones, 0, 0)).toBeNull();
   });
 });

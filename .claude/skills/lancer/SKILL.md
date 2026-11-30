@@ -85,7 +85,7 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 
 ### Tester l'ambiance (lumière, ombres, pluie niveau 2)
 
-1. Lampe suspendue au-dessus de la table (fil depuis le plafond, devant la vitre) ; halo `vieux-rose` tramé sur le mur autour d'elle, sans déborder sur la vitre ni son cadre ; flaque orange et ambre sur le plateau ; bord droit du laptop et côté gauche de la tasse éclairés.
+1. Lampe de bureau sur la table, à droite de la tasse ; rien devant la vitre. Halo sur le mur : cœur `vieux-rose` plein, anneau en damier régulier, sans points épars ; flaque ambre puis orange sur le plateau autour du socle ; côté droit de la tasse éclairé.
 2. Plafond assombri en lignes vers le haut ; au-dessus de la scène, l'écran continue en `ardoise`.
 3. Sous le plateau : ombre, face `ardoise` avec moulure, puis passage en lignes vers `encre` ; sous la scène, l'écran continue en `encre`. Zoomer sur les bords gauche et droit de la scène : aucune couture, ni au plafond ni sur la table.
 4. Pluie en deux couches : petites gouttes `bleu-acier` lentes derrière, traits `sarcelle` rapides devant, même angle.

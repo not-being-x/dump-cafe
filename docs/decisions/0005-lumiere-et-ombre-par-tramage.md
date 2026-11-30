@@ -22,6 +22,12 @@ D'après un retour visuel, l'intérieur manquait de chaleur : un mur mauve unifo
 - Les sprites dessinés à la main suivront la même règle : ombres et reflets en tramage dans Aseprite, avec la palette.
 - Sans JavaScript, le halo ne s'affiche pas (le reste de la scène, si).
 
+## Précision du 30/11/2026
+
+D'après un second retour visuel, la lampe suspendue coupait la vue sur la ville et le halo tramé de Bayer se lisait comme du grain. La décision reste la même (tramage, pas de transparence), mais :
+- la lampe devient une **lampe de bureau** posée sur la table, à droite de la tasse : rien devant la vitre ;
+- le halo et la flaque sont faits de **zones pleines** séparées par une **frange en damier régulier** (`couleurEnZones`), et non plus d'un dégradé de Bayer étalé.
+
 ## Options écartées
 
 - Dégradé radial semi-transparent : plus doux, mais hors palette et moins « pixel ».

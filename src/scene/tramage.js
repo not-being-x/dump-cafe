@@ -19,6 +19,18 @@ export function couleurTramee(niveau, rampe, x, y) {
   return position - rang > seuilDeBayer(x, y) ? rampe[rang + 1] : rampe[rang];
 }
 
+// Lumière en zones pleines concentriques, séparées par une seule frange en damier à 50 % :
+// un dégradé de Bayer étalé sur toute la distance donnerait des points épars, comme du grain.
+// zones : [{ jusqua, couleur }] du centre vers l'extérieur ; au-delà de la dernière, null.
+export function couleurEnZones(distance, zones, x, y, largeurDeFrange = 2) {
+  const rang = zones.findIndex((zone) => distance < zone.jusqua);
+  if (rang === -1) return null;
+  const zone = zones[rang];
+  const estDansLaFrange = distance >= zone.jusqua - largeurDeFrange;
+  if (!estDansLaFrange || (x + y) % 2 === 0) return zone.couleur;
+  return zones[rang + 1]?.couleur ?? null;
+}
+
 // Tramage en lignes : une rangée d'1 px par y, qui passe de la première couleur à la seconde de haut en bas.
 // Les rangées sont horizontales, donc prolongeables hors de la scène sans couture (décision 0004).
 export function rangeesTramees({ debut, fin, depuis, vers }) {

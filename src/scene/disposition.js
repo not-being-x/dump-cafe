@@ -23,11 +23,11 @@ const CADRE_DU_TABLEAU = { x: 226, y: 58, largeur: 80, hauteur: 52 };
 export const COULEUR_DU_MUR = 'prune';
 const Y_DU_PLATEAU = 138;
 
-// Lampe suspendue au-dessus de la table, entre le laptop et la tasse ; sa rosace est dans le plafond,
-// à 2 px du bord haut, pour que le fil ne soit pas coupé par le prolongement au-dessus de la scène.
-export const LAMPE = { x: 160, rosaceY: 2, abatJourY: 104, abatJourHauteur: 6, ampouleY: 110 };
-export const RAYON_DU_HALO = 48;
-export const FLAQUE = { demiLargeur: 24, retrecissementParRangee: 4 };
+// Lampe de bureau posée sur la table, à droite de la tasse, sous l'étagère : rien devant la vitre.
+export const LAMPE = { x: 205, abatJourY: 110, abatJourHauteur: 7, ampouleY: 117, socleY: 135 };
+// Halo sur le mur : un cœur plein autour de l'ampoule, puis un anneau en damier régulier (teinte intermédiaire).
+export const HALO = { rayonPlein: 30, largeurDeFrange: 12 };
+export const FLAQUE = { demiLargeur: 22, retrecissementParRangee: 4 };
 
 // Le mur en rangées : le plafond s'assombrit vers le haut (tramage en lignes), puis le mur uni jusqu'à la table.
 export const MUR = regrouperLesRangees([
@@ -152,7 +152,7 @@ export const OBJETS = [
     x: 172, y: 126, largeur: 14, hauteur: 12,
     formes: [
       { x: 1, y: 0, largeur: 9, hauteur: 11, couleur: 'creme' },
-      { x: 1, y: 0, largeur: 1, hauteur: 10, couleur: 'ambre' },
+      { x: 9, y: 0, largeur: 1, hauteur: 10, couleur: 'ambre' },
       { x: 2, y: 1, largeur: 7, hauteur: 2, couleur: 'bois' },
       { x: 10, y: 3, largeur: 3, hauteur: 1, couleur: 'creme' },
       { x: 12, y: 4, largeur: 1, hauteur: 3, couleur: 'creme' },

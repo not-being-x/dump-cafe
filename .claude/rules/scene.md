@@ -25,10 +25,11 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
 ## Calques (du fond vers l'avant)
 
 0. Le mur uni (`$mur`, fond de `.scene`).
-1. `calque--lumiere` : `<canvas>` du halo de la lampe sur le mur, dessiné une fois (`src/scene/lumiere.js`). Rien d'autre ne redessine le mur uni par-dessus.
+1. `calque--lumiere` : `<canvas>` du halo de la lampe de bureau sur le mur, dessiné une fois (`src/scene/lumiere.js`). Rien d'autre ne redessine le mur uni par-dessus.
+   Rien devant la vitre : aucun fil ni objet ne coupe la vue sur la ville.
 2. `calque--exterieur` : ciel, immeubles, lumières de la rue.
 3. `calque--pluie` : le `<canvas>` de 320 × 180, deux couches de pluie.
-4. `calque--decor` : plafond, cadre de fenêtre, plante, étagère, table, lampe et flaque de lumière (fixes).
+4. `calque--decor` : plafond, cadre de fenêtre, plante, étagère, table, lampe de bureau et flaque de lumière (fixes).
 5. `calque--objets` : les objets interactifs.
 
 ## Brancher un objet (skill `nouvel-objet`)

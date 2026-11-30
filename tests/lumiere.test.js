@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EPAISSEUR_DU_CADRE, FENETRE, HAUTEUR_SCENE, LARGEUR_SCENE, MUR, OBJETS, TABLE } from '../src/scene/disposition.js';
-import { LAMPE, RAYON_DU_HALO, couleurDuHalo, decorDeLaLumiere, flaqueSurLePlateau, formesDeLaLampe, pixelsDuHalo } from '../src/scene/lumiere.js';
+import { HALO, LAMPE, couleurDuHalo, decorDeLaLumiere, flaqueSurLePlateau, formesDeLaLampe, pixelsDuHalo } from '../src/scene/lumiere.js';
 import { PALETTE } from '../src/scene/palette.js';
 
 const seChevauchent = (a, b) =>
@@ -38,21 +38,17 @@ describe('halo de la lampe', () => {
     }
   });
 
-  it('est plus dense près de l’ampoule que loin', () => {
-    const densite = (de, a) => {
-      let eclaires = 0;
-      let total = 0;
-      for (let y = LAMPE.ampouleY - a; y <= LAMPE.ampouleY + a; y += 1) {
-        for (let x = LAMPE.x - a; x <= LAMPE.x + a; x += 1) {
-          const d = Math.hypot(x - LAMPE.x, (y - LAMPE.ampouleY) * 1.2);
-          if (d < de || d >= a || y >= TABLE[0].y) continue;
-          total += 1;
-          if (couleurDuHalo(x, y)) eclaires += 1;
-        }
+  it('est plein près de l’ampoule, avec une seule frange en damier au bord (pas de grain épars)', () => {
+    for (let y = LAMPE.ampouleY - 10; y < LAMPE.ampouleY + 10; y += 1) {
+      for (let x = LAMPE.x - 10; x <= LAMPE.x + 10; x += 1) {
+        const d = Math.hypot(x - LAMPE.x, (y - LAMPE.ampouleY) * 1.2);
+        if (d < HALO.rayonPlein - HALO.largeurDeFrange && y < TABLE[0].y) expect(couleurDuHalo(x, y)).toBe('vieux-rose');
       }
-      return eclaires / total;
-    };
-    expect(densite(0, 15)).toBeGreaterThan(densite(30, RAYON_DU_HALO));
+    }
+    for (const p of halo) {
+      const d = Math.hypot(p.x - LAMPE.x, (p.y - LAMPE.ampouleY) * 1.2);
+      expect(d).toBeLessThan(HALO.rayonPlein);
+    }
   });
 });
 
@@ -63,11 +59,11 @@ describe('lampe et flaque de lumière', () => {
     }
   });
 
-  it('pend d’une rosace dans le plafond, à distance du bord haut (fil jamais coupé par le prolongement)', () => {
+  it('est posée sur la table, sans rien devant la vitre', () => {
     const formes = formesDeLaLampe();
-    const plusHaute = Math.min(...formes.map((f) => f.y));
-    expect(plusHaute).toBeGreaterThanOrEqual(2);
-    expect(plusHaute).toBeLessThan(MUR.at(-1).y);
+    const vitre = { x: FENETRE.x - EPAISSEUR_DU_CADRE, y: 0, largeur: FENETRE.largeur + 2 * EPAISSEUR_DU_CADRE, hauteur: FENETRE.y + FENETRE.hauteur + EPAISSEUR_DU_CADRE };
+    for (const f of formes) expect(seChevauchent(f, vitre)).toBe(false);
+    expect(Math.max(...formes.map((f) => f.y + f.hauteur))).toBe(TABLE[0].y);
   });
 
   it('est faite de pixels entiers et de couleurs de la palette', () => {
@@ -88,6 +84,11 @@ describe('lampe et flaque de lumière', () => {
       expect(f.x).toBeGreaterThan(0);
       expect(f.x).toBeLessThan(LARGEUR_SCENE - 1);
       expect(['orange', 'ambre']).toContain(f.couleur);
+    }
+    const auCentre = flaque.filter((f) => f.x === LAMPE.x && f.y === TABLE[0].y);
+    expect(auCentre.every((f) => f.couleur === 'ambre')).toBe(true);
+    for (const f of flaque) {
+      expect(f.x).toBeGreaterThan(0);
     }
   });
 });

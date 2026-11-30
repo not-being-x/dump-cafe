@@ -2,6 +2,17 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Lampe de bureau et halo en zones
+
+**Fait**
+
+- Second retour visuel reçu par Romain : le fil de la suspension coupait la vue sur la ville, l'abat-jour était coincé contre l'appui, le halo de Bayer ressemblait à du grain.
+- Choix de Romain : lampe de bureau posée sur la table, à droite de la tasse (`LAMPE` : socle, pied, abat-jour en escalier, ampoule). Rien devant la vitre.
+- `couleurEnZones()` (`src/scene/tramage.js`) : zones pleines et frange en damier régulier. Halo : cœur `vieux-rose` puis anneau en damier (`HALO`) ; flaque : ambre, orange, frange vers le bois.
+- Reflet de la tasse passé du côté de la lampe (droite).
+- Précision ajoutée à la décision 0005 ; règles, recette et `CLAUDE.md` à jour.
+- Vérifié : 73 tests, `validate` ; dans Chrome : vue sur la ville dégagée, halo lisible comme de la lumière.
+
 ## 30/11/2026 — Ambiance : lumière, ombres, pluie niveau 2
 
 **Fait**
