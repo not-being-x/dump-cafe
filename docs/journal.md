@@ -16,6 +16,7 @@ L'avancement, du plus récent au plus ancien. Une entrée par étape terminée o
 - Vérifié : 150 tests, `validate`, build ; Chrome : les trois calques actifs, console sans erreur, 0,4 ms de script par image (médiane, 1 ms au 95e centile) ; contexte de la vitre perdu volontairement → ville SVG et pluie 2D reviennent ; éclair forcé : ciel éclairci sans flash blanc.
 
 - Retour de Romain : gouttes trop grosses, effet « aquarium et bulles ». Gouttes ramenées à 0,5–2,2 px de rayon (fusion plafonnée), 32 au plus ; eau transparente et un peu plus claire que le fond (plus de bord sombre), croissant clair en bas et un pixel de reflet ; une goutte qui coule s'étire (`allongementDeLaGoutte`) et laisse une traînée mouillée ; bruine fixe d'un pixel générée dans le shader.
+- Retour de Romain : le laptop, vu d'en haut (clavier visible), jurait avec les autres objets vus de face. Redessiné à hauteur de table : écran droit, charnière, base par la tranche (dessus à peine éclairé, face avant, patins), toujours 4 px devant le bas de la vitre.
 
 **Reste**
 
