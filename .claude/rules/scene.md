@@ -39,7 +39,7 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
 - Repérable au survol : léger contour ou scintillement, et un curseur pointeur. Accessible au clavier (`<button>` avec `aria-label`).
 - Un objet pas encore actif affiche « fermé pour travaux » au survol et au focus, avec le curseur `not-allowed`, sans rien faire au clic. Un objet actif prend le curseur `pointer`.
 - La bulle se place en pixels entiers (`rectangleDeLaBulle()`, `BULLE` dans `disposition.js`) : jamais de `%` ni de centrage par `translate`, qui tombent sur un demi-pixel. Si le texte change, remesurer sa largeur en Silkscreen 8 px.
-- Un panneau ouvert par un objet (minuteur, liens) reste dans le style pixel et dans le repère.
+- **Pas de panneau aux pixels de la scène** (décision 0007) : l'objet est la commande (clic, molette, flèches, `aria-pressed`, aide `aria-describedby`, annonces `aria-live`). Les indications (volume, notes, mentions, minuteur) sont en **interface fine** : `.interface-fine`, pixels deux fois plus fins (`--echelle-interface`), placées en coordonnées de la scène depuis `disposition.js`, juste après leur objet dans le DOM.
 
 ## Navigateur
 

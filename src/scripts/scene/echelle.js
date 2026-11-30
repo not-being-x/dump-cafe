@@ -12,6 +12,8 @@ export function calculerCadrage(largeurFenetre, hauteurFenetre) {
   const echelle = calculerEchelle(largeurFenetre, hauteurFenetre);
   return {
     echelle,
+    // L'interface (volume, notes, mentions) est dessinée avec des pixels deux fois plus fins que la scène, toujours entiers.
+    echelleInterface: Math.max(1, Math.floor(echelle / 2)),
     decalageX: Math.floor((largeurFenetre - LARGEUR_SCENE * echelle) / 2),
     decalageY: Math.floor((hauteurFenetre - HAUTEUR_SCENE * echelle) / 2),
   };
@@ -19,8 +21,9 @@ export function calculerCadrage(largeurFenetre, hauteurFenetre) {
 
 export function cadrerLaScene(racine = document.documentElement) {
   const mettreAJour = () => {
-    const { echelle, decalageX, decalageY } = calculerCadrage(window.innerWidth, window.innerHeight);
+    const { echelle, echelleInterface, decalageX, decalageY } = calculerCadrage(window.innerWidth, window.innerHeight);
     racine.style.setProperty('--echelle', String(echelle));
+    racine.style.setProperty('--echelle-interface', String(echelleInterface));
     racine.style.setProperty('--decalage-x', `${decalageX}px`);
     racine.style.setProperty('--decalage-y', `${decalageY}px`);
   };

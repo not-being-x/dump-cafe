@@ -9,11 +9,12 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 1 | Socle | `CLAUDE.md`, `.claude/`, `docs/`, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt` | 0.1.0 | fait |
 | 2 | Scène statique | Palette EQUPIX 15 (tranchée) ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; les cinq objets en « fermé pour travaux » (classe commune `.objet` : survol, focus, bulle) ; ville générée à graine fixe | — | fait |
 | 3 | Pluie | Pluie simple sur le canvas (niveau 1) : ~120 gouttes en biais, pause onglet caché, mouvement réduit | 0.2.0 | fait |
-| 4 | Radio | Pluie générée en Web Audio, lecteur lofi (pistes CC0), volume et coupure | — | à faire |
+| 4a | Radio : la pluie | La radio est la commande (clic, molette, flèches ; décision 0007), indicateur de volume et notes en interface fine ; vraie pluie enregistrée (InspectorJ, CC BY 4.0, mention au survol ; décision 0008), pluie générée en repli | — | fait |
+| 4b | Radio : le lofi | Lecteur de pistes lofi CC0 dans le panneau de la radio | — | en attente des sources |
 | 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
 | 6 | Tasse et objets en travaux | Vapeur animée ; laptop et tableau noir « fermé pour travaux » au survol | — | à faire |
 | 7 | Petits bonus | `rel="me"` Mastodon, compteur de cafés (selon décision) | 0.4.0 | à faire |
-| 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas | 0.5.0 | à faire |
+| 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas ; mention d'attribution de la pluie accessible au toucher (sans survol) | 0.5.0 | à faire |
 | 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement, sprites définitifs | 1.0.0 | à faire |
 
 Les sprites dessinés à la main remplacent les rectangles au fil des étapes, sans attendre l'étape 9.

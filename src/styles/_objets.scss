@@ -63,3 +63,12 @@
     animation: none;
   }
 }
+
+// Radio : son voyant s'allume quand la pluie joue.
+.radio__voyant {
+  fill: $prune;
+
+  .objet[data-allumee='true'] & {
+    fill: $ambre;
+  }
+}

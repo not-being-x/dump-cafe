@@ -2,6 +2,44 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Radio sans panneau, interface fine et vraie pluie
+
+**Fait**
+
+- Retour visuel : le panneau, dessiné aux pixels de la scène, était énorme (« menu de jeu rétro ») et couvrait le tableau. Choix de Romain : la radio devient la commande, avec une interface fine (décision [0007](decisions/0007-interface-fine-la-scene-reste-la-commande.md)).
+- `calculerCadrage()` renvoie `echelleInterface` (`max(1, floor(echelle / 2))`) ; `.interface-fine` (`_interface.scss`) place un élément en coordonnées de la scène et le réduit pour que ses pixels soient deux fois plus fins, toujours entiers.
+- Radio : clic, Entrée ou Espace pour allumer (`aria-pressed`, libellé « Radio, pluie ») ; molette au survol (`paliersDeMolette`, sans défilement de la page) et flèches pour le volume (`changerLeVolumeDe`) ; aide `aria-describedby` et annonce `aria-live` ; indicateur de 5 barres (`barresDeVolume`) au survol, au focus et 1,5 s après un réglage ; notes qui montent quand elle joue (une seule note fixe en mouvement réduit).
+- Vraie pluie (décision [0008](decisions/0008-sons-d-ambiance-enregistres.md)) : « Rain on Windows, Interior, A » d'InspectorJ (Freesound n°346642), CC BY 4.0, vérifié par `verificateur-licences` ; ligne de crédits puis copie sans réencodage en `public/audio/pluie-vitre.ogg` (409 Ko) ; lu en Web Audio, boucle fondue sur 1 s au chargement, pluie générée en repli ; mention visible au survol de la radio (deux liens, atteignables au clavier).
+- Retirés : le panneau (`PANNEAU_RADIO`, `_panneaux.scss`), `aria-controls`/`aria-expanded`.
+- Revues : `verificateur-licences` conforme (CC BY 4.0 respectée, titre ajouté en `title` du lien par courtoisie, mention au toucher à prévoir à l'étape 8) ; `gardien-de-la-scene` suivie : largeur de la mention mesurée (266 pixels d'interface) et fixée au lieu de `translateX(-100%)`, `--echelle-interface` par défaut, notes qui disparaissent vraiment en haut, sélecteur limité à la radio, promesse audio rejetée oubliée, molette en mode lignes.
+- Vérifié : 121 tests, `validate` ; Chrome : allumage (`aria-pressed`, contexte `running`, notes, voyant), molette (volume 5, page immobile), enregistrement chargé une fois au premier clic (200, 409 Ko), repli sur un fichier absent, mention et liens au clavier.
+
+**Reste**
+
+- Romain : écouter la boucle de pluie (Claude ne peut pas entendre).
+- 4b : le lofi (sources CC0).
+
+## 30/11/2026 — Étape 4a : la radio, la pluie en Web Audio
+
+**Fait**
+
+- Choix de Romain : la radio en premier (étape 4), en deux temps : 4a la pluie générée (sans fichier ni licence), 4b le lofi quand les sources CC0 seront choisies.
+- `src/scene/radio.js` : états (éteinte au départ, volume 1 à 5), gain perceptif (au carré, maximum 0,6), bruits blanc, rose (Paul Kellet) et brun, normalisés et déterministes pour un même tirage.
+- `src/scripts/audio/pluie.js` : rumeur (bruit brun en boucle, passe-bas 500 Hz) et crépitement (bruit rose, passe-bande 2,5 kHz) qui respire (LFO de 0,13 Hz) ; gain maître par `setTargetAtTime`.
+- `src/scripts/objets/radio.js` : panneau (ouvrir/fermer, Échap, clic ailleurs), `AudioContext` créé au premier « allumer », `suspend()` après la rampe de coupure ; volume retenu par `src/scripts/preferences.js` (try/catch).
+- Radio active : composant `Radio.astro`, table `COMPOSANTS_DES_OBJETS`, `aria-controls`/`aria-expanded`, voyant par classe (`prune` → `ambre`), panneau pixel (`_panneaux.scss`, `PANNEAU_RADIO`).
+- Revue `gardien-de-la-scene` suivie : panneau de 42 px (la rangée du volume débordait) décalé de 2 px du bord du tableau, aligné à gauche (pas de demi-pixel) ; suspension programmée seulement si la radio est toujours éteinte (un allumer/éteindre/allumer rapide la coupait) ; plus d'`aria-pressed` sur un bouton au libellé changeant ; volume annoncé (`aria-live`) ; retour à « éteinte » si l'audio échoue ; boucles de bruit fondues sur 50 ms (`bouclerSansCouture`) pour éviter un « toc » toutes les 3 s.
+- Vérifié : 115 tests, `validate` ; Chrome : aucun contexte audio avant le clic, `running` après ALLUMER, `suspended` après ÉTEINDRE, voyant, jauge, volume retenu au rechargement, Échap et focus, console sans erreur.
+
+**Reste**
+
+- Romain : écouter le rendu (Claude ne peut pas entendre) et ajuster si besoin les fréquences ou les gains de `pluie.js`.
+- 4b : sources lofi CC0 à choisir.
+
+**Problèmes rencontrés**
+
+- Pendant la vérification, une valeur de volume inattendue est apparue dans `localStorage` : un autre onglet ouvert sur le même site partage le même stockage. Le test d'écriture puis relecture, enchaîné sans attente, est correct.
+
 ## 30/11/2026 — Faisceau de la lampe, ombre en diagonale, lueur de l'écran
 
 **Fait**

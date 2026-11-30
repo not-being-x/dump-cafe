@@ -1,5 +1,6 @@
 @use 'palette' as *;
 @use 'objets';
+@use 'interface';
 
 @font-face {
   font-family: 'Silkscreen';
@@ -10,6 +11,7 @@
 // Valeurs avant le script : scène centrée au facteur 1. cadrerLaScene() les remplace par des entiers.
 :root {
   --echelle: 1;
+  --echelle-interface: 1;
   --decalage-x: calc(50vw - 160px);
   --decalage-y: calc(50vh - 90px);
 }

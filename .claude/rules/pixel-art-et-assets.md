@@ -22,6 +22,7 @@ paths:
 - Une source de lumière éclaire ce qu'elle touche : l'écran du laptop pose une lueur `bleu-acier` tramée sur le clavier et la table devant lui (`lueurDeLEcran`).
 - **Pas de contact pile** entre deux formes (bord contre bord, à 0 ou 1 px) : un écart de 2 px au moins, ou un chevauchement franc.
 - Un reflet se voit : sur une surface claire (`creme`), il faut un ton nettement plus chaud (`orange`), pas `ambre`.
+- **Pixels d'interface** (décision 0007) : l'interface fine (texte, indicateurs) est dessinée en pixels deux fois plus fins que la scène, avec les mêmes couleurs de la palette et Silkscreen 8 px ; jamais de texte aux pixels de la scène.
 - Sources dans `assets/` (fichiers `.aseprite`, un calque par élément) ; exports (PNG + JSON de coordonnées) dans `src/assets/`, produits par l'export CLI d'Aseprite/LibreSprite.
 - Animations en feuilles de sprites (une ligne par état), pas en GIF.
 - Léger : PNG indexés, optimisés ; un asset de plus de 100 Ko se justifie.

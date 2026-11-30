@@ -24,7 +24,8 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
-- Musique uniquement sous **licence libre** (CC0 ou équivalent), notée dans `docs/credits.md` avant l'ajout.
+- Musique uniquement sous **licence libre** (CC0 ou équivalent) ; sons d'ambiance en CC0 ou CC BY avec mention visible dans la scène (décision 0008). Tout est noté dans `docs/credits.md` avant l'ajout.
+- **Pas de panneau aux pixels de la scène** : l'objet est la commande, les indications sont en interface fine, pixels deux fois plus fins (décision 0007).
 - Aucune exécution de code d'un visiteur côté serveur. Pas de base de données en V1.
 - `localStorage` toujours dans un `try/catch`, jamais pour des données importantes.
 
@@ -45,10 +46,12 @@ src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
 src/scripts/scene/           mise à l'échelle, boucle d'animation
-src/scripts/objets/          un module de comportement par objet
+src/scripts/objets/          un module de comportement par objet (radio.js)
+src/scripts/audio/           graphes Web Audio (pluie.js)
+src/scripts/preferences.js   localStorage protégé (try/catch)
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
 src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
-public/                      coffee.php, .htaccess, audio/
+public/                      coffee.php, .htaccess, audio/ (pluie-vitre.ogg)
 tests/                       Vitest (logique pure)
 ```
 
@@ -65,12 +68,14 @@ tests/                       Vitest (logique pure)
 
 - **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en faisceau (`vieux-rose` près de l'ampoule, `prune` qui s'atténue vers la table, bords fondus en damier, `LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`) ; laptop aux proportions naturelles (dalle proche du 16:10, corps `encre`, clavier en perspective) qui passe franchement devant le bas de la fenêtre ; ombre du tableau en diagonale depuis le coin haut-droit (paliers tramés, motifs SVG) ; lueur bleutée de l'écran sur le clavier et la table ; reflets orange sur la tasse et le laptop.
 
+- **Étape 4a (radio : la pluie) faite** : la radio est le premier objet actif et sa propre commande (décision 0007) : clic pour allumer (`aria-pressed`), molette ou flèches pour le volume (1 à 5, retenu par `src/scripts/preferences.js`) ; indicateur de volume, notes et mention d'attribution en **interface fine** (`.interface-fine`, `--echelle-interface`, pixels deux fois plus fins) ; vraie pluie enregistrée `public/audio/pluie-vitre.ogg` (InspectorJ, CC BY 4.0, décision 0008) lue en Web Audio en boucle fondue, pluie générée en repli (`src/scripts/audio/pluie.js`) ; contexte audio créé au premier clic, suspendu à l'extinction.
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
 2. Scène statique (**faite**)
 3. Pluie niveau 1 → 0.2.0 (**faite**, release à publier)
-4. Radio : pluie Web Audio + lofi
+4. Radio : 4a pluie Web Audio (**faite**), 4b lofi (en attente des sources CC0)
 5. Horloge Pomodoro → 0.3.0
 6. Tasse fumante, laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0

@@ -11,6 +11,9 @@ import {
   HAUTEUR_SCENE,
   LARGEUR_SCENE,
   OBJETS,
+  INDICATEUR_DE_VOLUME,
+  MENTION_DE_LA_PLUIE,
+  NOTES_DE_LA_RADIO,
   alignementDeLaBulle,
   degradeDuProlongement,
   insetDeLaVitre,
@@ -193,6 +196,36 @@ describe('finitions : pas de contact pile, reflets, ombre du tableau', () => {
     for (const craie of tableau.formes.filter((f) => f.couleur === 'sauge')) {
       expect(couvre(craie.x + craie.largeur - 1, craie.y, true)).toBe(false);
     }
+  });
+
+});
+
+describe('radio active', () => {
+  const radio = OBJETS.find((o) => o.id === 'radio');
+
+  it('est le premier objet actif, les autres restent en travaux', () => {
+    expect(radio.etat).toBe('actif');
+    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio']);
+  });
+
+  it('a un voyant repérable par sa classe, éteint par défaut', () => {
+    const voyant = radio.formes.find((f) => f.classe === 'radio__voyant');
+    expect(voyant).toBeDefined();
+    expect(voyant.couleur).toBe('prune');
+  });
+
+  it('place l’indicateur de volume entre la radio et l’horloge, sans les toucher', () => {
+    const horloge = OBJETS.find((o) => o.id === 'horloge');
+    expect(estDans(INDICATEUR_DE_VOLUME, SCENE)).toBe(true);
+    expect(INDICATEUR_DE_VOLUME.x).toBeGreaterThanOrEqual(radio.x + radio.largeur + 2);
+    expect(INDICATEUR_DE_VOLUME.x + INDICATEUR_DE_VOLUME.largeur).toBeLessThanOrEqual(horloge.x - 2);
+  });
+
+  it('fait partir les notes au-dessus de la radio et ancre la mention dans la scène, sous l’étagère', () => {
+    expect(NOTES_DE_LA_RADIO.y).toBeLessThan(radio.y);
+    expect(NOTES_DE_LA_RADIO.x).toBeGreaterThanOrEqual(radio.x);
+    expect(MENTION_DE_LA_PLUIE.xDroit).toBeLessThanOrEqual(LARGEUR_SCENE - 2);
+    expect(MENTION_DE_LA_PLUIE.y).toBeGreaterThan(radio.y + radio.hauteur);
   });
 
 });

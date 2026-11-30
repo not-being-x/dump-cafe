@@ -23,11 +23,18 @@ describe('calculerEchelle', () => {
 
 describe('calculerCadrage', () => {
   it('centre la scène avec des décalages entiers', () => {
-    expect(calculerCadrage(1866, 892)).toEqual({ echelle: 4, decalageX: 293, decalageY: 86 });
-    expect(calculerCadrage(1920, 1080)).toEqual({ echelle: 6, decalageX: 0, decalageY: 0 });
+    expect(calculerCadrage(1866, 892)).toEqual({ echelle: 4, echelleInterface: 2, decalageX: 293, decalageY: 86 });
+    expect(calculerCadrage(1920, 1080)).toEqual({ echelle: 6, echelleInterface: 3, decalageX: 0, decalageY: 0 });
   });
 
   it('arrondit vers le bas un décalage impair', () => {
-    expect(calculerCadrage(1281, 723)).toEqual({ echelle: 4, decalageX: 0, decalageY: 1 });
+    expect(calculerCadrage(1281, 723)).toEqual({ echelle: 4, echelleInterface: 2, decalageX: 0, decalageY: 1 });
+  });
+});
+
+describe('échelle d’interface', () => {
+  it('dessine l’interface en pixels deux fois plus fins, jamais sous 1', () => {
+    const echelleInterfacePour = (echelle) => calculerCadrage(320 * echelle, 180 * echelle).echelleInterface;
+    expect([1, 2, 3, 4, 5, 6].map(echelleInterfacePour)).toEqual([1, 1, 1, 2, 2, 3]);
   });
 });

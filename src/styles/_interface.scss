@@ -1,0 +1,141 @@
+@use 'palette' as *;
+
+// Interface fine (décision 0007) : placée en coordonnées de la scène, mais réduite pour que ses pixels
+// fassent --echelle-interface pixels écran (deux fois plus fins que la scène), toujours un nombre entier.
+.interface-fine {
+  position: absolute;
+  margin: 0;
+  transform: scale(calc(var(--echelle-interface) / var(--echelle)));
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+
+  // Ancrée par son bord droit, d'une largeur entière fixée (--largeur) : jamais de translateX(-100%) sur une largeur
+  // de texte qui pourrait être fractionnaire.
+  &--a-droite {
+    width: var(--largeur);
+    transform: scale(calc(var(--echelle-interface) / var(--echelle))) translateX(calc(-1 * var(--largeur)));
+  }
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Indicateur de volume : 5 barres de 2 pixels d'interface, visibles au survol, au focus et juste après un réglage.
+.radio__volume {
+  display: flex;
+  gap: 1px;
+
+  &[data-visible='false'] {
+    visibility: hidden;
+  }
+}
+
+.radio__barre {
+  width: 2px;
+  background: $prune;
+
+  &--pleine {
+    background: $ambre;
+  }
+}
+
+// Notes qui s'échappent de la radio allumée : elles montent par paliers puis disparaissent d'un coup (pas de fondu).
+.radio__notes {
+  display: none;
+  width: 20px;
+  height: 24px;
+
+  .objet[data-objet='radio'][data-allumee='true'] ~ & {
+    display: block;
+  }
+}
+
+.radio__note {
+  position: absolute;
+  bottom: 0;
+  animation: note-qui-monte 2.4s steps(12) infinite;
+
+  &--1 {
+    left: 0;
+  }
+
+  &--2 {
+    left: 7px;
+    animation-delay: -0.8s;
+  }
+
+  &--3 {
+    left: 13px;
+    animation-delay: -1.6s;
+  }
+}
+
+.radio__note-creme {
+  fill: $creme;
+}
+
+.radio__note-ambre {
+  fill: $ambre;
+}
+
+@keyframes note-qui-monte {
+  0% {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  // visibility ne s'interpole pas : il faut la poser sur les deux étapes de fin pour que la note disparaisse.
+  92%,
+  100% {
+    transform: translateY(-24px);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio__note {
+    animation: none;
+    bottom: 6px;
+
+    &--2,
+    &--3 {
+      display: none;
+    }
+  }
+}
+
+// Mention d'attribution de la pluie (CC BY 4.0) : visible au survol et au focus de la radio ou de la mention.
+// Cachée par un découpage, pas par visibility : ses liens restent atteignables au clavier, et s'affichent alors.
+.radio__mention {
+  padding: 1px 3px 0;
+  background: $encre;
+  color: $creme;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  font-kerning: none;
+  line-height: 11px;
+  white-space: nowrap;
+  pointer-events: auto;
+
+  &[data-visible='false'] {
+    clip-path: inset(100%);
+  }
+
+  a {
+    color: $ambre;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      outline: 1px solid $ambre;
+      outline-offset: 0;
+    }
+  }
+}

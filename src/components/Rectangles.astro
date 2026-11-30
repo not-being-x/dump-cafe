@@ -33,5 +33,5 @@ const remplissage = (r) => (r.motif ? `url(#${identifiantDuMotif(r)})` : couleur
       </defs>
     )
   }
-  {rectangles.map((r) => <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} fill={remplissage(r)} />)}
+  {rectangles.map((r) => <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} fill={remplissage(r)} class={r.classe} />)}
 </svg>

@@ -1,0 +1,60 @@
+---
+import Objet from './Objet.astro';
+import { INDICATEUR_DE_VOLUME, MENTION_DE_LA_PLUIE, NOTES_DE_LA_RADIO, OBJETS } from '../../scene/disposition.js';
+import { NIVEAU_PAR_DEFAUT, barresDeVolume } from '../../scene/radio.js';
+
+const radio = OBJETS.find((objet) => objet.id === 'radio');
+const enCoordonneesDeLaScene = ({ x, y }) => `left: ${x}px; top: ${y}px;`;
+const barres = barresDeVolume(NIVEAU_PAR_DEFAUT);
+const hauteurDesBarres = Math.max(...barres.map((barre) => barre.hauteur));
+// Note de musique de 5 × 7 pixels d'interface : hampe, tête, crochet.
+const NOTE = [
+  { x: 3, y: 0, largeur: 1, hauteur: 6 },
+  { x: 0, y: 4, largeur: 3, hauteur: 3 },
+  { x: 4, y: 1, largeur: 1, hauteur: 2 },
+];
+---
+
+<Objet objet={radio} interrupteur aidesDescriptives="aide-radio" />
+<span id="aide-radio" class="visuellement-cache">Molette ou flèches haut et bas pour le volume.</span>
+<span class="visuellement-cache" aria-live="polite" data-annonce-radio></span>
+
+<div class="interface-fine radio__volume" style={enCoordonneesDeLaScene(INDICATEUR_DE_VOLUME)} data-visible="false" aria-hidden="true">
+  {
+    barres.map((barre) => (
+      <span
+        class:list={['radio__barre', { 'radio__barre--pleine': barre.pleine }]}
+        style={`height: ${barre.hauteur}px; margin-top: ${hauteurDesBarres - barre.hauteur}px;`}
+      />
+    ))
+  }
+</div>
+
+<div class="interface-fine radio__notes" style={enCoordonneesDeLaScene(NOTES_DE_LA_RADIO)} aria-hidden="true">
+  {
+    ['creme', 'ambre', 'creme'].map((couleur, rang) => (
+      <svg class={`radio__note radio__note--${rang + 1}`} width="5" height="7" viewBox="0 0 5 7" shape-rendering="crispEdges">
+        {NOTE.map((r) => <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} class={`radio__note-${couleur}`} />)}
+      </svg>
+    ))
+  }
+</div>
+
+<p
+  class="interface-fine interface-fine--a-droite radio__mention"
+  style={`left: ${MENTION_DE_LA_PLUIE.xDroit}px; top: ${MENTION_DE_LA_PLUIE.y}px; --largeur: ${MENTION_DE_LA_PLUIE.largeurInterface}px;`}
+  data-visible="false"
+>
+  {'pluie : '}<a href="https://freesound.org/people/InspectorJ/sounds/346642/" title="« Rain on Windows, Interior, A » par InspectorJ (www.jshaw.co.uk), Freesound.org" rel="noopener" target="_blank">InspectorJ · Freesound</a>{' · '}<a
+    href="https://creativecommons.org/licenses/by/4.0/deed.fr"
+    rel="noopener license"
+    target="_blank">CC BY 4.0</a
+  >{' · modifié'}
+</p>
+
+<script>
+  import { brancherRadio } from '../../scripts/objets/radio.js';
+
+  const bouton = document.querySelector('[data-objet="radio"]');
+  if (bouton instanceof HTMLButtonElement) brancherRadio(bouton);
+</script>

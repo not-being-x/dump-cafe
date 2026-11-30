@@ -101,6 +101,17 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 4. Plante : feuilles en ellipses (mousse, reflets sauge à droite), tiges fines, pot évasé.
 5. Aux bords de la scène : `encre` au-dessus, `ardoise` sur les côtés, table puis `encre` en bas, aucune couture.
 
+### Tester la radio (étape 4a)
+
+1. Survol ou focus de la radio : contour ambre, pas de bulle « fermé pour travaux », curseur pointeur ; à côté, 5 mini-barres de volume et, sous l'étagère, la mention « pluie : InspectorJ · Freesound · CC BY 4.0 · modifié », en pixels deux fois plus fins que la scène.
+2. Clic (ou Entrée, Espace) : la radio s'allume : vraie pluie sur une vitre (enregistrement chargé au premier clic, onglet Réseau : `pluie-vitre.ogg` une seule fois), voyant ambre, petites notes qui s'échappent. Second clic : coupure franche sans claquement.
+3. Molette au survol (ou flèches haut et bas au clavier) : le volume change par paliers, les barres suivent, la page ne défile pas ; l'indicateur reste visible 1,5 s après le réglage.
+4. Écouter 1 minute : la boucle de 30 s ne s'entend pas (fondu enchaîné au chargement).
+5. Glisser la souris de la radio vers la mention : elle reste affichée ; ses liens ouvrent la page Freesound et la licence. Au clavier, Tab passe de la radio aux liens de la mention.
+6. Recharger : radio éteinte (pas d'autoplay), volume retenu.
+7. Lecteur d'écran : « Radio, pluie, bouton bascule », l'aide sur la molette et les flèches, puis « Volume 3 sur 5 » à chaque réglage.
+8. Mouvement réduit : une seule note fixe au-dessus de la radio allumée.
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.

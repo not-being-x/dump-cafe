@@ -22,7 +22,11 @@ paths:
 ## Audio
 
 - Rien ne joue avant un geste du visiteur (clic sur la radio) : `AudioContext` créé ou repris à ce moment-là.
-- Sons d'ambiance (pluie) **générés** en Web Audio API (bruit filtré) plutôt qu'en fichiers.
+- Sons d'ambiance (décision 0008) : enregistrement **CC0, ou CC BY avec une mention visible dans la scène** (auteur, source, licence, modifications, avec liens) ; un son généré en Web Audio sert de **repli** si le fichier manque ou ne se décode pas.
 - Musique : uniquement des pistes sous **licence libre (CC0 ou équivalent)**, licence vérifiée et notée dans `docs/credits.md` (titre, auteur, licence, lien) **avant** d'ajouter le fichier. Agent `verificateur-licences`.
-- Fichiers audio dans `public/audio/`, en Opus/OGG ou MP3 compressés, chargés à la demande (pas au chargement de la page).
+- Fichiers audio dans `public/audio/`, en **Ogg (Vorbis ou Opus)** (pas de MP3 : son silence d'encodage fait un « clic » à chaque boucle), chargés à la demande (premier geste, jamais au chargement de la page), lus en **Web Audio** (`AudioBufferSourceNode`, `loop = true`) avec un fondu de boucle au chargement (`bouclerSansCouture`) : jamais `<audio loop>`.
 - Volume réglable, et coupure franche possible.
+- Graphe : un `GainNode` maître par son, réglé par `setTargetAtTime` (rampe courte, `CONSTANTE_DE_RAMPE_EN_SECONDES`) : jamais de saut de gain, qui claquerait. Le contexte est **suspendu** (`suspend()`) une fois la rampe de coupure finie, et repris (`resume()`) à l'allumage. Un seul `AudioContext` pour toute la page.
+- Pluie : enregistrement `public/audio/pluie-vitre.ogg` (InspectorJ, CC BY 4.0), repli généré par les fonctions pures de `src/scene/radio.js` (`bruitBlanc`, `bruitRose`, `bruitBrun`) ; tout le graphe est dans `src/scripts/audio/pluie.js` (`creerSonDePluie`, asynchrone).
+- Le son continue onglet caché (ambiance de travail) ; seule l'animation se met en pause.
+- Préférences (volume) par `lirePreference` / `ecrirePreference` (`src/scripts/preferences.js`) : jamais d'autoplay, seule la valeur de réglage est retenue.
