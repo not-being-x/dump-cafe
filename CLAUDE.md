@@ -18,7 +18,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 
 - **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
-- Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches) → décor fixe → objets interactifs.
+- Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches), ou vitre WebGL à leur place → décor fixe → lueurs WebGL → objets interactifs → vapeur WebGL.
 - Lumière et ombre **par tramage** de la palette, jamais par transparence : zones pleines et frange en damier loin des bords (lumière de la lampe), lignes horizontales près des bords (plafond, bas de la table).
 - **Pénombre** (décision 0006) : mur `ardoise`, lumière en faisceau `vieux-rose` puis `prune` fondu en damier autour de la lampe ; la lampe et la fenêtre sont les seules sources claires, le reste est dans l'ombre avec un bord chaud côté lampe.
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
@@ -45,7 +45,10 @@ src/scene/                   données et logique pure : musique.js (MORCEAUX, st
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
+src/scene/effets/            logique pure des effets : gouttes.js, ville.js, lumiere-vivante.js
 src/scripts/scene/           mise à l'échelle, boucle d'animation
+src/scripts/webgl/           programme.js (WebGL 1 sans bibliothèque)
+src/scripts/effets/          effets.js (boucle commune, repli), vitre.js, lueurs.js, vapeur.js
 src/scripts/objets/          un module de comportement par objet (radio.js)
 src/scripts/audio/           graphes Web Audio (pluie.js, musique.js)
 src/scripts/preferences.js   localStorage protégé (try/catch)
@@ -72,6 +75,8 @@ tests/                       Vitest (logique pure)
 
 - **Étape 4b (radio : le lofi) faite** : stations au clic (éteinte → pluie → lofi → pluie + lofi), molette ou flèches pour le volume, double-clic ou N pour le morceau suivant ; 15 morceaux dans `public/audio/musique/` (Opus 96 kb/s, `MORCEAUX` de `src/scene/musique.js`) lus en flux (`src/scripts/audio/musique.js`), enchaînés au hasard sans répétition ; la pluie garde son volume quand le lofi joue avec elle ; bloc `.radio__credits` en interface fine : station, pluie, morceau en cours avec liens (décision 0009).
 
+- **Effets WebGL** (30/11/2026, décision 0010) : le dessin reste en palette, les calques d'effets peuvent fondre. WebGL 1 sans bibliothèque (`src/scripts/webgl/programme.js`), une boucle commune `demarrerLesEffets()` (`src/scripts/effets/effets.js`) avec repli effet par effet ; logique pure dans `src/scene/effets/` (gouttes, ville vivante, lumière vivante). `calque--vitre` (ville vivante et pluie en texture, gouttes qui réfractent, buée, éclair rare et doux) remplace l'extérieur SVG et la pluie 2D ; `calque--lueurs` (`screen`) : lampe qui vacille et respire, écran qui scintille ; `calque--vapeur` : vapeur du café (`VAPEUR`). Mouvement réduit : ni éclair ni vacillement.
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
@@ -79,7 +84,7 @@ tests/                       Vitest (logique pure)
 3. Pluie niveau 1 → 0.2.0 (**faite**, release à publier)
 4. Radio : 4a pluie (**faite**), 4b lofi (**faite**) → 0.3.0
 5. Horloge Pomodoro → 0.3.0
-6. Tasse fumante, laptop et tableau noir « fermé pour travaux »
+6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0
 8. Mobile portrait → 0.5.0
 9. Mise en ligne sur var-dump.dev → 1.0.0

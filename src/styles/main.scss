@@ -63,6 +63,19 @@ body {
 .calque--lumiere,
 .calque--exterieur,
 .calque--pluie,
+.calque--vitre,
+.calque--vapeur,
+.calque--lueurs,
 .calque--decor {
   pointer-events: none;
+}
+
+// Les lueurs s'ajoutent à la scène (fondus permis aux effets, décision 0010) : le noir du canvas est neutre en screen.
+.calque--lueurs {
+  mix-blend-mode: screen;
+}
+
+// Un calque remplacé par son effet WebGL (ou un effet pas encore prêt) est vraiment retiré de l'affichage.
+.calque[hidden] {
+  display: none;
 }

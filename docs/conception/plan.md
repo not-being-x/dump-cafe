@@ -12,7 +12,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 4a | Radio : la pluie | La radio est la commande (clic, molette, flèches ; décision 0007), indicateur de volume et notes en interface fine ; vraie pluie enregistrée (InspectorJ, CC BY 4.0, mention au survol ; décision 0008), pluie générée en repli | — | fait |
 | 4b | Radio : le lofi | Stations au clic (pluie, lofi, pluie + lofi), 15 morceaux (Purrple Cat City Nights, Coffee Jazz Lofi, 3 HoliznaCC0) en Opus lus en flux, enchaînement aléatoire, morceau suivant (double-clic, N), crédits visibles du morceau en cours (décision 0009) | 0.3.0 | fait |
 | 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
-| 6 | Tasse et objets en travaux | Vapeur animée ; laptop et tableau noir « fermé pour travaux » au survol | — | à faire |
+| 6 | Tasse et objets en travaux | Vapeur animée (**faite** en WebGL, décision 0010) ; laptop et tableau noir « fermé pour travaux » au survol (déjà en place) | — | en partie faite |
 | 7 | Petits bonus | `rel="me"` Mastodon, compteur de cafés (selon décision) | 0.4.0 | à faire |
 | 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas ; mention d'attribution de la pluie accessible au toucher (sans survol) | 0.5.0 | à faire |
 | 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement, sprites définitifs | 1.0.0 | à faire |
@@ -21,7 +21,8 @@ Les sprites dessinés à la main remplacent les rectangles au fil des étapes, s
 
 ## Après la V1
 
-- **Pluie enrichie** : deux couches (parallaxe, **fait le 30/11/2026**, en avance) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare).
+- **Pluie enrichie** : deux couches (parallaxe, **fait le 30/11/2026**, en avance) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare) : **fait le 30/11/2026** en WebGL (décision 0010).
+- **Effets WebGL** (fait le 30/11/2026, décision 0010) : vitre vivante, vapeur du café, lampe qui vacille et respire, écran qui scintille. Reste : faire défiler les lignes de code de l'écran.
 - **Ambiance** (fait le 30/11/2026) : lampe de bureau, pénombre (décision 0006), ombres du plafond et de la table, ville et objets enrichis, laptop aux proportions naturelles. Phase visuelle close.
 - **Phase suivante voulue par Romain** : shaders et effets animés, dont la vapeur et la fumée au-dessus du café (avec l'étape 6, tasse fumante).
 - **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList).

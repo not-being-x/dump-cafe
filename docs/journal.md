@@ -2,6 +2,27 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Effets WebGL : vitre vivante, vapeur, lumière vivante
+
+**Fait**
+
+- Choix de Romain : les quatre effets, en **WebGL avec fondus doux**. Décision [0010](decisions/0010-effets-webgl-fondus-doux.md) : le dessin reste en palette, les effets peuvent fondre ; repli obligatoire ; pas d'éclair ni de vacillement en mouvement réduit.
+- Logique pure testée (`src/scene/effets/`) : `gouttes.js` (naissance, croissance, décrochage, glissement en zigzag, fusion à surface conservée, traînées), `ville.js` (fenêtres qui changent une ou deux à la fois, grésillement du lampadaire, éclair toutes les 2 à 5 min, 300 ms, plafonné), `lumiere-vivante.js` (vacillement ±4 %, respiration, scintillement).
+- `src/scripts/webgl/programme.js` (WebGL 1 sans bibliothèque) ; `src/scripts/effets/effets.js` (une boucle, temps et éclair partagés, repli effet par effet) ; trois calques :
+  - `calque--vitre` : la ville et la pluie peintes dans une texture, gouttes en lentilles (ville inversée, reflet `creme`), buée en bas, éclair sur le ciel ;
+  - `calque--vapeur` : panache en bruit fbm au-dessus de la tasse (`VAPEUR`), `creme` réchauffé d'`ambre` côté lampe ;
+  - `calque--lueurs` (`screen`) : aura et faisceau de la lampe, lueur de l'écran, voile froid de l'éclair.
+- Revue `gardien-de-la-scene` suivie : repli aussi en cours de route (erreur pendant une image, `webglcontextlost`) avec retour de la ville SVG et de la pluie 2D ; voile de l'éclair limité aux abords de la fenêtre (le prolongement ne s'éclaire pas) ; masque du ciel peint depuis `genererExterieur` (les immeubles `prune` ne s'éclairent plus comme le ciel) ; vapeur clairsemée en mouvement réduit ; `highp` quand le GPU l'offre ; shaders libérés, contexte rendu en cas d'abandon ; `VAPEUR` calculée depuis la tasse.
+- Vérifié : 150 tests, `validate`, build ; Chrome : les trois calques actifs, console sans erreur, 0,4 ms de script par image (médiane, 1 ms au 95e centile) ; contexte de la vitre perdu volontairement → ville SVG et pluie 2D reviennent ; éclair forcé : ciel éclairci sans flash blanc.
+
+- Retour de Romain : gouttes trop grosses, effet « aquarium et bulles ». Gouttes ramenées à 0,5–2,2 px de rayon (fusion plafonnée), 32 au plus ; eau transparente et un peu plus claire que le fond (plus de bord sombre), croissant clair en bas et un pixel de reflet ; une goutte qui coule s'étire (`allongementDeLaGoutte`) et laisse une traînée mouillée ; bruine fixe d'un pixel générée dans le shader.
+
+**Reste**
+
+- Romain : regarder les effets (gouttes revues, densité de la vapeur, force des lueurs).
+- Défilement des lignes de code sur l'écran du laptop (prévu, pas fait).
+- Safari : vérifier le rendu WebGL.
+
 ## 30/11/2026 — Étape 4b : la radio joue du lofi
 
 **Fait**

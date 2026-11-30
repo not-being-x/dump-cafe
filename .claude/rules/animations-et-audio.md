@@ -12,7 +12,8 @@ paths:
 
 - Une seule boucle `requestAnimationFrame` par calque animé, avec un pas de temps (`delta`) : la vitesse ne dépend pas de la fréquence de l'écran. Toujours passer par `demarrerBoucle()` (`src/scripts/scene/boucle.js`), qui borne le delta et s'arrête quand l'onglet est caché (`visibilitychange`) puis reprend sans à-coup.
 - Logique d'animation (positions, naissances, réglages) dans `src/scene/` en fonctions pures testées ; le dessin seul dans `src/scripts/`. Tirages aléatoires par `creerTirage()` (`src/scene/tirage.js`).
-- Canvas : pixels entiers (`fillRect` de 1 × 1, `Math.round`), `imageSmoothingEnabled = false`, **aucune transparence** (`globalAlpha`, `rgba`) : un mélange sortirait de la palette.
+- **Effets WebGL** (décision 0010) : WebGL 1 sans bibliothèque (`src/scripts/webgl/programme.js`), un module par effet dans `src/scripts/effets/`, tous dans la boucle commune `demarrerLesEffets()` (`src/scripts/effets/effets.js`). Chaque effet a un **repli** (le calque tramé qu'il remplace, ou rien s'il s'ajoute) et passe par `changerDeMouvement`. Rendu en 320 × 180. Éclair : 2 à 5 min d'écart, moins de 300 ms, plafonné, jamais en mouvement réduit.
+- Canvas 2D : pixels entiers (`fillRect` de 1 × 1, `Math.round`), `imageSmoothingEnabled = false`, **aucune transparence** (`globalAlpha`, `rgba`) : un mélange sortirait de la palette.
 - Pluie : réglages par couche dans `COUCHES_DE_LA_PLUIE` (`src/scene/pluie.js`), dessinées dans l'ordre (lointaine puis proche) ; mouvement réduit par `reglagesDeLaPluie(true, couche)` (40 % des gouttes, moitié de la vitesse).
 - `prefers-reduced-motion: reduce` : animations réduites (pluie plus lente et clairsemée, pas d'éclair), jamais supprimées au point de casser la scène.
 - Le canvas dessine en 320 × 180 ; la mise à l'échelle est faite par le CSS, pas par le contexte 2D.

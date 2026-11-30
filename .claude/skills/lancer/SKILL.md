@@ -116,6 +116,15 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Tester les effets WebGL (décision 0010)
+
+1. Vitre : des gouttes s'accrochent, grossissent, glissent en zigzag et fusionnent ; la ville y apparaît inversée, avec un reflet clair. Buée légère en bas de la vitre.
+2. Ville : en une minute, une ou deux fenêtres changent d'état ; le lampadaire grésille de temps en temps. Éclair toutes les 2 à 5 min (pour le voir tout de suite : baisser `intervalleEntreEclairs` dans `src/scene/effets/ville.js`, sans le commiter).
+3. Vapeur au-dessus de la tasse, réchauffée côté lampe ; lampe qui vacille à peine, halo qui respire, lueur bleue de l'écran.
+4. DevTools > Rendering > `prefers-reduced-motion: reduce` : moins de gouttes et plus lentes, vapeur ralentie, ni éclair, ni vacillement, ni grésillement.
+5. Repli : dans la console, avant le chargement (snippet ou extension), `HTMLCanvasElement.prototype.getContext` qui renvoie `null` pour `webgl` : la ville SVG, la pluie 2D et le halo tramé s'affichent comme avant, un message `Effet « … » indisponible` en `console.info`.
+6. Performance : onglet Performance, moins de 1 ms de script par image ; onglet caché : boucle arrêtée.
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.

@@ -16,7 +16,8 @@ Vérifie, dans cet ordre :
 4. **Animations** : `requestAnimationFrame` avec pas de temps ; arrêt sur `visibilitychange` ; `prefers-reduced-motion` respecté ; canvas en 320 × 180 ; pas de `setInterval` pour animer.
 5. **Audio** : `AudioContext` créé ou repris seulement après un geste ; musique chargée à la demande ; chaque fichier audio présent dans `docs/credits.md`.
 6. **Dépendances** : tout ajout dans `dependencies` du `package.json` ; framework côté navigateur interdit sans ADR.
-7. **Palette** : couleur en dur hors de `src/styles/_palette.scss`.
+7. **Palette** : couleur en dur hors de `src/styles/_palette.scss` (y compris une valeur RVB écrite dans un shader).
+   **Effets WebGL** (décision 0010) : effet hors de `demarrerLesEffets()`, sans repli, sans `changerDeMouvement`, éclair ou vacillement en mouvement réduit, flash au-delà de l'intensité plafonnée, coût par image notable.
 8. **Stockage** : `localStorage` sans `try/catch`, ou donnée importante stockée.
 9. **Poids** : asset de plus de 100 Ko, image non optimisée.
 10. **Tests** : logique pure (calcul, minuteur, particules) sans test Vitest.

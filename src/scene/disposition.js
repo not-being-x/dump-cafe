@@ -25,7 +25,7 @@ const CADRE_DU_TABLEAU = { x: 226, y: 58, largeur: 80, hauteur: 52 };
 
 // Le mur de base est dans la pénombre : seules la lampe et la fenêtre l'éclaircissent (décision 0006).
 export const COULEUR_DU_MUR = 'ardoise';
-const Y_DU_PLATEAU = 138;
+export const Y_DU_PLATEAU = 138;
 
 // Lampe de bureau posée sur la table, à droite de la tasse, sous l'étagère : rien devant la vitre.
 export const LAMPE = { x: 205, abatJourY: 110, abatJourHauteur: 7, ampouleY: 117, socleY: 135 };
@@ -229,6 +229,15 @@ export const OBJETS = [
 export function insetDeLaVitre({ x, y, largeur, hauteur } = FENETRE) {
   return `inset(${y}px ${LARGEUR_SCENE - x - largeur}px ${HAUTEUR_SCENE - y - hauteur}px ${x}px)`;
 }
+
+// Zone de la vapeur (effet WebGL, décision 0010) : centrée sur le corps de la tasse (9 px depuis x + 1), jusqu'à son bord.
+function zoneDeLaVapeur({ x, y }, largeur = 25, hauteur = 34) {
+  const centreDuCorps = x + 1 + 4.5;
+  return { x: centreDuCorps - largeur / 2, y: y - hauteur, largeur, hauteur };
+}
+const TASSE = OBJETS.find((objet) => objet.id === 'tasse');
+if (!TASSE) throw new Error('la tasse manque dans OBJETS');
+export const VAPEUR = zoneDeLaVapeur(TASSE);
 
 // Interface fine de la radio (pixels deux fois plus fins que la scène), en coordonnées de la scène :
 // l'indicateur de volume entre la radio et l'horloge, le départ des notes au-dessus de la radio,

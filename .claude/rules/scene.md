@@ -30,8 +30,11 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
    Rien ne coupe la vue sur la ville (pas de fil devant la vitre) ; seul le laptop passe devant le bas de la fenêtre (exception ci-dessus).
 2. `calque--exterieur` : ciel, immeubles, lumières de la rue.
 3. `calque--pluie` : le `<canvas>` de 320 × 180, deux couches de pluie.
+   `calque--vitre` (WebGL, décision 0010) : remplace l'extérieur et la pluie quand il démarre (ville vivante, pluie, gouttes, buée, éclair) ; sinon caché.
 4. `calque--decor` : plafond, cadre de fenêtre, plante, étagère, table, lampe de bureau et flaque de lumière (fixes).
+   `calque--lueurs` (WebGL, `mix-blend-mode: screen`) : lampe qui vacille, écran qui scintille, voile de l'éclair.
 5. `calque--objets` : les objets interactifs.
+6. `calque--vapeur` (WebGL) : la vapeur du café.
 
 ## Brancher un objet (skill `nouvel-objet`)
 

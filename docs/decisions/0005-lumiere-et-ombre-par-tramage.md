@@ -1,6 +1,6 @@
 # 0005 — Lumière et ombre par tramage de la palette
 
-Date : 30/11/2026 · Statut : acceptée, complète [0003](0003-scene-au-repere-320x180.md) et [0004](0004-decor-prolonge-jusqu-aux-bords.md) · Décidé par : Romain
+Date : 30/11/2026 · Statut : acceptée, complète [0003](0003-scene-au-repere-320x180.md) et [0004](0004-decor-prolonge-jusqu-aux-bords.md) ; complétée par [0010](0010-effets-webgl-fondus-doux.md) (fondus permis aux calques d'effets WebGL) · Décidé par : Romain
 
 ## Contexte
 

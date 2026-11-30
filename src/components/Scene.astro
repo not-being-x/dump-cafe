@@ -19,9 +19,13 @@ const prolongement = `background: ${degradeDuProlongement()};`;
     <Exterieur />
   </div>
   <canvas class="calque calque--pluie" width="320" height="180" style={decoupeDeLaVitre} aria-hidden="true"></canvas>
+  <!-- Vitre vivante en WebGL (décision 0010) : cachée tant qu'elle n'a pas remplacé la ville et la pluie de repli. -->
+  <canvas class="calque calque--vitre" width="320" height="180" style={decoupeDeLaVitre} aria-hidden="true" hidden></canvas>
   <div class="calque calque--decor">
     <Decor />
   </div>
+  <!-- Lueurs vivantes (lampe, écran, éclair) en WebGL, fondues en screen par-dessus le décor : sans WebGL, le halo tramé suffit. -->
+  <canvas class="calque calque--lueurs" width="320" height="180" aria-hidden="true" hidden></canvas>
   <div class="calque calque--objets">
     {
       OBJETS.map((objet) => {
@@ -30,16 +34,77 @@ const prolongement = `background: ${degradeDuProlongement()};`;
       })
     }
   </div>
+  <!-- Vapeur du café en WebGL : au-dessus des objets, sans repli (sans WebGL, le café ne fume pas). -->
+  <canvas class="calque calque--vapeur" width="320" height="180" aria-hidden="true" hidden></canvas>
 </main>
 
 <script>
   import { cadrerLaScene } from '../scripts/scene/echelle.js';
   import { dessinerLaLumiere } from '../scripts/scene/lumiere.js';
   import { animerLaPluie } from '../scripts/scene/pluie.js';
+  import { demarrerLesEffets } from '../scripts/effets/effets.js';
+  import { creerEffetDesLueurs } from '../scripts/effets/lueurs.js';
+  import { creerEffetDeLaVapeur } from '../scripts/effets/vapeur.js';
+  import { creerEffetDeLaVitre } from '../scripts/effets/vitre.js';
 
   cadrerLaScene();
   const canvasDeLaLumiere = document.querySelector('.calque--lumiere');
   if (canvasDeLaLumiere instanceof HTMLCanvasElement) dessinerLaLumiere(canvasDeLaLumiere);
+
   const canvasDeLaPluie = document.querySelector('.calque--pluie');
-  if (canvasDeLaPluie instanceof HTMLCanvasElement) animerLaPluie(canvasDeLaPluie);
+  const canvasDeLaVitre = document.querySelector('.calque--vitre');
+  const exterieurSvg = document.querySelector('.calque--exterieur');
+  const canvasDeLaVapeur = document.querySelector('.calque--vapeur');
+  const canvasDesLueurs = document.querySelector('.calque--lueurs');
+
+  demarrerLesEffets([
+    {
+      nom: 'vitre',
+      creer: (options) => {
+        if (!(canvasDeLaVitre instanceof HTMLCanvasElement)) throw new Error('canvas de la vitre absent');
+        return creerEffetDeLaVitre(canvasDeLaVitre, options);
+      },
+      // La vitre reprend la ville et la pluie dans sa texture : les calques de repli se cachent.
+      reussite: () => {
+        if (canvasDeLaVitre instanceof HTMLCanvasElement) canvasDeLaVitre.hidden = false;
+        if (canvasDeLaPluie instanceof HTMLCanvasElement) canvasDeLaPluie.hidden = true;
+        if (exterieurSvg instanceof HTMLElement) exterieurSvg.hidden = true;
+      },
+      // Aussi appelé si la vitre s'arrête en cours de route : la ville SVG et la pluie 2D reviennent.
+      repli: () => {
+        if (canvasDeLaVitre instanceof HTMLCanvasElement) canvasDeLaVitre.hidden = true;
+        if (exterieurSvg instanceof HTMLElement) exterieurSvg.hidden = false;
+        if (canvasDeLaPluie instanceof HTMLCanvasElement) {
+          canvasDeLaPluie.hidden = false;
+          animerLaPluie(canvasDeLaPluie);
+        }
+      },
+    },
+    {
+      nom: 'lueurs',
+      creer: (options) => {
+        if (!(canvasDesLueurs instanceof HTMLCanvasElement)) throw new Error('canvas des lueurs absent');
+        return creerEffetDesLueurs(canvasDesLueurs, options);
+      },
+      reussite: () => {
+        if (canvasDesLueurs instanceof HTMLCanvasElement) canvasDesLueurs.hidden = false;
+      },
+      repli: () => {
+        if (canvasDesLueurs instanceof HTMLCanvasElement) canvasDesLueurs.hidden = true;
+      },
+    },
+    {
+      nom: 'vapeur',
+      creer: (options) => {
+        if (!(canvasDeLaVapeur instanceof HTMLCanvasElement)) throw new Error('canvas de la vapeur absent');
+        return creerEffetDeLaVapeur(canvasDeLaVapeur, options);
+      },
+      reussite: () => {
+        if (canvasDeLaVapeur instanceof HTMLCanvasElement) canvasDeLaVapeur.hidden = false;
+      },
+      repli: () => {
+        if (canvasDeLaVapeur instanceof HTMLCanvasElement) canvasDeLaVapeur.hidden = true;
+      },
+    },
+  ]);
 </script>
