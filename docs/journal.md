@@ -2,6 +2,19 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Pénombre : la lampe et la fenêtre comme sources de lumière
+
+**Fait**
+
+- Troisième retour visuel reçu par Romain : composition, fenêtre et objets salués ; à reprendre : le halo en disque, une pièce trop uniformément éclairée, un côté droit trop lumineux, une plante géométrique.
+- Décision [0006](decisions/0006-penombre-mur-ardoise.md) : mur de base `ardoise`, rampe `ardoise` → `prune` → `vieux-rose` ; plafond tramé `encre` → `ardoise` ; plateau `vieux-rose`.
+- `niveauDeLumiere()` (`src/scene/lumiere.js`) : cône vers le bas et lueur diffuse, bord irrégulier par `bruitDeCellule()` (blocs de 4 px), paliers par `couleurEnZones()` ; réglages `LUMIERE`. Flaque élargie, ambre, orange puis bois.
+- Côté droit assombri, bord chaud côté lampe : radio, horloge (plus de `creme`), tableau (ombre à droite après une frange en damier), étagère et cadre.
+- Plante organique : `ellipseEnRangees()` et `trapezeEnRangees()` (`src/scene/formes.js`), feuilles, tiges fines, pot évasé.
+- Essayé puis retiré : un liseré de lumière autour de la fenêtre (pointillé qui faisait du grain) ; des rayures verticales sur le tableau (effet code-barres).
+- Vérifié : 88 tests, `validate`, build ; dans Chrome : pièce sombre, lampe et fenêtre qui ressortent, lumière sans disque ni grain.
+- Revue `gardien-de-la-scene` : conforme ; suivi : `bandeEnDamier()` déplacée dans `formes.js` et testée, boucle de lumière bornée à la portée de la lampe (un test vérifie qu'elle ne perd aucun pixel), lueur plafonnée sous le palier `vieux-rose` même avec le bruit.
+
 ## 30/11/2026 — Lampe de bureau et halo en zones
 
 **Fait**

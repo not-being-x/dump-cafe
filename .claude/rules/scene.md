@@ -19,7 +19,7 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
 - Les coordonnées d'un élément viennent de son export Aseprite (JSON) quand il existe ; en attendant, de `src/scene/disposition.js` (`FENETRE`, `DECOR`, `OBJETS`), seule source des positions. Jamais de coordonnée tapée dans un composant ou une feuille de style.
 - Couleurs en JS (SVG généré, canvas) : `couleur('ambre')` de `src/scene/palette.js`, jamais une valeur hexadécimale. `tests/palette.test.js` garde `palette.js` et `_palette.scss` identiques.
 - Formes provisoires : listes de rectangles rendues en SVG par `src/components/Rectangles.astro` (`shape-rendering="crispEdges"`). L'extérieur est généré au build par `src/scene/exterieur.js` (graine fixe `GRAINE_DU_PAYSAGE`) : changer la graine change la ville.
-- Le paysage et la pluie sont découpés à la vitre (`insetDeLaVitre()`), le mur est le fond de `.scene` (`$mur`).
+- Le paysage et la pluie sont découpés à la vitre (`insetDeLaVitre()`), le mur est le fond de `.scene` (`$mur`, `ardoise` : la pénombre, décision 0006).
 - Texte dans la scène : police **Silkscreen** en 8 px (sa grille native), jamais une autre taille.
 
 ## Calques (du fond vers l'avant)

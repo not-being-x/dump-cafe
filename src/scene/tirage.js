@@ -13,3 +13,10 @@ export function creerTirage(graine) {
 export function entierEntre(tirage, minimum, maximum) {
   return minimum + Math.floor(tirage() * (maximum - minimum + 1));
 }
+
+// Bruit déterministe par cellule (hachage entier) : même cellule, même valeur entre 0 et 1, sans état.
+export function bruitDeCellule(cx, cy) {
+  let h = (Math.imul(cx, 374761393) + Math.imul(cy, 668265263)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}

@@ -93,6 +93,14 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 6. Laptop : lignes de code à l'écran, clavier au premier plan ; plante avec feuilles qui dépassent ; tasse sur sa soucoupe.
 7. Fenêtre en 4:3 (ex. 1024 × 768) : le bas de l'écran est une ombre franche sous la table, pas une bande grise plate.
 
+### Tester la pénombre (décision 0006)
+
+1. La pièce est sombre (mur `ardoise`) : coins et côté gauche dans la pénombre ; la fenêtre et la lampe ressortent comme les deux sources de lumière.
+2. Lampe : cône `vieux-rose` vers la table, lueur `prune` diffuse autour au bord irrégulier, en blocs (ni disque, ni grain) ; flaque ambre, orange puis bois sur le plateau `vieux-rose`.
+3. Côté droit discret : radio `vieux-rose` à bord gauche rouge, horloge au cadran `bois` à bord gauche orange, tableau qui passe dans l'ombre à droite (une seule frange en damier, pas de rayures), étagère et cadre sombres avec l'extrémité gauche en bois.
+4. Plante : feuilles en ellipses (mousse, reflets sauge à droite), tiges fines, pot évasé.
+5. Aux bords de la scène : `encre` au-dessus, `ardoise` sur les côtés, table puis `encre` en bas, aucune couture.
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.

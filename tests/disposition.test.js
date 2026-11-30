@@ -3,6 +3,7 @@ import {
   BANDES_DU_PROLONGEMENT,
   COULEUR_DU_MUR,
   DECOR,
+  EPAISSEUR_DU_CADRE,
   MUR,
   TABLE,
   FENETRE,
@@ -82,11 +83,12 @@ describe('prolongement du décor autour de la scène', () => {
     expect(rangees[0].y).toBe(0);
     rangees.slice(1).forEach((r, i) => expect(r.y).toBe(rangees[i].y + rangees[i].hauteur));
     expect(rangees.at(-1).y + rangees.at(-1).hauteur).toBe(HAUTEUR_SCENE);
-    expect(TABLE[0]).toMatchObject({ y: 138, couleur: 'bois' });
+    expect(TABLE[0]).toMatchObject({ y: 138, couleur: 'vieux-rose' });
   });
 
-  it('assombrit le plafond vers le haut et plonge le bas de la table dans l’ombre', () => {
-    expect(MUR[0].couleur).toBe('ardoise');
+  it('laisse le mur dans la pénombre, assombrit le plafond vers le haut et plonge le bas de la table dans l’ombre', () => {
+    expect(COULEUR_DU_MUR).toBe('ardoise');
+    expect(MUR[0].couleur).toBe('encre');
     expect(MUR.at(-1).couleur).toBe(COULEUR_DU_MUR);
     expect(TABLE.at(-1).couleur).toBe('encre');
   });
@@ -104,12 +106,41 @@ describe('prolongement du décor autour de la scène', () => {
     expect(scss).toMatch(new RegExp(`^\\$mur: \\$${COULEUR_DU_MUR};`, 'm'));
   });
 
-  it('produit un dégradé à arrêts nets, aligné sur la scène, de l’ardoise du plafond à l’encre du sol', () => {
+  it('produit un dégradé à arrêts nets, aligné sur la scène, de l’encre du plafond à l’encre du sol', () => {
     const degrade = degradeDuProlongement();
     expect(degrade).toMatch(/^linear-gradient\(to bottom, /);
-    expect(degrade).toContain(`${PALETTE.ardoise} 0%`);
-    expect(degrade).toContain(`${PALETTE.prune} calc(var(--decalage-y) + var(--echelle) * 138px)`);
-    expect(degrade).toContain(`${PALETTE.bois} calc(var(--decalage-y) + var(--echelle) * 138px)`);
+    expect(degrade).toContain(`${PALETTE.encre} 0%`);
+    expect(degrade).toContain(`${PALETTE.ardoise} calc(var(--decalage-y) + var(--echelle) * 138px)`);
+    expect(degrade).toContain(`${PALETTE['vieux-rose']} calc(var(--decalage-y) + var(--echelle) * 138px)`);
     expect(degrade).toContain(`${PALETTE.encre} 100%`);
+  });
+});
+
+describe('côté droit et plante', () => {
+  const objet = (id) => OBJETS.find((o) => o.id === id);
+
+  it('éteint le cadran de l’horloge et le corps de la radio, bord gauche réchauffé côté lampe', () => {
+    expect(objet('horloge').formes.some((f) => f.couleur === 'creme')).toBe(false);
+    expect(objet('radio').formes[0].couleur).not.toBe('rouge');
+    for (const id of ['radio', 'horloge']) {
+      const bordGauche = objet(id).formes.find((f) => f.x === 0 && f.largeur <= 2);
+      expect(['rouge', 'orange']).toContain(bordGauche.couleur);
+    }
+  });
+
+  it('plonge la droite du tableau dans l’ombre', () => {
+    const tableau = objet('tableau');
+    const ombre = tableau.formes.find((f) => f.couleur === 'ardoise' && f.x + f.largeur === tableau.largeur);
+    expect(ombre).toBeDefined();
+  });
+
+  it('dessine une plante sans tige rectangulaire large, entre la vitre et le bord gauche', () => {
+    const plante = DECOR.filter((f) => ['mousse', 'sauge', 'herbe'].includes(f.couleur));
+    expect(plante.length).toBeGreaterThan(50);
+    for (const f of plante) {
+      expect(f.x).toBeGreaterThanOrEqual(2);
+      expect(f.x + f.largeur).toBeLessThanOrEqual(FENETRE.x - EPAISSEUR_DU_CADRE);
+      if (f.hauteur > 1) expect(f.largeur).toBe(1);
+    }
   });
 });

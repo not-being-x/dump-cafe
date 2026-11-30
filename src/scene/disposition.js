@@ -1,3 +1,4 @@
+import { bandeEnDamier, ellipseEnRangees, trapezeEnRangees } from './formes.js';
 import { couleur as valeurDeCouleur } from './palette.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -20,26 +21,36 @@ function cadreAutourDe({ x, y, largeur, hauteur }, epaisseur, couleur) {
 
 const CADRE_DU_TABLEAU = { x: 226, y: 58, largeur: 80, hauteur: 52 };
 
-export const COULEUR_DU_MUR = 'prune';
+
+// Le mur de base est dans la pénombre : seules la lampe et la fenêtre l'éclaircissent (décision 0006).
+export const COULEUR_DU_MUR = 'ardoise';
 const Y_DU_PLATEAU = 138;
 
 // Lampe de bureau posée sur la table, à droite de la tasse, sous l'étagère : rien devant la vitre.
 export const LAMPE = { x: 205, abatJourY: 110, abatJourHauteur: 7, ampouleY: 117, socleY: 135 };
-// Halo sur le mur : un cœur plein autour de l'ampoule, puis un anneau en damier régulier (teinte intermédiaire).
-export const HALO = { rayonPlein: 30, largeurDeFrange: 12 };
-export const FLAQUE = { demiLargeur: 22, retrecissementParRangee: 4 };
+// Lumière sur le mur : un cône vers le bas sous l'abat-jour et une lueur diffuse autour.
+// Les niveaux (0 à 1) passent par deux paliers, prune puis vieux-rose ; le bruit, par blocs, rend le bord irrégulier.
+export const LUMIERE = {
+  cone: { demiLargeurInitiale: 5, ouverture: 1.6, douceur: 0.6 },
+  lueur: { rayon: 44, force: 0.55, ecrasementVertical: 1.4 },
+  paliers: { prune: 0.25, vieuxRose: 0.6 },
+  frange: 0.04,
+  amplitudeDuBruit: 0.08,
+  tailleDesCellulesDeBruit: 4,
+};
+export const FLAQUE = { demiLargeur: 28, retrecissementParRangee: 4 };
 
 // Le mur en rangées : le plafond s'assombrit vers le haut (tramage en lignes), puis le mur uni jusqu'à la table.
 export const MUR = regrouperLesRangees([
-  ...rangeesTramees({ debut: 0, fin: 10, depuis: 'ardoise', vers: COULEUR_DU_MUR }),
+  ...rangeesTramees({ debut: 0, fin: 10, depuis: 'encre', vers: COULEUR_DU_MUR }),
   { y: 10, hauteur: Y_DU_PLATEAU - 10, couleur: COULEUR_DU_MUR },
 ]);
 
 // La table traverse toute la scène ; sa face plonge dans l'ombre vers le bas de l'écran.
 // TABLE[0] est le plateau.
 export const TABLE = regrouperLesRangees([
-  { y: Y_DU_PLATEAU, hauteur: 5, couleur: 'bois' },
-  { y: 143, hauteur: 1, couleur: 'vieux-rose' },
+  { y: Y_DU_PLATEAU, hauteur: 5, couleur: 'vieux-rose' },
+  { y: 143, hauteur: 1, couleur: 'prune' },
   { y: 144, hauteur: 2, couleur: 'encre' },
   { y: 146, hauteur: 6, couleur: 'ardoise' },
   { y: 152, hauteur: 1, couleur: 'prune' },
@@ -51,20 +62,33 @@ export const TABLE = regrouperLesRangees([
 const enBandesPleineLargeur = (rangees) =>
   rangees.map(({ y, hauteur, couleur }) => ({ x: 0, y, largeur: LARGEUR_SCENE, hauteur, couleur }));
 
+// Feuillage en ellipses : mousse dans l'ombre, sauge du côté de la fenêtre (à droite), quelques touches d'herbe.
 const PLANTE = [
-  { x: 6, y: 84, largeur: 28, hauteur: 40, couleur: 'sauge' },
-  { x: 14, y: 80, largeur: 6, hauteur: 4, couleur: 'herbe' },
-  { x: 25, y: 81, largeur: 5, hauteur: 3, couleur: 'sauge' },
-  { x: 3, y: 95, largeur: 3, hauteur: 5, couleur: 'sauge' },
-  { x: 34, y: 90, largeur: 3, hauteur: 6, couleur: 'sauge' },
-  { x: 2, y: 108, largeur: 4, hauteur: 3, couleur: 'mousse' },
-  { x: 34, y: 104, largeur: 4, hauteur: 3, couleur: 'mousse' },
-  { x: 10, y: 94, largeur: 8, hauteur: 26, couleur: 'mousse' },
-  { x: 22, y: 86, largeur: 8, hauteur: 10, couleur: 'herbe' },
-  { x: 28, y: 100, largeur: 3, hauteur: 12, couleur: 'mousse' },
-  { x: 12, y: 124, largeur: 16, hauteur: 14, couleur: 'vieux-rose' },
-  { x: 11, y: 124, largeur: 18, hauteur: 2, couleur: 'bois' },
-  { x: 26, y: 127, largeur: 1, hauteur: 9, couleur: 'bois' },
+  ...[
+    { cx: 22, cy: 82, rx: 2, ry: 4 },
+    { cx: 20, cy: 91, rx: 4, ry: 8 },
+    { cx: 10, cy: 93, rx: 5, ry: 4 },
+    { cx: 30, cy: 89, rx: 4, ry: 4 },
+    { cx: 28, cy: 101, rx: 7, ry: 3 },
+    { cx: 11, cy: 105, rx: 7, ry: 3 },
+    { cx: 27, cy: 112, rx: 6, ry: 3 },
+    { cx: 15, cy: 114, rx: 8, ry: 3 },
+  ].flatMap((feuille) => ellipseEnRangees({ ...feuille, couleur: 'mousse' })),
+  ...[
+    { cx: 23, cy: 81, rx: 1, ry: 2 },
+    { cx: 22, cy: 89, rx: 1, ry: 5 },
+    { cx: 31, cy: 88, rx: 2, ry: 2 },
+    { cx: 30, cy: 100, rx: 4, ry: 1 },
+    { cx: 29, cy: 111, rx: 3, ry: 1 },
+  ].flatMap((reflet) => ellipseEnRangees({ ...reflet, couleur: 'sauge' })),
+  ...ellipseEnRangees({ cx: 32, cy: 87, rx: 1, ry: 1, couleur: 'herbe' }),
+  ...ellipseEnRangees({ cx: 8, cy: 104, rx: 2, ry: 1, couleur: 'sauge' }),
+  { x: 18, y: 116, largeur: 1, hauteur: 8, couleur: 'mousse' },
+  { x: 22, y: 115, largeur: 1, hauteur: 9, couleur: 'mousse' },
+  { x: 25, y: 116, largeur: 1, hauteur: 8, couleur: 'mousse' },
+  ...trapezeEnRangees({ cx: 20, y: 124, hauteur: 14, demiLargeurHaut: 8, demiLargeurBas: 6, couleur: 'prune' }),
+  ...trapezeEnRangees({ cx: 20, y: 124, hauteur: 2, demiLargeurHaut: 9, demiLargeurBas: 9, couleur: 'vieux-rose' }),
+  { x: 15, y: 137, largeur: 11, hauteur: 1, couleur: 'encre' },
 ];
 
 export const DECOR = [
@@ -78,11 +102,14 @@ export const DECOR = [
 
   ...PLANTE,
 
-  { x: 222, y: 44, largeur: 88, hauteur: 4, couleur: 'bois' },
+  // Étagère et cadre du tableau dans l'ombre, bord gauche réchauffé par la lampe.
+  { x: 222, y: 44, largeur: 88, hauteur: 4, couleur: 'vieux-rose' },
+  { x: 222, y: 44, largeur: 10, hauteur: 4, couleur: 'bois' },
   { x: 228, y: 48, largeur: 3, hauteur: 5, couleur: 'bois' },
-  { x: 301, y: 48, largeur: 3, hauteur: 5, couleur: 'bois' },
+  { x: 301, y: 48, largeur: 3, hauteur: 5, couleur: 'vieux-rose' },
 
-  ...cadreAutourDe(CADRE_DU_TABLEAU, 2, 'bois'),
+  ...cadreAutourDe(CADRE_DU_TABLEAU, 2, 'vieux-rose'),
+  { x: CADRE_DU_TABLEAU.x - 2, y: CADRE_DU_TABLEAU.y - 2, largeur: 2, hauteur: CADRE_DU_TABLEAU.hauteur + 4, couleur: 'bois' },
 
   ...enBandesPleineLargeur(TABLE),
 ];
@@ -94,10 +121,11 @@ export const OBJETS = [
     libelle: 'Radio',
     x: 228, y: 30, largeur: 32, hauteur: 14,
     formes: [
-      { x: 0, y: 0, largeur: 32, hauteur: 14, couleur: 'rouge' },
-      { x: 3, y: 3, largeur: 14, hauteur: 8, couleur: 'vieux-rose' },
-      { x: 21, y: 4, largeur: 4, hauteur: 4, couleur: 'creme' },
-      { x: 27, y: 4, largeur: 3, hauteur: 3, couleur: 'ambre' },
+      { x: 0, y: 0, largeur: 32, hauteur: 14, couleur: 'vieux-rose' },
+      { x: 0, y: 0, largeur: 2, hauteur: 14, couleur: 'rouge' },
+      { x: 3, y: 3, largeur: 14, hauteur: 8, couleur: 'prune' },
+      { x: 21, y: 4, largeur: 4, hauteur: 4, couleur: 'bois' },
+      { x: 27, y: 5, largeur: 2, hauteur: 2, couleur: 'ambre' },
     ],
     etat: 'travaux',
   },
@@ -106,8 +134,10 @@ export const OBJETS = [
     libelle: 'Horloge',
     x: 276, y: 22, largeur: 20, hauteur: 22,
     formes: [
-      { x: 0, y: 0, largeur: 20, hauteur: 22, couleur: 'bois' },
-      { x: 2, y: 2, largeur: 16, hauteur: 16, couleur: 'creme' },
+      { x: 0, y: 0, largeur: 20, hauteur: 22, couleur: 'prune' },
+      { x: 0, y: 0, largeur: 1, hauteur: 22, couleur: 'orange' },
+      { x: 2, y: 2, largeur: 16, hauteur: 16, couleur: 'bois' },
+      { x: 2, y: 2, largeur: 1, hauteur: 16, couleur: 'ambre' },
       { x: 9, y: 5, largeur: 2, hauteur: 6, couleur: 'encre' },
       { x: 9, y: 9, largeur: 5, hauteur: 2, couleur: 'encre' },
     ],
@@ -118,10 +148,13 @@ export const OBJETS = [
     libelle: 'Tableau noir',
     ...CADRE_DU_TABLEAU,
     formes: [
+      // Côté lampe en mousse, côté opposé dans l'ombre, séparés d'une frange en damier.
       { x: 0, y: 0, largeur: CADRE_DU_TABLEAU.largeur, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'mousse' },
-      { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'menthe' },
-      { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'menthe' },
-      { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'menthe' },
+      ...bandeEnDamier({ x: 50, y: 0, largeur: 4, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' }),
+      { x: 54, y: 0, largeur: CADRE_DU_TABLEAU.largeur - 54, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' },
+      { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge' },
+      { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge' },
+      { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge' },
     ],
     etat: 'travaux',
   },

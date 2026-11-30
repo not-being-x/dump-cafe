@@ -1,15 +1,10 @@
-import { EPAISSEUR_DU_CADRE, FENETRE, FLAQUE, HALO, HAUTEUR_SCENE, LAMPE, LARGEUR_SCENE, TABLE } from './disposition.js';
+import { EPAISSEUR_DU_CADRE, FENETRE, FLAQUE, LAMPE, LARGEUR_SCENE, LUMIERE, TABLE } from './disposition.js';
+import { bruitDeCellule } from './tirage.js';
 import { couleurEnZones } from './tramage.js';
 
-export { LAMPE, HALO };
+export { LAMPE, LUMIERE };
 
 const Y_DU_PLATEAU = TABLE[0].y;
-// Le halo est un peu écrasé verticalement : la lumière de l'abat-jour s'étale sur le mur.
-const ECRASEMENT_VERTICAL = 1.2;
-
-export function rayonDuHalo(halo = HALO) {
-  return halo.rayonPlein;
-}
 
 // Socle, pied fin, abat-jour en escalier (bord bas orange), ampoule sous l'abat-jour.
 export function formesDeLaLampe({ x, abatJourY, abatJourHauteur, ampouleY, socleY } = LAMPE) {
@@ -43,29 +38,70 @@ function estDansLeCadreDeLaFenetre(x, y) {
   return x >= c.x && x < c.x + c.largeur && y >= c.y && y < c.y + c.hauteur;
 }
 
-function distanceALAmpoule(x, y, lampe) {
-  return Math.hypot(x - lampe.x, (y - lampe.ampouleY) * ECRASEMENT_VERTICAL);
+// L'abat-jour renvoie la lumière vers le bas : un cône de l'ampoule jusqu'au plateau.
+function niveauDuCone(x, y, lampe, reglages) {
+  const debutY = lampe.ampouleY + 1;
+  if (y < debutY) return 0;
+  const descente = y - debutY;
+  const demiLargeur = reglages.cone.demiLargeurInitiale + descente * reglages.cone.ouverture;
+  const ecart = Math.abs(x - lampe.x) / demiLargeur;
+  if (ecart >= 1) return 0;
+  return (1 - ecart) ** reglages.cone.douceur;
 }
 
-// Le halo éclaire le mur (prune → vieux-rose) ; null : le mur reste tel quel.
-export function couleurDuHalo(x, y, lampe = LAMPE, halo = HALO) {
-  if (y >= Y_DU_PLATEAU || estDansLeCadreDeLaFenetre(x, y)) return null;
-  return couleurEnZones(distanceALAmpoule(x, y, lampe), [{ jusqua: halo.rayonPlein, couleur: 'vieux-rose' }], x, y, halo.largeurDeFrange);
+// Une lueur faible tout autour, plafonnée sous le palier vieux-rose même après le bruit : seul le cône y monte.
+function niveauDeLaLueur(x, y, lampe, reglages) {
+  const distance = Math.hypot(x - lampe.x, (y - lampe.ampouleY) * reglages.lueur.ecrasementVertical);
+  const plafond = reglages.paliers.vieuxRose - reglages.amplitudeDuBruit - reglages.frange;
+  return Math.min(plafond, Math.max(0, reglages.lueur.force * (1 - distance / reglages.lueur.rayon)));
 }
 
-export function pixelsDuHalo(lampe = LAMPE, halo = HALO) {
-  const rayon = rayonDuHalo(halo);
+// Rectangle hors duquel la lampe n'éclaire rien : la lueur, et le cône à hauteur du plateau.
+function porteeDeLaLampe(lampe, reglages) {
+  const demiLargeurDuCone = reglages.cone.demiLargeurInitiale + (Y_DU_PLATEAU - lampe.ampouleY) * reglages.cone.ouverture;
+  const demiLargeur = Math.ceil(Math.max(reglages.lueur.rayon, demiLargeurDuCone));
+  const demiHauteur = Math.ceil(reglages.lueur.rayon / reglages.lueur.ecrasementVertical);
+  return {
+    xMin: Math.max(0, lampe.x - demiLargeur),
+    xMax: Math.min(LARGEUR_SCENE - 1, lampe.x + demiLargeur),
+    yMin: Math.max(0, lampe.ampouleY - demiHauteur),
+  };
+}
+
+// Niveau de lumière d'un pixel du mur, de 0 (pénombre) à 1 (au pied de l'ampoule), bord rendu irrégulier par le bruit.
+export function niveauDeLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
+  if (y >= Y_DU_PLATEAU || estDansLeCadreDeLaFenetre(x, y)) return 0;
+  const niveau = Math.max(niveauDuCone(x, y, lampe, reglages), niveauDeLaLueur(x, y, lampe, reglages));
+  if (niveau === 0) return 0;
+  const taille = reglages.tailleDesCellulesDeBruit;
+  const bruit = (bruitDeCellule(Math.floor(x / taille), Math.floor(y / taille)) - 0.5) * 2 * reglages.amplitudeDuBruit;
+  return Math.min(1, Math.max(0, niveau + bruit));
+}
+
+// Mur éclairé : ardoise (rien) → prune → vieux-rose, paliers pleins séparés d'une frange en damier.
+export function couleurDeLaLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
+  const niveau = niveauDeLumiere(x, y, lampe, reglages);
+  if (niveau === 0) return null;
+  const zones = [
+    { jusqua: 1 - reglages.paliers.vieuxRose, couleur: 'vieux-rose' },
+    { jusqua: 1 - reglages.paliers.prune, couleur: 'prune' },
+  ];
+  return couleurEnZones(1 - niveau, zones, x, y, reglages.frange);
+}
+
+export function pixelsDeLaLumiere(lampe = LAMPE, reglages = LUMIERE) {
+  const { xMin, xMax, yMin } = porteeDeLaLampe(lampe, reglages);
   const pixels = [];
-  for (let y = Math.max(0, lampe.ampouleY - rayon); y < Math.min(HAUTEUR_SCENE, lampe.ampouleY + rayon); y += 1) {
-    for (let x = Math.max(0, lampe.x - rayon); x <= Math.min(LARGEUR_SCENE - 1, lampe.x + rayon); x += 1) {
-      const couleur = couleurDuHalo(x, y, lampe, halo);
+  for (let y = yMin; y < Y_DU_PLATEAU; y += 1) {
+    for (let x = xMin; x <= xMax; x += 1) {
+      const couleur = couleurDeLaLumiere(x, y, lampe, reglages);
       if (couleur) pixels.push({ x, y, couleur });
     }
   }
   return pixels;
 }
 
-// Flaque de lumière sur le plateau autour du socle : ambre au centre, puis orange, frange en damier vers le bois.
+// Flaque sur le plateau, dans le prolongement du cône : ambre, orange, puis bois sur le plateau dans l'ombre.
 export function flaqueSurLePlateau(lampe = LAMPE) {
   const plateau = TABLE[0];
   const rectangles = [];
@@ -73,8 +109,9 @@ export function flaqueSurLePlateau(lampe = LAMPE) {
     const y = plateau.y + rang;
     const demiLargeur = FLAQUE.demiLargeur - rang * FLAQUE.retrecissementParRangee;
     const zones = [
-      { jusqua: Math.round(demiLargeur * 0.35), couleur: 'ambre' },
-      { jusqua: demiLargeur, couleur: 'orange' },
+      { jusqua: Math.round(demiLargeur * 0.3), couleur: 'ambre' },
+      { jusqua: Math.round(demiLargeur * 0.65), couleur: 'orange' },
+      { jusqua: demiLargeur, couleur: 'bois' },
     ];
     for (let x = lampe.x - demiLargeur; x <= lampe.x + demiLargeur; x += 1) {
       const couleur = couleurEnZones(Math.abs(x - lampe.x), zones, x, y);

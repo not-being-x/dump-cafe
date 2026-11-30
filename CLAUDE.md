@@ -19,7 +19,8 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
 - Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches) → décor fixe → objets interactifs.
-- Lumière et ombre **par tramage** de la palette, jamais par transparence : damier loin des bords (halo), lignes horizontales près des bords (plafond, bas de la table).
+- Lumière et ombre **par tramage** de la palette, jamais par transparence : zones pleines et frange en damier loin des bords (lumière de la lampe), lignes horizontales près des bords (plafond, bas de la table).
+- **Pénombre** (décision 0006) : mur `ardoise`, lumière `prune` → `vieux-rose` autour de la lampe ; la lampe et la fenêtre sont les seules sources claires, le reste est dans l'ombre avec un bord chaud côté lampe.
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
@@ -39,7 +40,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, halo), tramage.js, tirage.js
+src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes), tramage.js, tirage.js (dont bruitDeCellule)
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -60,7 +61,9 @@ tests/                       Vitest (logique pure)
 
 - **Plein écran** (30/11/2026, décision 0004) : la scène reste au facteur entier, le mur et la table se prolongent jusqu'aux bords (`cadrerLaScene()`, `degradeDuProlongement()`).
 
-- **Ambiance** (30/11/2026, retours visuels reçus par Romain) : lampe de bureau sur la table à droite de la tasse (`LAMPE`, rien devant la vitre), halo en zone pleine et anneau en damier (`HALO`), flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
+- **Ambiance** (30/11/2026, retours visuels reçus par Romain) : lampe de bureau sur la table à droite de la tasse (`LAMPE`, rien devant la vitre), lumière en zones (voir « Pénombre »), flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
+
+- **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en cône vers la table et lueur irrégulière (`LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`).
 
 ## Étapes (détail : `docs/conception/plan.md`)
 
