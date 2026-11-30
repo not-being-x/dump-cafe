@@ -63,7 +63,7 @@ tests/                       Vitest (logique pure)
 
 - **Ambiance** (30/11/2026, retours visuels reçus par Romain) : lampe de bureau sur la table à droite de la tasse (`LAMPE`, rien devant la vitre), lumière en zones (voir « Pénombre »), flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
 
-- **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en cône vers la table et lueur irrégulière (`LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`).
+- **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en cône vers la table et lueur irrégulière (`LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`) ; laptop aux proportions naturelles (dalle proche du 16:10, clavier en perspective, capot devant l'appui de fenêtre).
 
 ## Étapes (détail : `docs/conception/plan.md`)
 

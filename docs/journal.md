@@ -2,6 +2,18 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Laptop aux proportions naturelles (fin de la phase visuelle)
+
+**Fait**
+
+- Remarque de Romain : laptop trop large et pas assez haut (52 × 26, dalle de 44 × 15, rapport de 2,9 pour 1).
+- Nouveau cadre de 48 × 37 posé sur le plateau : capot aux coins arrondis, dalle de 36 × 23 (presque du 16:10) avec six lignes de code et un curseur, webcam, bord droit orange côté lampe, charnière, clavier en perspective (`trapezeEnRangees`) avec deux rangées de touches et un pavé tactile, bord avant et ombre. Le capot passe devant l'appui de fenêtre (accepté par Romain), jamais devant la vitre.
+- Tests de proportions ajoutés ; 90 tests, `validate` ; vérifié dans Chrome (survol au clavier, bulle).
+
+**Reste**
+
+- Phase suivante : shaders et effets animés, dont la vapeur et la fumée au-dessus du café.
+
 ## 30/11/2026 — Pénombre : la lampe et la fenêtre comme sources de lumière
 
 **Fait**

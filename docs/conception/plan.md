@@ -21,6 +21,7 @@ Les sprites dessinés à la main remplacent les rectangles au fil des étapes, s
 ## Après la V1
 
 - **Pluie enrichie** : deux couches (parallaxe, **fait le 30/11/2026**, en avance) → gouttes sur la vitre → bonus (fenêtres qui s'allument, lampadaire qui grésille, éclair rare).
-- **Ambiance** (fait le 30/11/2026) : lampe et halo tramé, ombres du plafond et de la table, ville et objets enrichis.
+- **Ambiance** (fait le 30/11/2026) : lampe de bureau, pénombre (décision 0006), ombres du plafond et de la table, ville et objets enrichis, laptop aux proportions naturelles. Phase visuelle close.
+- **Phase suivante voulue par Romain** : shaders et effets animés, dont la vapeur et la fumée au-dessus du café (avec l'étape 6, tasse fumante).
 - **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList).
 - **V3 — Daily PHP** (pas encore décidé) via le laptop : PHP en WebAssembly dans un Web Worker, défis à graine datée, série stockée dans le navigateur.

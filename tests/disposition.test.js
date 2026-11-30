@@ -144,3 +144,19 @@ describe('côté droit et plante', () => {
     }
   });
 });
+
+describe('laptop', () => {
+  const laptop = OBJETS.find((o) => o.id === 'laptop');
+  const dalle = laptop.formes.find((f) => f.couleur === 'bleu-acier');
+
+  it('a une dalle aux proportions d’un vrai écran (proche du 16:10)', () => {
+    const rapport = dalle.largeur / dalle.hauteur;
+    expect(rapport).toBeGreaterThan(1.4);
+    expect(rapport).toBeLessThan(1.8);
+  });
+
+  it('est plus haut que large de moitié et posé sur le plateau', () => {
+    expect(laptop.hauteur / laptop.largeur).toBeGreaterThan(0.7);
+    expect(laptop.y + laptop.hauteur).toBe(TABLE[0].y);
+  });
+});
