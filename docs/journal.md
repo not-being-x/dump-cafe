@@ -2,6 +2,28 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Étape 3 : la pluie (niveau 1)
+
+**Fait**
+
+- Choix de Romain : pluie régulière (~120 gouttes), léger biais vers la gauche (1 px pour 4), pas d'éclaboussures à ce niveau.
+- `src/scene/pluie.js` (logique pure) : `REGLAGES_DE_LA_PLUIE`, `creerPluie`, `avancerPluie`, `pixelsDeLaGoutte`, `reglagesDeLaPluie` (mouvement réduit : 40 % des gouttes, moitié de la vitesse). Gouttes de 3 à 6 px, les longues plus rapides ; `menthe` (75 %) et `bleu-acier` (25 %, visible sur le ciel seulement) ; naissance élargie à droite pour couvrir le coin haut droit ; recyclage qui garde l'avance de la goutte sur le cycle (pas de vagues).
+- `creerTirage` déplacé dans `src/scene/tirage.js`, partagé par l'extérieur et la pluie.
+- `src/scripts/scene/boucle.js` : `demarrerBoucle()` (`requestAnimationFrame`, delta borné à 0,1 s, arrêt quand l'onglet est caché, reprise sans saut), réutilisable pour la vapeur de la tasse.
+- `src/scripts/scene/pluie.js` : dessin pixel par pixel, sans transparence, regroupé par couleur ; suit le changement de `prefers-reduced-motion` sans recharger.
+- Vérifié : 43 tests Vitest (dont la pause et la reprise de `demarrerBoucle` sur un faux navigateur), `validate`, build, test de fumée ; dans Chrome au facteur 4 : pluie en biais dans la vitre seulement, derrière le croisillon, pixels nets, images à 13 ms (cadence de l'écran), aucune erreur en console.
+- Revue `gardien-de-la-scene` : conforme ; suivi de ses remarques (tout le canvas effacé, écouteur de `prefers-reduced-motion` retiré à l'arrêt, test de la boucle). Environ 92 des 120 gouttes sont visibles à la fois (les autres sont au-dessus ou à droite de la vitre) : à savoir avant de régler la densité.
+
+**Reste**
+
+- Romain : vérifier à l'œil la reprise après un changement d'onglet et le mouvement réduit (non testés dans le navigateur par Claude, couverts par la logique et les tests).
+- Release 0.2.0.
+- Étape 4 : la radio (sources de musique CC0 à trancher).
+
+**Problèmes rencontrés**
+
+- Aucun bloquant.
+
 ## 30/11/2026 — Étape 2 : la scène statique
 
 **Fait**

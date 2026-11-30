@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FENETRE } from '../src/scene/disposition.js';
-import { creerTirage, genererExterieur, rectanglesDansLOrdre } from '../src/scene/exterieur.js';
+import { genererExterieur, rectanglesDansLOrdre } from '../src/scene/exterieur.js';
+import { creerTirage } from '../src/scene/tirage.js';
 import { PALETTE } from '../src/scene/palette.js';
 
 const estDans = (r, cadre) =>

@@ -38,7 +38,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données : palette.js, disposition.js (FENETRE, DECOR, OBJETS), exterieur.js (ville générée)
+src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -55,11 +55,13 @@ tests/                       Vitest (logique pure)
 - **Étape 1 (socle) faite, v0.1.0** : configuration Claude, docs, CI/CD, squelette Astro (scène au facteur entier), `/coffee` en 418, `/version.txt`.
 - **Étape 2 (scène statique) faite** : palette EQUPIX 15 ; décor et objets en rectangles de la palette (SVG rendu au build) aux coordonnées de `src/scene/disposition.js` ; ville de nuit générée à graine fixe, découpée à la vitre ; les cinq objets (radio, horloge, tableau, laptop, tasse) en boutons « fermé pour travaux » (contour ambre, bulle en Silkscreen 8 px, clavier). Détail : `docs/journal.md`.
 
+- **Étape 3 (pluie niveau 1) faite** : environ 120 gouttes de 3 à 6 px en biais (1 pour 4), `menthe` et `bleu-acier`, sur le canvas découpé à la vitre ; logique pure dans `src/scene/pluie.js`, dessin dans `src/scripts/scene/pluie.js`, boucle commune `demarrerBoucle()` (`src/scripts/scene/boucle.js`, pause onglet caché) ; mouvement réduit : 40 % des gouttes, moitié de la vitesse.
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
 2. Scène statique (**faite**)
-3. Pluie niveau 1 → 0.2.0
+3. Pluie niveau 1 → 0.2.0 (**faite**, release à publier)
 4. Radio : pluie Web Audio + lofi
 5. Horloge Pomodoro → 0.3.0
 6. Tasse fumante, laptop et tableau noir « fermé pour travaux »

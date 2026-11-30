@@ -1,22 +1,8 @@
 import { FENETRE } from './disposition.js';
+import { creerTirage, entierEntre } from './tirage.js';
 
+// Même graine, même ville, à chaque build.
 export const GRAINE_DU_PAYSAGE = 2026;
-
-// mulberry32 : même graine, même ville, à chaque build.
-export function creerTirage(graine) {
-  let etat = graine >>> 0;
-  return () => {
-    etat = (etat + 0x6d2b79f5) >>> 0;
-    let t = etat;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function entierEntre(tirage, minimum, maximum) {
-  return minimum + Math.floor(tirage() * (maximum - minimum + 1));
-}
 
 function couleurDeFenetreAllumee(tirage) {
   const valeur = tirage();

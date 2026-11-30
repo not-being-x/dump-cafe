@@ -10,8 +10,10 @@ paths:
 
 ## Animations (canvas, sprites)
 
-- Une seule boucle `requestAnimationFrame` par calque animé, avec un pas de temps (`delta`) : la vitesse ne dépend pas de la fréquence de l'écran.
-- La boucle s'arrête quand l'onglet est caché (`visibilitychange`) et reprend sans à-coup.
+- Une seule boucle `requestAnimationFrame` par calque animé, avec un pas de temps (`delta`) : la vitesse ne dépend pas de la fréquence de l'écran. Toujours passer par `demarrerBoucle()` (`src/scripts/scene/boucle.js`), qui borne le delta et s'arrête quand l'onglet est caché (`visibilitychange`) puis reprend sans à-coup.
+- Logique d'animation (positions, naissances, réglages) dans `src/scene/` en fonctions pures testées ; le dessin seul dans `src/scripts/`. Tirages aléatoires par `creerTirage()` (`src/scene/tirage.js`).
+- Canvas : pixels entiers (`fillRect` de 1 × 1, `Math.round`), `imageSmoothingEnabled = false`, **aucune transparence** (`globalAlpha`, `rgba`) : un mélange sortirait de la palette.
+- Pluie : réglages dans `REGLAGES_DE_LA_PLUIE` (`src/scene/pluie.js`) ; mouvement réduit par `reglagesDeLaPluie(true)` (40 % des gouttes, moitié de la vitesse).
 - `prefers-reduced-motion: reduce` : animations réduites (pluie plus lente et clairsemée, pas d'éclair), jamais supprimées au point de casser la scène.
 - Le canvas dessine en 320 × 180 ; la mise à l'échelle est faite par le CSS, pas par le contexte 2D.
 - Niveaux de la pluie, dans l'ordre : simple → deux couches (parallaxe) → gouttes sur la vitre → bonus. Ne pas sauter d'étape.

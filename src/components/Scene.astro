@@ -12,7 +12,7 @@ const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
   <div class="calque calque--exterieur" style={decoupeDeLaVitre}>
     <Exterieur />
   </div>
-  <canvas class="calque calque--pluie" width="320" height="180" style={decoupeDeLaVitre}></canvas>
+  <canvas class="calque calque--pluie" width="320" height="180" style={decoupeDeLaVitre} aria-hidden="true"></canvas>
   <div class="calque calque--decor">
     <Decor />
   </div>
@@ -23,6 +23,9 @@ const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
 
 <script>
   import { appliquerEchelle } from '../scripts/scene/echelle.js';
+  import { animerLaPluie } from '../scripts/scene/pluie.js';
 
   appliquerEchelle();
+  const canvasDeLaPluie = document.querySelector('.calque--pluie');
+  if (canvasDeLaPluie instanceof HTMLCanvasElement) animerLaPluie(canvasDeLaPluie);
 </script>

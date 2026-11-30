@@ -68,6 +68,15 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 4. Réglage système « Réduire les animations » : le contour ne scintille plus.
 5. Lecteur d'écran (VoiceOver, Cmd+F5) : chaque objet est annoncé comme un bouton désactivé, « Radio, fermé pour travaux ».
 
+### Tester la pluie (étape 3)
+
+1. `npm run dev` : la pluie tombe dès l'ouverture, sans vague ni temps mort, en traits de 3 à 6 pixels, en biais vers la gauche (la traînée remonte vers la droite).
+2. Seulement dans la vitre : rien sur le mur ni sur l'appui, le cadre et le croisillon passent devant les gouttes. Le coin haut droit de la vitre a autant de pluie que le reste.
+3. Gouttes `menthe` visibles partout, gouttes `bleu-acier` visibles sur le ciel seulement (plus lointaines). Pixels nets.
+4. Changer d'onglet 10 secondes puis revenir : la pluie reprend sans saut.
+5. Réglages système > Accessibilité > Affichage > « Réduire les animations » (ou DevTools > Rendering > `prefers-reduced-motion: reduce`) : pluie plus clairsemée et deux fois plus lente, sans recharger la page.
+6. Console du navigateur : aucune erreur. DevTools > Performance : chaque image prend bien moins de 1 ms de script.
+
 ## Problèmes fréquents
 
 - **`astro check` demande TypeScript** : `@astrojs/check` accepte TypeScript 5 ou 6, pas 7 ; garder `typescript@^6`.

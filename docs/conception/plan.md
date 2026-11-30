@@ -8,7 +8,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | --- | --- | --- | --- | --- |
 | 1 | Socle | `CLAUDE.md`, `.claude/`, `docs/`, CI/CD, squelette Astro (scène vide au facteur entier), `/coffee` en 418, `/version.txt` | 0.1.0 | fait |
 | 2 | Scène statique | Palette EQUPIX 15 (tranchée) ; extérieur, fenêtre, plante, étagère, table en rectangles de la palette aux coordonnées de la disposition bureau ; les cinq objets en « fermé pour travaux » (classe commune `.objet` : survol, focus, bulle) ; ville générée à graine fixe | — | fait |
-| 3 | Pluie | Pluie simple sur le canvas (niveau 1), pause onglet caché, mouvement réduit | 0.2.0 | à faire |
+| 3 | Pluie | Pluie simple sur le canvas (niveau 1) : ~120 gouttes en biais, pause onglet caché, mouvement réduit | 0.2.0 | fait |
 | 4 | Radio | Pluie générée en Web Audio, lecteur lofi (pistes CC0), volume et coupure | — | à faire |
 | 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
 | 6 | Tasse et objets en travaux | Vapeur animée ; laptop et tableau noir « fermé pour travaux » au survol | — | à faire |
