@@ -1,4 +1,4 @@
-import { ellipseEnRangees, ombreEnPaliers, trapezeEnRangees } from './formes.js';
+import { ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
 import { couleur as valeurDeCouleur } from './palette.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -29,13 +29,14 @@ const Y_DU_PLATEAU = 138;
 
 // Lampe de bureau posée sur la table, à droite de la tasse, sous l'étagère : rien devant la vitre.
 export const LAMPE = { x: 205, abatJourY: 110, abatJourHauteur: 7, ampouleY: 117, socleY: 135 };
-// Lumière sur le mur : un cône vers le bas sous l'abat-jour et une aura autour de lui.
-// Niveau (0 à 1) : vieux-rose plein au-dessus du palier, fondu en damier sur la largeur du fondu en dessous.
+// Lumière sur le mur : un faisceau vers le bas sous l'abat-jour, plus clair près de l'ampoule, et une aura discrète.
+// Niveau (0 à 1) → couleur : vieux-rose au-dessus du seuil chaud (près de l'ampoule), prune au-dessus du seuil doux,
+// chaque passage (vieux-rose → prune → mur) fondu en damier sur la largeur du fondu.
 export const LUMIERE = {
-  cone: { demiLargeurInitiale: 5, ouverture: 1.6, douceur: 0.6 },
-  lueur: { rayon: 20, force: 0.7, ecrasementVertical: 1.4 },
-  palier: 0.45,
-  fondu: 0.2,
+  cone: { demiLargeurInitiale: 5, ouverture: 1.6, douceur: 0.7, attenuationVersLaTable: 0.55 },
+  lueur: { rayon: 20, force: 0.6, ecrasementVertical: 1.4 },
+  seuils: { chaud: 0.7, doux: 0.2 },
+  fondu: 0.15,
 };
 export const FLAQUE = { demiLargeur: 28, retrecissementParRangee: 4 };
 
@@ -113,6 +114,13 @@ export const DECOR = [
   ...enBandesPleineLargeur(TABLE),
 ];
 
+const CADRE_DU_LAPTOP = { x: 91, y: 94, largeur: 54, hauteur: 44 };
+// La dalle, relative au cadre du laptop ; DALLE_DU_LAPTOP_DANS_LA_SCENE sert à la lueur de l'écran sur la table.
+const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 27 };
+export const DALLE_DU_LAPTOP_DANS_LA_SCENE = {
+  ...DALLE_DU_LAPTOP, x: CADRE_DU_LAPTOP.x + DALLE_DU_LAPTOP.x, y: CADRE_DU_LAPTOP.y + DALLE_DU_LAPTOP.y,
+};
+
 // Clavier du laptop : 8 rangées qui s'élargissent vers l'avant (relatives au cadre du laptop).
 const CLAVIER_DU_LAPTOP = trapezeEnRangees({ cx: 26, y: 34, hauteur: 8, demiLargeurHaut: 23, demiLargeurBas: 26, couleur: 'encre' });
 
@@ -150,10 +158,11 @@ export const OBJETS = [
     libelle: 'Tableau noir',
     ...CADRE_DU_TABLEAU,
     formes: [
-      // Côté lampe en mousse ; l'ombre arrive progressivement vers la droite (paliers à 25, 50 et 75 %), sans bande nette.
+      // La lampe est en bas à gauche du tableau : l'ombre part en diagonale, le coin haut-droit est le plus sombre.
       { x: 0, y: 0, largeur: CADRE_DU_TABLEAU.largeur, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'mousse' },
-      ...ombreEnPaliers({ x: 44, y: 0, largeurDuPalier: 8, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' }),
-      { x: 68, y: 0, largeur: CADRE_DU_TABLEAU.largeur - 68, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' },
+      ...ombreEnDiagonale({
+        largeur: CADRE_DU_TABLEAU.largeur, hauteur: CADRE_DU_TABLEAU.hauteur, xEnHaut: 40, xEnBas: 74, largeurDuPalier: 6, couleur: 'ardoise',
+      }),
       { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge' },
       { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge' },
       { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge' },
@@ -164,14 +173,14 @@ export const OBJETS = [
     id: 'laptop',
     libelle: 'Ordinateur portable',
     // Dalle proche du 16:10. L'écran passe franchement devant le bas de la fenêtre (6 px) : pas de contact pile avec le rebord.
-    x: 91, y: 94, largeur: 54, hauteur: 44,
+    ...CADRE_DU_LAPTOP,
     formes: [
       // Capot et clavier en encre : plus sombres que le mur ardoise, ils s'en détachent.
       { x: 5, y: 0, largeur: 44, hauteur: 1, couleur: 'encre' },
       { x: 4, y: 1, largeur: 46, hauteur: 31, couleur: 'encre' },
       { x: 5, y: 32, largeur: 44, hauteur: 1, couleur: 'encre' },
       { x: 26, y: 1, largeur: 1, hauteur: 1, couleur: 'ardoise' },
-      { x: 6, y: 2, largeur: 42, hauteur: 27, couleur: 'bleu-acier' },
+      { ...DALLE_DU_LAPTOP, couleur: 'bleu-acier' },
       { x: 9, y: 5, largeur: 16, hauteur: 1, couleur: 'menthe' },
       { x: 11, y: 8, largeur: 24, hauteur: 1, couleur: 'sarcelle' },
       { x: 11, y: 11, largeur: 14, hauteur: 1, couleur: 'sarcelle' },
@@ -186,6 +195,8 @@ export const OBJETS = [
       ...CLAVIER_DU_LAPTOP,
       ...CLAVIER_DU_LAPTOP.map(({ x, y, largeur }) => ({ x: x + largeur - 1, y, largeur: 1, hauteur: 1, couleur: 'orange' })),
       { x: 8, y: 35, largeur: 37, hauteur: 1, couleur: 'prune' },
+      // L'écran éclaire le haut du clavier d'une lueur bleutée.
+      { x: 7, y: 34, largeur: 40, hauteur: 3, couleur: 'bleu-acier', motif: 'quart' },
       { x: 7, y: 37, largeur: 39, hauteur: 1, couleur: 'prune' },
       { x: 21, y: 40, largeur: 11, hauteur: 1, couleur: 'ardoise' },
       { x: 0, y: 42, largeur: 53, hauteur: 1, couleur: 'vieux-rose' },

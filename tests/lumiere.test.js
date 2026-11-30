@@ -6,6 +6,7 @@ import {
   decorDeLaLumiere,
   flaqueSurLePlateau,
   formesDeLaLampe,
+  lueurDeLEcran,
   niveauDeLumiere,
   pixelsDeLaLumiere,
 } from '../src/scene/lumiere.js';
@@ -24,9 +25,13 @@ const CADRE = {
 describe('lumière de la lampe sur le mur', () => {
   const pixels = pixelsDeLaLumiere();
 
-  it('éclaircit le mur d’un seul ton chaud, plus clair que le mur : vieux-rose, jamais prune (effet fumée)', () => {
+  it('éclaire le mur de deux tons chauds : vieux-rose près de l’ampoule, prune discret dans le reste du faisceau', () => {
     expect(pixels.length).toBeGreaterThan(300);
-    expect(new Set(pixels.map((p) => p.couleur))).toEqual(new Set(['vieux-rose']));
+    expect(new Set(pixels.map((p) => p.couleur))).toEqual(new Set(['vieux-rose', 'prune']));
+    const vieuxRose = pixels.filter((p) => p.couleur === 'vieux-rose');
+    const prune = pixels.filter((p) => p.couleur === 'prune');
+    expect(prune.length).toBeGreaterThan(vieuxRose.length);
+    for (const p of vieuxRose) expect(p.y).toBeLessThan(LAMPE.ampouleY + 12);
     for (const p of pixels) expect(PALETTE).toHaveProperty([p.couleur]);
   });
 
@@ -51,11 +56,25 @@ describe('lumière de la lampe sur le mur', () => {
   it('éclaire en cône vers le bas : au pied de la lampe plus large et plus clair qu’au-dessus', () => {
     const largeurEclairee = (y) => {
       let largeur = 0;
-      for (let x = LAMPE.x - 40; x <= LAMPE.x + 40; x += 1) if (couleurDeLaLumiere(x, y) === 'vieux-rose') largeur += 1;
+      for (let x = LAMPE.x - 40; x <= LAMPE.x + 40; x += 1) if (couleurDeLaLumiere(x, y)) largeur += 1;
       return largeur;
     };
     expect(largeurEclairee(TABLE[0].y - 2)).toBeGreaterThan(largeurEclairee(LAMPE.ampouleY + 3));
     expect(largeurEclairee(TABLE[0].y - 2)).toBeGreaterThan(2 * largeurEclairee(LAMPE.abatJourY - 4));
+  });
+
+  it('s’atténue vers la table : plus clair sous l’ampoule qu’au pied du faisceau', () => {
+    expect(niveauDeLumiere(LAMPE.x, LAMPE.ampouleY + 2)).toBeGreaterThan(niveauDeLumiere(LAMPE.x, TABLE[0].y - 1) + 0.3);
+  });
+
+  it('fond ses bords en damier : dans la partie large du faisceau, l’extrémité alterne avec le mur', () => {
+    for (let y = LAMPE.ampouleY + 9; y < TABLE[0].y; y += 1) {
+      const eclaires = [];
+      for (let x = LAMPE.x - 45; x <= LAMPE.x + 45; x += 1) if (couleurDeLaLumiere(x, y)) eclaires.push(x);
+      const gauche = Math.min(...eclaires);
+      const bord = [1, 2, 3].map((dx) => couleurDeLaLumiere(gauche + dx, y));
+      expect(bord).toContain(null);
+    }
   });
 
   it('s’estompe en damier : au-dessus de l’abat-jour, jamais deux pixels voisins éclairés sur une rangée', () => {
@@ -117,5 +136,21 @@ describe('lampe et flaque de lumière', () => {
       expect(f.x).toBeLessThan(LARGEUR_SCENE - 1);
       expect(['ambre', 'orange', 'bois']).toContain(f.couleur);
     }
+  });
+});
+
+describe('lueur de l’écran du laptop', () => {
+  it('pose une lueur bleutée tramée sur le plateau, devant l’écran, qui rétrécit vers l’avant', () => {
+    const laptop = OBJETS.find((o) => o.id === 'laptop');
+    const lueur = lueurDeLEcran();
+    expect(lueur.length).toBeGreaterThan(0);
+    for (const r of lueur) {
+      expect(r.couleur).toBe('bleu-acier');
+      expect(r.motif).toBeDefined();
+      expect(r.y).toBeGreaterThanOrEqual(TABLE[0].y);
+      expect(r.x).toBeGreaterThanOrEqual(laptop.x);
+      expect(r.x + r.largeur).toBeLessThanOrEqual(laptop.x + laptop.largeur);
+    }
+    expect(lueur[1].largeur).toBeLessThan(lueur[0].largeur);
   });
 });

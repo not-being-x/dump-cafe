@@ -1,4 +1,4 @@
-import { EPAISSEUR_DU_CADRE, FENETRE, FLAQUE, LAMPE, LARGEUR_SCENE, LUMIERE, TABLE } from './disposition.js';
+import { DALLE_DU_LAPTOP_DANS_LA_SCENE, EPAISSEUR_DU_CADRE, FENETRE, FLAQUE, LAMPE, LARGEUR_SCENE, LUMIERE, TABLE } from './disposition.js';
 import { couleurEnZones } from './tramage.js';
 
 export { LAMPE, LUMIERE };
@@ -37,7 +37,8 @@ function estDansLeCadreDeLaFenetre(x, y) {
   return x >= c.x && x < c.x + c.largeur && y >= c.y && y < c.y + c.hauteur;
 }
 
-// L'abat-jour renvoie la lumière vers le bas : un cône de l'ampoule jusqu'au plateau.
+// L'abat-jour renvoie la lumière vers le bas : un faisceau de l'ampoule jusqu'au plateau,
+// plus clair près de l'ampoule et sur son axe, qui s'atténue vers la table et vers ses bords.
 function niveauDuCone(x, y, lampe, reglages) {
   const debutY = lampe.ampouleY + 1;
   if (y < debutY) return 0;
@@ -45,7 +46,8 @@ function niveauDuCone(x, y, lampe, reglages) {
   const demiLargeur = reglages.cone.demiLargeurInitiale + descente * reglages.cone.ouverture;
   const ecart = Math.abs(x - lampe.x) / demiLargeur;
   if (ecart >= 1) return 0;
-  return (1 - ecart) ** reglages.cone.douceur;
+  const attenuation = 1 - reglages.cone.attenuationVersLaTable * (descente / (Y_DU_PLATEAU - debutY));
+  return (1 - ecart) ** reglages.cone.douceur * attenuation;
 }
 
 // Une aura chaude autour de l'abat-jour, qui décroît avec la distance.
@@ -72,12 +74,15 @@ export function niveauDeLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
   return Math.min(1, Math.max(niveauDuCone(x, y, lampe, reglages), niveauDeLaLueur(x, y, lampe, reglages)));
 }
 
-// Un seul ton chaud, plus clair que le mur : vieux-rose plein au-dessus du palier, puis fondu en damier vers le mur.
-// Une teinte plus terne (prune) ou un bord déchiqueté se liraient comme de la fumée.
+// Vieux-rose près de l'ampoule, prune (à peine plus chaud que le mur) dans le reste du faisceau,
+// chaque passage fondu en damier : pas de contour net, pas d'aplat uniforme.
 export function couleurDeLaLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
   const niveau = niveauDeLumiere(x, y, lampe, reglages);
   if (niveau === 0) return null;
-  const zones = [{ jusqua: 1 - reglages.palier + reglages.fondu, couleur: 'vieux-rose' }];
+  const zones = [
+    { jusqua: 1 - reglages.seuils.chaud, couleur: 'vieux-rose' },
+    { jusqua: 1 - reglages.seuils.doux, couleur: 'prune' },
+  ];
   return couleurEnZones(1 - niveau, zones, x, y, reglages.fondu);
 }
 
@@ -113,6 +118,18 @@ export function flaqueSurLePlateau(lampe = LAMPE) {
   return rectangles;
 }
 
+// L'écran du laptop éclaire aussi la table juste devant lui : une lueur bleutée tramée qui s'estompe vers l'avant.
+export function lueurDeLEcran(dalle = DALLE_DU_LAPTOP_DANS_LA_SCENE) {
+  const centre = dalle.x + Math.floor(dalle.largeur / 2);
+  const plateau = TABLE[0];
+  return [
+    { demiLargeur: 18, motif: 'damier' },
+    { demiLargeur: 14, motif: 'quart' },
+  ].map(({ demiLargeur, motif }, rang) => ({
+    x: centre - demiLargeur, y: plateau.y + rang * 2, largeur: 2 * demiLargeur + 1, hauteur: 2, couleur: 'bleu-acier', motif,
+  }));
+}
+
 export function decorDeLaLumiere(lampe = LAMPE) {
-  return [...flaqueSurLePlateau(lampe), ...formesDeLaLampe(lampe)];
+  return [...flaqueSurLePlateau(lampe), ...lueurDeLEcran(), ...formesDeLaLampe(lampe)];
 }

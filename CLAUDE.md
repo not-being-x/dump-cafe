@@ -20,7 +20,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
 - Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches) → décor fixe → objets interactifs.
 - Lumière et ombre **par tramage** de la palette, jamais par transparence : zones pleines et frange en damier loin des bords (lumière de la lampe), lignes horizontales près des bords (plafond, bas de la table).
-- **Pénombre** (décision 0006) : mur `ardoise`, lumière `vieux-rose` (un seul ton chaud, fondu en damier) autour de la lampe ; la lampe et la fenêtre sont les seules sources claires, le reste est dans l'ombre avec un bord chaud côté lampe.
+- **Pénombre** (décision 0006) : mur `ardoise`, lumière en faisceau `vieux-rose` puis `prune` fondu en damier autour de la lampe ; la lampe et la fenêtre sont les seules sources claires, le reste est dans l'ombre avec un bord chaud côté lampe.
 - **Palette EQUPIX 15** (15 couleurs, Lospec) : seules couleurs autorisées, depuis `src/styles/_palette.scss` (sprites Aseprite compris).
 - Objets repérables au survol, utilisables au clavier ; un objet pas encore actif dit « fermé pour travaux ».
 - **Léger** : JS vanilla, aucun framework ; sons générés en Web Audio quand c'est possible ; assets optimisés.
@@ -40,7 +40,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, paliers d'ombre en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -63,7 +63,7 @@ tests/                       Vitest (logique pure)
 
 - **Ambiance** (30/11/2026, retours visuels reçus par Romain) : lampe de bureau sur la table à droite de la tasse (`LAMPE`, rien devant la vitre), lumière en zones (voir « Pénombre »), flaque de lumière sur le plateau, reflets ; plafond assombri ; table avec moulure et ombre vers le bas ; **pluie niveau 2** (couche lointaine `bleu-acier` lente, couche proche `sarcelle` rapide) ; premier rang d'immeubles varié (couleurs, arêtes, toits) ; laptop avec écran et clavier, plante avec feuilles.
 
-- **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en cône vers la table et petite aura, un seul ton `vieux-rose` fondu en damier (`LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`) ; laptop aux proportions naturelles (dalle proche du 16:10, corps `encre`, clavier en perspective) qui passe franchement devant le bas de la fenêtre ; ombre du tableau en paliers tramés (motifs SVG) ; reflets orange sur la tasse et le laptop.
+- **Pénombre** (30/11/2026, troisième retour visuel) : mur `ardoise`, lumière de la lampe en faisceau (`vieux-rose` près de l'ampoule, `prune` qui s'atténue vers la table, bords fondus en damier, `LUMIERE`), plateau `vieux-rose` réchauffé sous la lampe, radio, horloge, tableau et étagère assombris avec un bord chaud, plante en ellipses (`src/scene/formes.js`) ; laptop aux proportions naturelles (dalle proche du 16:10, corps `encre`, clavier en perspective) qui passe franchement devant le bas de la fenêtre ; ombre du tableau en diagonale depuis le coin haut-droit (paliers tramés, motifs SVG) ; lueur bleutée de l'écran sur le clavier et la table ; reflets orange sur la tasse et le laptop.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 

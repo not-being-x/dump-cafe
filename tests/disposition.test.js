@@ -182,13 +182,17 @@ describe('finitions : pas de contact pile, reflets, ombre du tableau', () => {
     expect(tasse.formes.some((f) => f.couleur === 'orange' && f.x >= tasse.largeur / 2)).toBe(true);
   });
 
-  it('fond l’ombre du tableau en paliers tramés, sans bande pleine avant l’aplat final, et derrière la craie', () => {
+  it('assombrit le tableau en diagonale : coin haut-droit dans l’ombre, coin bas-gauche éclairé, craie à la lumière', () => {
     const tableau = objet('tableau');
-    const ardoise = tableau.formes.filter((f) => f.couleur === 'ardoise');
-    const aplatFinal = ardoise.find((f) => !f.motif && f.x + f.largeur === tableau.largeur);
-    expect(ardoise.filter((f) => !f.motif && f !== aplatFinal)).toEqual([]);
-    expect(ardoise.filter((f) => f.motif).map((f) => f.motif)).toEqual(['quart', 'damier', 'trois-quarts']);
-    const finDeLaCraie = Math.max(...tableau.formes.filter((f) => f.couleur === 'sauge').map((f) => f.x + f.largeur));
-    expect(Math.min(...ardoise.map((f) => f.x))).toBeGreaterThan(finDeLaCraie);
+    const ombre = tableau.formes.filter((f) => f.couleur === 'ardoise');
+    const couvre = (x, y, avecMotif) =>
+      ombre.some((f) => (avecMotif || !f.motif) && x >= f.x && x < f.x + f.largeur && y >= f.y && y < f.y + f.hauteur);
+    expect(couvre(tableau.largeur - 1, 0, false)).toBe(true);
+    expect(couvre(0, tableau.hauteur - 1, true)).toBe(false);
+    expect(ombre.some((f) => f.hauteur === tableau.hauteur)).toBe(false);
+    for (const craie of tableau.formes.filter((f) => f.couleur === 'sauge')) {
+      expect(couvre(craie.x + craie.largeur - 1, craie.y, true)).toBe(false);
+    }
   });
+
 });

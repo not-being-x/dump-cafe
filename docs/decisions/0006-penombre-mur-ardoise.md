@@ -34,6 +34,14 @@ D'après un quatrième retour visuel, la lueur `prune` au bord déchiqueté se l
 - le laptop passe **franchement devant le bas de la vitre** (exception assumée), corps en `encre` pour se détacher du mur ;
 - les reflets côté lampe passent en `orange` sur le `creme` de la tasse.
 
+## Seconde précision du 30/11/2026
+
+Un cinquième retour visuel lisait le cône `vieux-rose` uniforme comme une tente et l'ombre en colonnes du tableau comme une moustiquaire :
+- le cône devient un **faisceau** : `vieux-rose` près de l'ampoule, `prune` (à peine plus chaud que le mur) qui s'atténue vers la table, bords fondus en damier (`LUMIERE.seuils`, `LUMIERE.fondu`, `attenuationVersLaTable`) ;
+- l'ombre du tableau part **en diagonale** depuis le coin haut-droit (`ombreEnDiagonale`) ;
+- l'écran du laptop éclaire le clavier et la table d'une lueur `bleu-acier` tramée (`lueurDeLEcran`).
+Les identifiants des motifs SVG sont préfixés par le nom de leur SVG (`nom` de `Rectangles.astro`) pour rester uniques dans la page.
+
 ## Options écartées
 
 - Assombrir le mur par un tramage vers les coins : un dégradé vertical toucherait les bords et ferait une couture avec le prolongement (0004).

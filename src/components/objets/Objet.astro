@@ -20,7 +20,7 @@ const positionDeLaBulle = `left: ${bulle.x - objet.x}px; top: ${bulle.y - objet.
   aria-label={estEnTravaux ? `${objet.libelle}, fermé pour travaux` : objet.libelle}
   style={position}
 >
-  <Rectangles rectangles={objet.formes} largeur={objet.largeur} hauteur={objet.hauteur} class="objet__forme" />
+  <Rectangles rectangles={objet.formes} largeur={objet.largeur} hauteur={objet.hauteur} class="objet__forme" nom={objet.id} />
   {
     estEnTravaux && (
       <span class="objet__bulle" style={positionDeLaBulle} aria-hidden="true">

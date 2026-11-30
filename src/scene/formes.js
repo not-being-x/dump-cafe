@@ -24,9 +24,27 @@ export const MOTIFS = {
   'trois-quarts': [[0, 0], [1, 0], [0, 1]],
 };
 
-// Ombre qui arrive progressivement : trois paliers tramés (25 %, 50 %, 75 %) côte à côte, de gauche à droite.
-export function ombreEnPaliers({ x, y, largeurDuPalier, hauteur, couleur }) {
-  return ['quart', 'damier', 'trois-quarts'].map((motif, rang) => ({
-    x: x + rang * largeurDuPalier, y, largeur: largeurDuPalier, hauteur, couleur, motif,
-  }));
+const PALIERS_D_OMBRE = ['quart', 'damier', 'trois-quarts'];
+
+// Ombre en diagonale dans un cadre largeur × hauteur : elle commence à xEnHaut sur la première rangée et à xEnBas sur
+// la dernière (coin haut-droit le plus sombre si xEnHaut < xEnBas). Trois paliers tramés puis un aplat, par bandes
+// de `pas` rangées : la limite descend en escalier au lieu de colonnes verticales qui feraient une grille.
+export function ombreEnDiagonale({ largeur, hauteur, xEnHaut, xEnBas, largeurDuPalier, couleur, pas = 2 }) {
+  const rectangles = [];
+  for (let y = 0; y < hauteur; y += pas) {
+    const hauteurDeBande = Math.min(pas, hauteur - y);
+    const debut = Math.round(xEnHaut + (xEnBas - xEnHaut) * (y / Math.max(1, hauteur - pas)));
+    const morceaux = [
+      ...PALIERS_D_OMBRE.map((motif, rang) => ({ de: debut + rang * largeurDuPalier, a: debut + (rang + 1) * largeurDuPalier, motif })),
+      { de: debut + PALIERS_D_OMBRE.length * largeurDuPalier, a: largeur, motif: undefined },
+    ];
+    for (const { de, a, motif } of morceaux) {
+      const gauche = Math.max(0, de);
+      const droite = Math.min(largeur, a);
+      if (droite <= gauche) continue;
+      const rectangle = { x: gauche, y, largeur: droite - gauche, hauteur: hauteurDeBande, couleur };
+      rectangles.push(motif ? { ...rectangle, motif } : rectangle);
+    }
+  }
+  return rectangles;
 }

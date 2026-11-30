@@ -2,6 +2,17 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Faisceau de la lampe, ombre en diagonale, lueur de l'écran
+
+**Fait**
+
+- Cinquième retour visuel reçu par Romain : le cône `vieux-rose` uniforme à bords en escalier se lisait comme une tente ; l'ombre en colonnes du tableau, comme une moustiquaire. Bonus proposé : faire éclairer la scène par l'écran du laptop.
+- Faisceau (`niveauDuCone`, `LUMIERE`) : atténuation vers la table (`attenuationVersLaTable`), `vieux-rose` près de l'ampoule seulement, `prune` discret dans le reste, chaque passage fondu en damier ; aura plus faible (jamais `vieux-rose`).
+- `ombreEnDiagonale()` (`src/scene/formes.js`) remplace `ombreEnPaliers()` : la limite de l'ombre descend en escalier de 2 px depuis le coin haut-droit du tableau ; un rectangle par palier et par bande.
+- `lueurDeLEcran()` (`src/scene/lumiere.js`) : lueur `bleu-acier` en damier puis en quart sur le plateau devant le laptop ; lueur en quart sur le haut du clavier. `DALLE_DU_LAPTOP_DANS_LA_SCENE` exportée.
+- `Rectangles.astro` : identifiants de motifs préfixés par le SVG (`nom`), uniques dans la page.
+- Vérifié : 98 tests, `validate`, build (48 Ko) ; Chrome (zooms sur la lampe, le laptop, le tableau).
+
 ## 30/11/2026 — Finitions : lueur chaude, ombre du tableau, laptop, reflets
 
 **Fait**

@@ -3,10 +3,11 @@ import { couleur } from '../scene/palette.js';
 import { HAUTEUR_SCENE, LARGEUR_SCENE } from '../scene/disposition.js';
 import { MOTIFS } from '../scene/formes.js';
 
-const { rectangles, largeur = LARGEUR_SCENE, hauteur = HAUTEUR_SCENE, class: classe } = Astro.props;
+const { rectangles, largeur = LARGEUR_SCENE, hauteur = HAUTEUR_SCENE, class: classe, nom = 'scene' } = Astro.props;
 
 // Un <pattern> par couple motif et couleur utilisé ; il ne colore que les pixels du motif, le dessous reste visible.
-const identifiantDuMotif = (r) => `motif-${r.motif}-${r.couleur}`;
+// L'identifiant est préfixé par le nom du SVG : deux SVG de la page peuvent utiliser le même motif.
+const identifiantDuMotif = (r) => `${nom}-motif-${r.motif}-${r.couleur}`;
 const avecMotif = rectangles.filter((r) => r.motif);
 const motifsUtilises = avecMotif.filter((r, rang) => avecMotif.findIndex((autre) => identifiantDuMotif(autre) === identifiantDuMotif(r)) === rang);
 const remplissage = (r) => (r.motif ? `url(#${identifiantDuMotif(r)})` : couleur(r.couleur));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MOTIFS, ellipseEnRangees, ombreEnPaliers, trapezeEnRangees } from '../src/scene/formes.js';
+import { MOTIFS, ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from '../src/scene/formes.js';
 
 describe('ellipseEnRangees', () => {
   const ellipse = ellipseEnRangees({ cx: 20, cy: 30, rx: 6, ry: 3, couleur: 'mousse' });
@@ -29,20 +29,27 @@ describe('trapezeEnRangees', () => {
   });
 });
 
-describe('ombreEnPaliers', () => {
-  const paliers = ombreEnPaliers({ x: 44, y: 0, largeurDuPalier: 8, hauteur: 52, couleur: 'ardoise' });
+describe('ombreEnDiagonale', () => {
+  const ombre = ombreEnDiagonale({ largeur: 80, hauteur: 52, xEnHaut: 40, xEnBas: 74, largeurDuPalier: 6, couleur: 'ardoise' });
+  const debutDeLaBande = (y) => Math.min(...ombre.filter((f) => f.y === y).map((f) => f.x));
 
-  it('pose trois paliers contigus de plus en plus couvrants', () => {
-    expect(paliers.map((p) => p.motif)).toEqual(['quart', 'damier', 'trois-quarts']);
-    expect(paliers.map((p) => p.x)).toEqual([44, 52, 60]);
-    const couverture = paliers.map((p) => MOTIFS[p.motif].length / 4);
-    expect(couverture).toEqual([0.25, 0.5, 0.75]);
-  });
-
-  it('a des motifs dans leur tuile de 2 × 2, sans doublon', () => {
-    for (const pixels of Object.values(MOTIFS)) {
-      expect(new Set(pixels.map(([x, y]) => `${x},${y}`)).size).toBe(pixels.length);
-      for (const [x, y] of pixels) expect([0, 1]).toContain(x) && expect([0, 1]).toContain(y);
+  it('reste dans son cadre, en bandes de 2 rangées', () => {
+    for (const f of ombre) {
+      expect(f.x).toBeGreaterThanOrEqual(0);
+      expect(f.x + f.largeur).toBeLessThanOrEqual(80);
+      expect(f.hauteur).toBeLessThanOrEqual(2);
     }
   });
+
+  it('commence plus à gauche en haut qu’en bas : la limite descend en diagonale', () => {
+    expect(debutDeLaBande(0)).toBe(40);
+    expect(debutDeLaBande(50)).toBeGreaterThan(debutDeLaBande(0) + 20);
+  });
+
+  it('passe par trois paliers tramés avant l’aplat, de plus en plus couvrants', () => {
+    const premiereBande = ombre.filter((f) => f.y === 0);
+    expect(premiereBande.map((f) => f.motif)).toEqual(['quart', 'damier', 'trois-quarts', undefined]);
+    expect(Object.values(MOTIFS).map((m) => m.length)).toEqual([1, 2, 3]);
+  });
 });
+
