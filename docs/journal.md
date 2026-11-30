@@ -2,6 +2,19 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 30/11/2026 — Finitions : lueur chaude, ombre du tableau, laptop, reflets
+
+**Fait**
+
+- Quatrième retour visuel reçu par Romain (pénombre, plante, laptop, côté droit salués). Repris :
+  - **lueur** : un seul ton chaud `vieux-rose`, plein puis fondu en damier (`LUMIERE.palier`, `LUMIERE.fondu`), petite aura autour de l'abat-jour ; `prune` et bruit retirés (avec `bruitDeCellule`) ;
+  - **tableau** : ombre en paliers tramés à 25, 50 et 75 % (`ombreEnPaliers` et motifs `<pattern>` SVG dans `Rectangles.astro`) au lieu d'une bande en damier (`bandeEnDamier` retirée). Un premier essai en dégradé de Bayer pixel par pixel coûtait 442 rectangles (+28 Ko) et faisait du grain : remplacé ;
+  - **laptop** : 54 × 44, dalle de 42 × 27, corps `encre` (l'`ardoise` disparaissait sur le mur), passe 6 px devant le bas de la vitre (exception assumée, plus de contact pile avec le rebord) ;
+  - **reflets** : `orange` sur le côté droit et l'anse de la tasse, sur le bord droit du clavier du laptop.
+- Précision ajoutée à la décision 0006 ; règles « lumière chaude plus claire », « pas de contact pile », « ombre progressive ».
+- Revue `gardien-de-la-scene` suivie : paliers en motifs SVG (page de 67 à 40 Ko), bas de l'appui exporté (`APPUI_DE_FENETRE`) au lieu d'une valeur en dur dans les tests, test de la portée de la lumière rétabli.
+- Vérifié : 94 tests, `validate`, build ; Chrome.
+
 ## 30/11/2026 — Laptop aux proportions naturelles (fin de la phase visuelle)
 
 **Fait**

@@ -1,4 +1,4 @@
-import { bandeEnDamier, ellipseEnRangees, trapezeEnRangees } from './formes.js';
+import { ellipseEnRangees, ombreEnPaliers, trapezeEnRangees } from './formes.js';
 import { couleur as valeurDeCouleur } from './palette.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -9,6 +9,7 @@ export const HAUTEUR_SCENE = 180;
 export const FENETRE = { x: 40, y: 15, largeur: 160, hauteur: 85 };
 
 export const EPAISSEUR_DU_CADRE = 2;
+export const APPUI_DE_FENETRE = { x: 34, y: 102, largeur: 172, hauteur: 4 };
 
 function cadreAutourDe({ x, y, largeur, hauteur }, epaisseur, couleur) {
   return [
@@ -28,15 +29,13 @@ const Y_DU_PLATEAU = 138;
 
 // Lampe de bureau posée sur la table, à droite de la tasse, sous l'étagère : rien devant la vitre.
 export const LAMPE = { x: 205, abatJourY: 110, abatJourHauteur: 7, ampouleY: 117, socleY: 135 };
-// Lumière sur le mur : un cône vers le bas sous l'abat-jour et une lueur diffuse autour.
-// Les niveaux (0 à 1) passent par deux paliers, prune puis vieux-rose ; le bruit, par blocs, rend le bord irrégulier.
+// Lumière sur le mur : un cône vers le bas sous l'abat-jour et une aura autour de lui.
+// Niveau (0 à 1) : vieux-rose plein au-dessus du palier, fondu en damier sur la largeur du fondu en dessous.
 export const LUMIERE = {
   cone: { demiLargeurInitiale: 5, ouverture: 1.6, douceur: 0.6 },
-  lueur: { rayon: 44, force: 0.55, ecrasementVertical: 1.4 },
-  paliers: { prune: 0.25, vieuxRose: 0.6 },
-  frange: 0.04,
-  amplitudeDuBruit: 0.08,
-  tailleDesCellulesDeBruit: 4,
+  lueur: { rayon: 20, force: 0.7, ecrasementVertical: 1.4 },
+  palier: 0.45,
+  fondu: 0.2,
 };
 export const FLAQUE = { demiLargeur: 28, retrecissementParRangee: 4 };
 
@@ -97,8 +96,8 @@ export const DECOR = [
   ...cadreAutourDe(FENETRE, EPAISSEUR_DU_CADRE, 'bois'),
   { x: 119, y: 15, largeur: 2, hauteur: 85, couleur: 'bois' },
   { x: 40, y: 56, largeur: 160, hauteur: 2, couleur: 'bois' },
-  { x: 34, y: 102, largeur: 172, hauteur: 3, couleur: 'bois' },
-  { x: 34, y: 105, largeur: 172, hauteur: 1, couleur: 'vieux-rose' },
+  { ...APPUI_DE_FENETRE, hauteur: APPUI_DE_FENETRE.hauteur - 1, couleur: 'bois' },
+  { ...APPUI_DE_FENETRE, y: APPUI_DE_FENETRE.y + APPUI_DE_FENETRE.hauteur - 1, hauteur: 1, couleur: 'vieux-rose' },
 
   ...PLANTE,
 
@@ -113,6 +112,9 @@ export const DECOR = [
 
   ...enBandesPleineLargeur(TABLE),
 ];
+
+// Clavier du laptop : 8 rangées qui s'élargissent vers l'avant (relatives au cadre du laptop).
+const CLAVIER_DU_LAPTOP = trapezeEnRangees({ cx: 26, y: 34, hauteur: 8, demiLargeurHaut: 23, demiLargeurBas: 26, couleur: 'encre' });
 
 // Les formes d'un objet sont placées relativement au coin haut gauche de son cadre.
 export const OBJETS = [
@@ -148,10 +150,10 @@ export const OBJETS = [
     libelle: 'Tableau noir',
     ...CADRE_DU_TABLEAU,
     formes: [
-      // Côté lampe en mousse, côté opposé dans l'ombre, séparés d'une frange en damier.
+      // Côté lampe en mousse ; l'ombre arrive progressivement vers la droite (paliers à 25, 50 et 75 %), sans bande nette.
       { x: 0, y: 0, largeur: CADRE_DU_TABLEAU.largeur, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'mousse' },
-      ...bandeEnDamier({ x: 50, y: 0, largeur: 4, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' }),
-      { x: 54, y: 0, largeur: CADRE_DU_TABLEAU.largeur - 54, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' },
+      ...ombreEnPaliers({ x: 44, y: 0, largeurDuPalier: 8, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' }),
+      { x: 68, y: 0, largeur: CADRE_DU_TABLEAU.largeur - 68, hauteur: CADRE_DU_TABLEAU.hauteur, couleur: 'ardoise' },
       { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge' },
       { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge' },
       { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge' },
@@ -161,30 +163,34 @@ export const OBJETS = [
   {
     id: 'laptop',
     libelle: 'Ordinateur portable',
-    // Proportions d'un vrai portable : dalle proche du 16:10. Le capot dépasse devant l'appui de fenêtre, pas devant la vitre.
-    x: 94, y: 101, largeur: 48, hauteur: 37,
+    // Dalle proche du 16:10. L'écran passe franchement devant le bas de la fenêtre (6 px) : pas de contact pile avec le rebord.
+    x: 91, y: 94, largeur: 54, hauteur: 44,
     formes: [
-      { x: 5, y: 0, largeur: 38, hauteur: 1, couleur: 'ardoise' },
-      { x: 4, y: 1, largeur: 40, hauteur: 25, couleur: 'ardoise' },
-      { x: 5, y: 26, largeur: 38, hauteur: 1, couleur: 'ardoise' },
-      { x: 23, y: 1, largeur: 1, hauteur: 1, couleur: 'encre' },
-      { x: 6, y: 2, largeur: 36, hauteur: 23, couleur: 'bleu-acier' },
-      { x: 8, y: 4, largeur: 14, hauteur: 1, couleur: 'menthe' },
-      { x: 10, y: 7, largeur: 20, hauteur: 1, couleur: 'sarcelle' },
-      { x: 10, y: 10, largeur: 12, hauteur: 1, couleur: 'sarcelle' },
-      { x: 12, y: 13, largeur: 18, hauteur: 1, couleur: 'menthe' },
-      { x: 10, y: 16, largeur: 9, hauteur: 1, couleur: 'sarcelle' },
-      { x: 8, y: 19, largeur: 6, hauteur: 1, couleur: 'menthe' },
-      { x: 15, y: 18, largeur: 1, hauteur: 2, couleur: 'ambre' },
-      { x: 43, y: 1, largeur: 1, hauteur: 25, couleur: 'orange' },
-      { x: 5, y: 27, largeur: 38, hauteur: 1, couleur: 'encre' },
-      // Clavier vu en légère perspective : il s'élargit vers l'avant.
-      ...trapezeEnRangees({ cx: 23, y: 28, hauteur: 7, demiLargeurHaut: 20, demiLargeurBas: 23, couleur: 'ardoise' }),
-      { x: 7, y: 29, largeur: 33, hauteur: 1, couleur: 'prune' },
-      { x: 6, y: 31, largeur: 35, hauteur: 1, couleur: 'prune' },
-      { x: 18, y: 33, largeur: 11, hauteur: 1, couleur: 'encre' },
-      { x: 0, y: 35, largeur: 47, hauteur: 1, couleur: 'vieux-rose' },
-      { x: 1, y: 36, largeur: 45, hauteur: 1, couleur: 'encre' },
+      // Capot et clavier en encre : plus sombres que le mur ardoise, ils s'en détachent.
+      { x: 5, y: 0, largeur: 44, hauteur: 1, couleur: 'encre' },
+      { x: 4, y: 1, largeur: 46, hauteur: 31, couleur: 'encre' },
+      { x: 5, y: 32, largeur: 44, hauteur: 1, couleur: 'encre' },
+      { x: 26, y: 1, largeur: 1, hauteur: 1, couleur: 'ardoise' },
+      { x: 6, y: 2, largeur: 42, hauteur: 27, couleur: 'bleu-acier' },
+      { x: 9, y: 5, largeur: 16, hauteur: 1, couleur: 'menthe' },
+      { x: 11, y: 8, largeur: 24, hauteur: 1, couleur: 'sarcelle' },
+      { x: 11, y: 11, largeur: 14, hauteur: 1, couleur: 'sarcelle' },
+      { x: 13, y: 14, largeur: 22, hauteur: 1, couleur: 'menthe' },
+      { x: 13, y: 17, largeur: 10, hauteur: 1, couleur: 'sarcelle' },
+      { x: 11, y: 20, largeur: 18, hauteur: 1, couleur: 'sarcelle' },
+      { x: 9, y: 23, largeur: 7, hauteur: 1, couleur: 'menthe' },
+      { x: 17, y: 22, largeur: 1, hauteur: 2, couleur: 'ambre' },
+      { x: 49, y: 1, largeur: 1, hauteur: 31, couleur: 'orange' },
+      { x: 5, y: 33, largeur: 44, hauteur: 1, couleur: 'ardoise' },
+      // Clavier vu en légère perspective : il s'élargit vers l'avant ; son bord droit, côté lampe, est éclairé.
+      ...CLAVIER_DU_LAPTOP,
+      ...CLAVIER_DU_LAPTOP.map(({ x, y, largeur }) => ({ x: x + largeur - 1, y, largeur: 1, hauteur: 1, couleur: 'orange' })),
+      { x: 8, y: 35, largeur: 37, hauteur: 1, couleur: 'prune' },
+      { x: 7, y: 37, largeur: 39, hauteur: 1, couleur: 'prune' },
+      { x: 21, y: 40, largeur: 11, hauteur: 1, couleur: 'ardoise' },
+      { x: 0, y: 42, largeur: 53, hauteur: 1, couleur: 'vieux-rose' },
+      { x: 48, y: 42, largeur: 5, hauteur: 1, couleur: 'bois' },
+      { x: 1, y: 43, largeur: 51, hauteur: 1, couleur: 'encre' },
     ],
     etat: 'travaux',
   },
@@ -194,12 +200,15 @@ export const OBJETS = [
     x: 172, y: 126, largeur: 14, hauteur: 12,
     formes: [
       { x: 1, y: 0, largeur: 9, hauteur: 11, couleur: 'creme' },
-      { x: 9, y: 0, largeur: 1, hauteur: 10, couleur: 'ambre' },
+      // Côté lampe (à droite) : orange, seul ton chaud qui se voit sur le crème.
+      { x: 9, y: 1, largeur: 1, hauteur: 9, couleur: 'orange' },
       { x: 2, y: 1, largeur: 7, hauteur: 2, couleur: 'bois' },
       { x: 10, y: 3, largeur: 3, hauteur: 1, couleur: 'creme' },
       { x: 12, y: 4, largeur: 1, hauteur: 3, couleur: 'creme' },
+      { x: 12, y: 5, largeur: 1, hauteur: 1, couleur: 'orange' },
       { x: 10, y: 7, largeur: 3, hauteur: 1, couleur: 'creme' },
       { x: 0, y: 11, largeur: 14, hauteur: 1, couleur: 'vieux-rose' },
+      { x: 11, y: 11, largeur: 3, hauteur: 1, couleur: 'bois' },
     ],
     etat: 'travaux',
   },

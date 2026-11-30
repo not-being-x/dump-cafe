@@ -16,13 +16,17 @@ export function trapezeEnRangees({ cx, y, hauteur, demiLargeurHaut, demiLargeurB
   });
 }
 
-// Bande en damier (un pixel sur deux) : passer d'un aplat à l'autre sans rayures.
-export function bandeEnDamier({ x, y, largeur, hauteur, couleur }) {
-  const pixels = [];
-  for (let dy = 0; dy < hauteur; dy += 1) {
-    for (let dx = 0; dx < largeur; dx += 1) {
-      if ((x + dx + y + dy) % 2 === 0) pixels.push({ x: x + dx, y: y + dy, largeur: 1, hauteur: 1, couleur });
-    }
-  }
-  return pixels;
+// Motifs de tramage sur une tuile de 2 × 2 : les pixels allumés de la couleur, le reste laisse voir ce qui est dessous.
+// Rendus par un <pattern> SVG : un seul rectangle par palier, quelle que soit sa surface.
+export const MOTIFS = {
+  quart: [[0, 0]],
+  damier: [[0, 0], [1, 1]],
+  'trois-quarts': [[0, 0], [1, 0], [0, 1]],
+};
+
+// Ombre qui arrive progressivement : trois paliers tramés (25 %, 50 %, 75 %) côte à côte, de gauche à droite.
+export function ombreEnPaliers({ x, y, largeurDuPalier, hauteur, couleur }) {
+  return ['quart', 'damier', 'trois-quarts'].map((motif, rang) => ({
+    x: x + rang * largeurDuPalier, y, largeur: largeurDuPalier, hauteur, couleur, motif,
+  }));
 }

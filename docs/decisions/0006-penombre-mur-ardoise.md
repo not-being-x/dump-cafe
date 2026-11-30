@@ -26,6 +26,14 @@ Un troisième retour visuel a relevé que la pièce était trop uniformément é
 - Un nouvel objet ou sprite se dessine dans l'ombre par défaut, avec un éclairage cohérent avec la position de la lampe.
 - Le liseré de lumière autour de la fenêtre a été essayé puis retiré : en pointillé, il faisait du grain, et sur le mur sombre la fenêtre ressort seule.
 
+## Précision du 30/11/2026
+
+D'après un quatrième retour visuel, la lueur `prune` au bord déchiqueté se lisait comme de la fumée ou un nuage. On garde le mur `ardoise` et le cône, mais :
+- la lumière n'a plus qu'**un seul ton chaud**, `vieux-rose`, plein près de la source puis **fondu en damier** vers le mur ; le `prune` et le bruit sont retirés ;
+- l'ombre du tableau arrive par **paliers tramés** à 25, 50 et 75 % (`ombreEnPaliers`, motifs `<pattern>` SVG : un rectangle par palier), sans bande nette ;
+- le laptop passe **franchement devant le bas de la vitre** (exception assumée), corps en `encre` pour se détacher du mur ;
+- les reflets côté lampe passent en `orange` sur le `creme` de la tasse.
+
 ## Options écartées
 
 - Assombrir le mur par un tramage vers les coins : un dégradé vertical toucherait les bords et ferait une couture avec le prolongement (0004).

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  APPUI_DE_FENETRE,
   BANDES_DU_PROLONGEMENT,
   COULEUR_DU_MUR,
   DECOR,
@@ -40,11 +41,11 @@ describe('disposition bureau', () => {
     for (const objet of OBJETS) expect(objet.libelle).toBeTruthy();
   });
 
-  it('garde chaque objet dans la scène, ses formes dans son cadre, hors de la vitre', () => {
+  it('garde chaque objet dans la scène, ses formes dans son cadre, hors de la vitre (sauf le laptop)', () => {
     for (const objet of OBJETS) {
       expect(estEntier(objet)).toBe(true);
       expect(estDans(objet, SCENE)).toBe(true);
-      expect(seChevauchent(objet, FENETRE)).toBe(false);
+      if (objet.id !== 'laptop') expect(seChevauchent(objet, FENETRE)).toBe(false);
       const cadre = { x: 0, y: 0, largeur: objet.largeur, hauteur: objet.hauteur };
       for (const forme of objet.formes) {
         expect(estEntier(forme)).toBe(true);
@@ -158,5 +159,36 @@ describe('laptop', () => {
   it('est plus haut que large de moitié et posé sur le plateau', () => {
     expect(laptop.hauteur / laptop.largeur).toBeGreaterThan(0.7);
     expect(laptop.y + laptop.hauteur).toBe(TABLE[0].y);
+  });
+});
+
+describe('finitions : pas de contact pile, reflets, ombre du tableau', () => {
+  const objet = (id) => OBJETS.find((o) => o.id === id);
+  const basDeLaVitre = FENETRE.y + FENETRE.hauteur;
+
+  it('fait passer le laptop franchement devant le bas de la vitre (au moins 3 px)', () => {
+    expect(basDeLaVitre - objet('laptop').y).toBeGreaterThanOrEqual(3);
+  });
+
+  it('ne pose aucun objet pile contre le bas du cadre ou de l’appui de la fenêtre', () => {
+    const bordsHorizontaux = [basDeLaVitre + EPAISSEUR_DU_CADRE, APPUI_DE_FENETRE.y + APPUI_DE_FENETRE.hauteur];
+    for (const o of OBJETS) {
+      for (const bord of bordsHorizontaux) expect([bord - 1, bord, bord + 1]).not.toContain(o.y);
+    }
+  });
+
+  it('éclaire la tasse en orange du côté de la lampe (moitié droite)', () => {
+    const tasse = objet('tasse');
+    expect(tasse.formes.some((f) => f.couleur === 'orange' && f.x >= tasse.largeur / 2)).toBe(true);
+  });
+
+  it('fond l’ombre du tableau en paliers tramés, sans bande pleine avant l’aplat final, et derrière la craie', () => {
+    const tableau = objet('tableau');
+    const ardoise = tableau.formes.filter((f) => f.couleur === 'ardoise');
+    const aplatFinal = ardoise.find((f) => !f.motif && f.x + f.largeur === tableau.largeur);
+    expect(ardoise.filter((f) => !f.motif && f !== aplatFinal)).toEqual([]);
+    expect(ardoise.filter((f) => f.motif).map((f) => f.motif)).toEqual(['quart', 'damier', 'trois-quarts']);
+    const finDeLaCraie = Math.max(...tableau.formes.filter((f) => f.couleur === 'sauge').map((f) => f.x + f.largeur));
+    expect(Math.min(...ardoise.map((f) => f.x))).toBeGreaterThan(finDeLaCraie);
   });
 });

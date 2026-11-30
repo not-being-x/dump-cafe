@@ -16,8 +16,11 @@ paths:
 - **Lumière et ombre par tramage, jamais par transparence** (`opacity`, `rgba`, `globalAlpha`, dégradés doux) : deux couleurs voisines de la palette alternées (`src/scene/tramage.js`).
   - **Zones pleines et frange en damier régulier** (`couleurEnZones`) pour une lumière : halo de la lampe, flaque sur le plateau. Un dégradé de Bayer étalé sur toute la distance (`couleurTramee`) donne des points épars qui se lisent comme du grain : à réserver aux petites surfaces.
   - **Lignes** (`rangeesTramees`) pour ce qui touche un bord : plafond, ombre sous la table. Des rangées horizontales se prolongent hors de la scène sans couture (décision 0004).
-- **Pénombre** (décision 0006) : le mur de base est `ardoise` ; la lumière remonte `ardoise` → `prune` → `vieux-rose`. La lampe et la fenêtre restent les éléments les plus clairs. Tout le reste se dessine dans l'ombre par défaut, avec un bord chaud du côté de la lampe (à droite de la tasse, `LAMPE`). Pas de `creme` ni de grand aplat vif loin d'une source de lumière.
-- Bord de lumière irrégulier : bruit déterministe en blocs (`bruitDeCellule`, `src/scene/tirage.js`), jamais un cercle parfait ni des points épars.
+- **Pénombre** (décision 0006) : le mur de base est `ardoise` ; la lumière y est un seul ton chaud, `vieux-rose`, fondu en damier. La lampe et la fenêtre restent les éléments les plus clairs. Tout le reste se dessine dans l'ombre par défaut, avec un bord chaud du côté de la lampe (à droite de la tasse, `LAMPE`). Pas de `creme` ni de grand aplat vif loin d'une source de lumière.
+- Une lumière est **un ton chaud plus clair que la surface éclairée** (sur le mur `ardoise` : `vieux-rose`), plein près de la source puis **fondu en damier**. Jamais une teinte plus terne (`prune` sur le mur se lit comme de la fumée), jamais un bord déchiqueté ni des points épars.
+- Une ombre sur un aplat arrive **progressivement** : paliers tramés à 25, 50 et 75 % (`ombreEnPaliers`, motifs SVG `MOTIFS` de `src/scene/formes.js`, un seul rectangle par palier), jamais en bande ou colonne à bord net. Pas de dégradé de Bayer pixel par pixel sur une grande surface (grain, et des centaines de rectangles).
+- **Pas de contact pile** entre deux formes (bord contre bord, à 0 ou 1 px) : un écart de 2 px au moins, ou un chevauchement franc.
+- Un reflet se voit : sur une surface claire (`creme`), il faut un ton nettement plus chaud (`orange`), pas `ambre`.
 - Sources dans `assets/` (fichiers `.aseprite`, un calque par élément) ; exports (PNG + JSON de coordonnées) dans `src/assets/`, produits par l'export CLI d'Aseprite/LibreSprite.
 - Animations en feuilles de sprites (une ligne par état), pas en GIF.
 - Léger : PNG indexés, optimisés ; un asset de plus de 100 Ko se justifie.

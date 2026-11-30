@@ -1,5 +1,4 @@
 import { EPAISSEUR_DU_CADRE, FENETRE, FLAQUE, LAMPE, LARGEUR_SCENE, LUMIERE, TABLE } from './disposition.js';
-import { bruitDeCellule } from './tirage.js';
 import { couleurEnZones } from './tramage.js';
 
 export { LAMPE, LUMIERE };
@@ -49,11 +48,10 @@ function niveauDuCone(x, y, lampe, reglages) {
   return (1 - ecart) ** reglages.cone.douceur;
 }
 
-// Une lueur faible tout autour, plafonnée sous le palier vieux-rose même après le bruit : seul le cône y monte.
+// Une aura chaude autour de l'abat-jour, qui décroît avec la distance.
 function niveauDeLaLueur(x, y, lampe, reglages) {
   const distance = Math.hypot(x - lampe.x, (y - lampe.ampouleY) * reglages.lueur.ecrasementVertical);
-  const plafond = reglages.paliers.vieuxRose - reglages.amplitudeDuBruit - reglages.frange;
-  return Math.min(plafond, Math.max(0, reglages.lueur.force * (1 - distance / reglages.lueur.rayon)));
+  return Math.max(0, reglages.lueur.force * (1 - distance / reglages.lueur.rayon));
 }
 
 // Rectangle hors duquel la lampe n'éclaire rien : la lueur, et le cône à hauteur du plateau.
@@ -68,25 +66,19 @@ function porteeDeLaLampe(lampe, reglages) {
   };
 }
 
-// Niveau de lumière d'un pixel du mur, de 0 (pénombre) à 1 (au pied de l'ampoule), bord rendu irrégulier par le bruit.
+// Niveau de lumière d'un pixel du mur, de 0 (pénombre) à 1 (au pied de l'ampoule).
 export function niveauDeLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
   if (y >= Y_DU_PLATEAU || estDansLeCadreDeLaFenetre(x, y)) return 0;
-  const niveau = Math.max(niveauDuCone(x, y, lampe, reglages), niveauDeLaLueur(x, y, lampe, reglages));
-  if (niveau === 0) return 0;
-  const taille = reglages.tailleDesCellulesDeBruit;
-  const bruit = (bruitDeCellule(Math.floor(x / taille), Math.floor(y / taille)) - 0.5) * 2 * reglages.amplitudeDuBruit;
-  return Math.min(1, Math.max(0, niveau + bruit));
+  return Math.min(1, Math.max(niveauDuCone(x, y, lampe, reglages), niveauDeLaLueur(x, y, lampe, reglages)));
 }
 
-// Mur éclairé : ardoise (rien) → prune → vieux-rose, paliers pleins séparés d'une frange en damier.
+// Un seul ton chaud, plus clair que le mur : vieux-rose plein au-dessus du palier, puis fondu en damier vers le mur.
+// Une teinte plus terne (prune) ou un bord déchiqueté se liraient comme de la fumée.
 export function couleurDeLaLumiere(x, y, lampe = LAMPE, reglages = LUMIERE) {
   const niveau = niveauDeLumiere(x, y, lampe, reglages);
   if (niveau === 0) return null;
-  const zones = [
-    { jusqua: 1 - reglages.paliers.vieuxRose, couleur: 'vieux-rose' },
-    { jusqua: 1 - reglages.paliers.prune, couleur: 'prune' },
-  ];
-  return couleurEnZones(1 - niveau, zones, x, y, reglages.frange);
+  const zones = [{ jusqua: 1 - reglages.palier + reglages.fondu, couleur: 'vieux-rose' }];
+  return couleurEnZones(1 - niveau, zones, x, y, reglages.fondu);
 }
 
 export function pixelsDeLaLumiere(lampe = LAMPE, reglages = LUMIERE) {

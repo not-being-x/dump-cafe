@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bandeEnDamier, ellipseEnRangees, trapezeEnRangees } from '../src/scene/formes.js';
-import { bruitDeCellule } from '../src/scene/tirage.js';
+import { MOTIFS, ellipseEnRangees, ombreEnPaliers, trapezeEnRangees } from '../src/scene/formes.js';
 
 describe('ellipseEnRangees', () => {
   const ellipse = ellipseEnRangees({ cx: 20, cy: 30, rx: 6, ry: 3, couleur: 'mousse' });
@@ -30,25 +29,20 @@ describe('trapezeEnRangees', () => {
   });
 });
 
-describe('bruitDeCellule', () => {
-  it('donne une valeur stable entre 0 et 1, différente d’une cellule à l’autre', () => {
-    const valeurs = Array.from({ length: 50 }, (_, i) => bruitDeCellule(i, i * 3));
-    expect(valeurs.every((v) => v >= 0 && v < 1)).toBe(true);
-    expect(new Set(valeurs).size).toBeGreaterThan(45);
-    expect(bruitDeCellule(7, 9)).toBe(bruitDeCellule(7, 9));
-  });
-});
+describe('ombreEnPaliers', () => {
+  const paliers = ombreEnPaliers({ x: 44, y: 0, largeurDuPalier: 8, hauteur: 52, couleur: 'ardoise' });
 
-describe('bandeEnDamier', () => {
-  it('pose un pixel sur deux en damier, dans la bande', () => {
-    const pixels = bandeEnDamier({ x: 10, y: 4, largeur: 4, hauteur: 3, couleur: 'ardoise' });
-    expect(pixels).toHaveLength(6);
-    for (const p of pixels) {
-      expect((p.x + p.y) % 2).toBe(0);
-      expect(p.x).toBeGreaterThanOrEqual(10);
-      expect(p.x).toBeLessThan(14);
-      expect(p.y).toBeGreaterThanOrEqual(4);
-      expect(p.y).toBeLessThan(7);
+  it('pose trois paliers contigus de plus en plus couvrants', () => {
+    expect(paliers.map((p) => p.motif)).toEqual(['quart', 'damier', 'trois-quarts']);
+    expect(paliers.map((p) => p.x)).toEqual([44, 52, 60]);
+    const couverture = paliers.map((p) => MOTIFS[p.motif].length / 4);
+    expect(couverture).toEqual([0.25, 0.5, 0.75]);
+  });
+
+  it('a des motifs dans leur tuile de 2 × 2, sans doublon', () => {
+    for (const pixels of Object.values(MOTIFS)) {
+      expect(new Set(pixels.map(([x, y]) => `${x},${y}`)).size).toBe(pixels.length);
+      for (const [x, y] of pixels) expect([0, 1]).toContain(x) && expect([0, 1]).toContain(y);
     }
   });
 });

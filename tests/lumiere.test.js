@@ -24,9 +24,9 @@ const CADRE = {
 describe('lumière de la lampe sur le mur', () => {
   const pixels = pixelsDeLaLumiere();
 
-  it('éclaircit le mur avec prune puis vieux-rose, jamais autre chose', () => {
+  it('éclaircit le mur d’un seul ton chaud, plus clair que le mur : vieux-rose, jamais prune (effet fumée)', () => {
     expect(pixels.length).toBeGreaterThan(300);
-    expect(new Set(pixels.map((p) => p.couleur))).toEqual(new Set(['prune', 'vieux-rose']));
+    expect(new Set(pixels.map((p) => p.couleur))).toEqual(new Set(['vieux-rose']));
     for (const p of pixels) expect(PALETTE).toHaveProperty([p.couleur]);
   });
 
@@ -55,22 +55,20 @@ describe('lumière de la lampe sur le mur', () => {
       return largeur;
     };
     expect(largeurEclairee(TABLE[0].y - 2)).toBeGreaterThan(largeurEclairee(LAMPE.ampouleY + 3));
-    expect(largeurEclairee(LAMPE.abatJourY - 4)).toBe(0);
+    expect(largeurEclairee(TABLE[0].y - 2)).toBeGreaterThan(2 * largeurEclairee(LAMPE.abatJourY - 4));
+  });
+
+  it('s’estompe en damier : au-dessus de l’abat-jour, jamais deux pixels voisins éclairés sur une rangée', () => {
+    for (let y = LAMPE.abatJourY - 8; y < LAMPE.abatJourY - 2; y += 1) {
+      for (let x = LAMPE.x - 30; x < LAMPE.x + 30; x += 1) {
+        if (couleurDeLaLumiere(x, y)) expect(couleurDeLaLumiere(x + 1, y)).toBeNull();
+      }
+    }
   });
 
   it('s’assombrit en s’éloignant de la lampe', () => {
     expect(niveauDeLumiere(LAMPE.x, TABLE[0].y - 3)).toBeGreaterThan(niveauDeLumiere(LAMPE.x + 30, TABLE[0].y - 3));
     expect(niveauDeLumiere(LAMPE.x + 30, TABLE[0].y - 3)).toBeGreaterThanOrEqual(niveauDeLumiere(LAMPE.x + 60, TABLE[0].y - 3));
-  });
-
-  it('a un bord irrégulier : à distance égale de l’ampoule, le niveau varie', () => {
-    const niveaux = new Set();
-    for (let angle = 0; angle < Math.PI; angle += Math.PI / 24) {
-      const x = Math.round(LAMPE.x + Math.cos(angle) * 30);
-      const y = Math.round(LAMPE.ampouleY - Math.sin(angle) * 20);
-      niveaux.add(niveauDeLumiere(x, y).toFixed(3));
-    }
-    expect(niveaux.size).toBeGreaterThan(5);
   });
 
   it('ne trouve aucune lumière hors de la portée parcourue (la boucle bornée ne perd rien)', () => {
