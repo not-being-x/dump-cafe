@@ -2,6 +2,23 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.2.0] - 2026-12-01
+
+### Nouveautés
+
+- **scene** : finir l'ardoise et noter le travail sur les dessins (c3a71f7)
+- **laptop** : éclairer la table et la vitre de la lueur de l'écran (5b0a386)
+- **scene** : redessiner la lampe (abat-jour arrondi, pied articulé) (0d031f7)
+- **scene** : détailler l'étagère (consoles, livres) (df7c33f)
+- **tableau** : détailler le tableau noir (cadre, rebord, craie effacée) (b3369e7)
+- **tasse** : redessiner la tasse en pixel art détaillé (b68e9ac)
+- **pomodoro** : redessiner l'horloge en pixel art détaillé (5f437f6)
+- **radio** : redessiner la radio en pixel art détaillé (d5cab24)
+
+### Documentation
+
+- **scene** : garder les mêmes sprites en portrait (942d658)
+
 ## [1.1.0] - 2026-12-01
 
 ### Nouveautés
