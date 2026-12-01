@@ -1,4 +1,4 @@
-import { ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
+import { dessinDepuisGrille, ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
 export const EPAISSEUR_DU_CADRE = 2;
@@ -56,13 +56,25 @@ const SPRITES = {
   radio: {
     libelle: 'Radio',
     largeur: 32, hauteur: 14,
-    formes: [
-      { x: 0, y: 0, largeur: 32, hauteur: 14, couleur: 'vieux-rose' },
-      { x: 0, y: 0, largeur: 2, hauteur: 14, couleur: 'rouge' },
-      { x: 3, y: 3, largeur: 14, hauteur: 8, couleur: 'prune' },
-      { x: 21, y: 4, largeur: 4, hauteur: 4, couleur: 'bois' },
-      { x: 27, y: 5, largeur: 2, hauteur: 2, couleur: 'prune', classe: 'radio__voyant' },
-    ],
+    formes: dessinDepuisGrille([
+      '..pppppppppppppppppppppppppppp..',
+      '.pRRRRRRRRRRRRRRRRRRRRRRRRRRRRp.',
+      'brrrrrrrrrrrrrrrrrrrrrrrrrrrrrrp',
+      'brpppppppppppppprpppppppppppprrp',
+      'brpeeeeeeeeeeeeprpbebebebebeprrp',
+      'brpppppppppppppprpbbbbabbbbbprrp',
+      'brpeeeeeeeeeeeeprpbbbbabbbbbprrp',
+      'brpppppppppppppprpppppppppppprrp',
+      'brpeeeeeeeeeeeeprrbbrrvvrrrbbrrp',
+      'brpppppppppppppprrobrrvvrrrobrrp',
+      'brpeeeeeeeeeeeeprrrrrrrrrrrrrrrp',
+      'brpppppppppppppprrrrrrrrrrrrrrrp',
+      '.pppppppppppppppppppppppppppppp.',
+      '..ee........................ee..',
+    ], {
+      p: 'prune', r: 'vieux-rose', R: 'rouge', e: 'encre', b: 'bois', o: 'orange', a: 'ambre',
+      v: { couleur: 'prune', classe: 'radio__voyant' },
+    }),
     etat: 'actif',
   },
   horloge: {

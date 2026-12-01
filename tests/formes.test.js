@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MOTIFS, ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from '../src/scene/formes.js';
+import { MOTIFS, dessinDepuisGrille, ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from '../src/scene/formes.js';
 
 describe('ellipseEnRangees', () => {
   const ellipse = ellipseEnRangees({ cx: 20, cy: 30, rx: 6, ry: 3, couleur: 'mousse' });
@@ -53,3 +53,25 @@ describe('ombreEnDiagonale', () => {
   });
 });
 
+
+describe('dessinDepuisGrille', () => {
+  it('fait un rectangle par suite de pixels de même caractère, en sautant les transparents', () => {
+    const rectangles = dessinDepuisGrille(['.aab', 'bb.a'], { a: 'ambre', b: 'bois' });
+    expect(rectangles).toEqual([
+      { x: 1, y: 0, largeur: 2, hauteur: 1, couleur: 'ambre' },
+      { x: 3, y: 0, largeur: 1, hauteur: 1, couleur: 'bois' },
+      { x: 0, y: 1, largeur: 2, hauteur: 1, couleur: 'bois' },
+      { x: 3, y: 1, largeur: 1, hauteur: 1, couleur: 'ambre' },
+    ]);
+  });
+
+  it('attache une classe quand la légende en donne une', () => {
+    expect(dessinDepuisGrille(['vv'], { v: { couleur: 'prune', classe: 'radio__voyant' } })).toEqual([
+      { x: 0, y: 0, largeur: 2, hauteur: 1, couleur: 'prune', classe: 'radio__voyant' },
+    ]);
+  });
+
+  it('refuse une grille aux lignes de longueurs différentes', () => {
+    expect(() => dessinDepuisGrille(['aa', 'a'], { a: 'ambre' })).toThrow();
+  });
+});

@@ -42,3 +42,17 @@ export function ombreEnDiagonale({ largeur, hauteur, xEnHaut, xEnBas, largeurDuP
   }
   return rectangles;
 }
+
+// legende : caractère → couleur de la palette, ou { couleur, classe } ; « . » et tout caractère absent restent transparents.
+export function dessinDepuisGrille(lignes, legende) {
+  const largeur = lignes[0]?.length ?? 0;
+  if (lignes.some((ligne) => ligne.length !== largeur)) throw new Error('lignes de longueurs différentes');
+  return lignes.flatMap((ligne, y) =>
+    [...ligne.matchAll(/(.)\1*/g)].flatMap((suite) => {
+      const entree = legende[suite[1]];
+      if (!entree) return [];
+      const { couleur, classe } = typeof entree === 'string' ? { couleur: entree } : entree;
+      return [{ x: suite.index ?? 0, y, largeur: suite[0].length, hauteur: 1, couleur, ...(classe ? { classe } : {}) }];
+    }),
+  );
+}

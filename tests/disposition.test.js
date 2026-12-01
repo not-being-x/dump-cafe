@@ -133,7 +133,7 @@ describe('côté droit et plante', () => {
     expect(objet('radio').formes[0].couleur).not.toBe('rouge');
     for (const id of ['radio', 'horloge']) {
       const bordGauche = objet(id).formes.find((f) => f.x === 0 && f.largeur <= 2);
-      expect(['rouge', 'orange']).toContain(bordGauche.couleur);
+      expect(['rouge', 'orange', 'bois']).toContain(bordGauche.couleur);
     }
   });
 
