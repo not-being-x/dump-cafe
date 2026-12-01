@@ -126,3 +126,8 @@
 [data-tableau-ouvert='true'] .tableau__griffonnage {
   display: none;
 }
+
+.laptop__ecran {
+  position: absolute;
+  pointer-events: none;
+}

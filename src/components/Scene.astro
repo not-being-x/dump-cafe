@@ -3,6 +3,7 @@ import Decor from './Decor.astro';
 import Exterieur from './Exterieur.astro';
 import Objet from './objets/Objet.astro';
 import Horloge from './objets/Horloge.astro';
+import Laptop from './objets/Laptop.astro';
 import Radio from './objets/Radio.astro';
 import Tableau from './objets/Tableau.astro';
 import TableauCraie from './TableauCraie.astro';
@@ -11,7 +12,7 @@ import { PAYSAGE } from '../scene/composition.js';
 import { COMPOSITIONS, OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
 import { variablesParComposition } from '../scene/placement.js';
 
-const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge, tableau: Tableau, tasse: Tasse };
+const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge, tableau: Tableau, laptop: Laptop, tasse: Tasse };
 const compositions = Object.values(COMPOSITIONS);
 const variablesDeLaScene = [
   variablesParComposition('largeur-scene', (c) => `${c.taille.largeur}px`),

@@ -1,3 +1,4 @@
+import { codeDeDepart, positionDuCurseur, rectanglesDuCode } from './code-du-laptop.js';
 import { dessinDepuisGrille, ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -6,7 +7,7 @@ export const COULEUR_DU_MUR = 'ardoise';
 
 const TAILLE_DU_TABLEAU = { largeur: 80, hauteur: 52 };
 const TAILLE_DU_LAPTOP = { largeur: 54, hauteur: 42 };
-const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 28 };
+export const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 28 };
 const LARGEUR_DE_L_ETAGERE = 88;
 const LARGEUR_DE_L_ARDOISE = 20;
 const HAUTEUR_DE_L_ARDOISE = 14;
@@ -133,14 +134,8 @@ const SPRITES = {
       { x: 5, y: 33, largeur: 44, hauteur: 1, couleur: 'encre' },
       { x: 26, y: 1, largeur: 1, hauteur: 1, couleur: 'ardoise' },
       { ...DALLE_DU_LAPTOP, couleur: 'bleu-acier' },
-      { x: 9, y: 5, largeur: 16, hauteur: 1, couleur: 'menthe' },
-      { x: 11, y: 8, largeur: 24, hauteur: 1, couleur: 'sarcelle' },
-      { x: 11, y: 11, largeur: 14, hauteur: 1, couleur: 'sarcelle' },
-      { x: 13, y: 14, largeur: 22, hauteur: 1, couleur: 'menthe' },
-      { x: 13, y: 17, largeur: 10, hauteur: 1, couleur: 'sarcelle' },
-      { x: 11, y: 20, largeur: 18, hauteur: 1, couleur: 'sarcelle' },
-      { x: 9, y: 23, largeur: 7, hauteur: 1, couleur: 'menthe' },
-      { x: 17, y: 22, largeur: 1, hauteur: 2, couleur: 'ambre' },
+      ...rectanglesDuCode(codeDeDepart()),
+      { ...positionDuCurseur(codeDeDepart()), couleur: 'ambre' },
       { x: 49, y: 1, largeur: 1, hauteur: 32, couleur: 'orange' },
       { x: 10, y: 34, largeur: 34, hauteur: 1, couleur: 'ardoise' },
       { x: 1, y: 35, largeur: 52, hauteur: 1, couleur: 'prune' },

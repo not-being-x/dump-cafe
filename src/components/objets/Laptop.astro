@@ -1,0 +1,51 @@
+---
+import Objet from './Objet.astro';
+import { DALLE_DU_LAPTOP } from '../../scene/composition.js';
+import { OBJETS } from '../../scene/disposition.js';
+import { codeDeDepart, positionDuCurseur, rectanglesDuCode } from '../../scene/code-du-laptop.js';
+import { couleur } from '../../scene/palette.js';
+import { objetDans, placer } from '../../scene/placement.js';
+
+const laptop = OBJETS.find((objet) => objet.id === 'laptop');
+if (!laptop) throw new Error('le laptop manque dans OBJETS');
+const depart = codeDeDepart();
+const curseur = positionDuCurseur(depart);
+---
+
+<Objet objet={laptop} />
+<svg
+  class="laptop__ecran place"
+  style={placer((composition) => objetDans(composition, 'laptop'))}
+  width={laptop.largeur}
+  height={laptop.hauteur}
+  viewBox={`0 0 ${laptop.largeur} ${laptop.hauteur}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect
+    x={DALLE_DU_LAPTOP.x}
+    y={DALLE_DU_LAPTOP.y}
+    width={DALLE_DU_LAPTOP.largeur}
+    height={DALLE_DU_LAPTOP.hauteur}
+    fill={couleur('bleu-acier')}
+  />
+  <g data-code>
+    {rectanglesDuCode(depart).map((r) => <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} fill={couleur(r.couleur)} />)}
+  </g>
+  <rect
+    data-curseur
+    x={curseur.x}
+    y={curseur.y}
+    width={curseur.largeur}
+    height={curseur.hauteur}
+    fill={couleur('ambre')}
+  />
+</svg>
+
+<script>
+  import { brancherLeCodeDuLaptop } from '../../scripts/objets/laptop.js';
+
+  const ecran = document.querySelector('.laptop__ecran');
+  if (ecran instanceof SVGSVGElement) brancherLeCodeDuLaptop(ecran);
+</script>
