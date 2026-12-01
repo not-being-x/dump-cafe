@@ -8,7 +8,6 @@ import { NIVEAU_PAR_DEFAUT, barresDeVolume } from '../../scene/radio.js';
 const radio = OBJETS.find((objet) => objet.id === 'radio');
 const barres = barresDeVolume(NIVEAU_PAR_DEFAUT);
 const hauteurDesBarres = Math.max(...barres.map((barre) => barre.hauteur));
-// Note de musique de 5 × 7 pixels d'interface : hampe, tête, crochet.
 const NOTE = [
   { x: 3, y: 0, largeur: 1, hauteur: 6 },
   { x: 0, y: 4, largeur: 3, hauteur: 3 },

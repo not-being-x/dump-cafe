@@ -3,14 +3,10 @@ import Rectangles from '../Rectangles.astro';
 import { rectangleDeLaBulle } from '../../scene/disposition.js';
 import { objetDans, placer } from '../../scene/placement.js';
 
-// interrupteur : l'objet s'allume et s'éteint (aria-pressed) ; aidesDescriptives : id d'un texte d'aide (aria-describedby) ;
-// raccourcis : touches propres à l'objet (aria-keyshortcuts).
 const { objet, interrupteur = false, aidesDescriptives, raccourcis } = Astro.props;
 const estEnTravaux = objet.etat === 'travaux';
-// Même sprite dans chaque composition : seule la position change (variables CSS, classe .place).
 const position = `${placer((composition) => objetDans(composition, objet.id))} width: ${objet.largeur}px; height: ${objet.hauteur}px;`;
 
-// La bulle est positionnée par rapport au bouton : on retire le coin de l'objet. Elle passe à droite près du bord.
 const bulleDans = (composition) => {
   const objetIci = objetDans(composition, objet.id);
   const bulle = rectangleDeLaBulle(objetIci, composition);

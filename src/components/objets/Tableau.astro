@@ -2,8 +2,6 @@
 import Objet from './Objet.astro';
 import { OBJETS } from '../../scene/disposition.js';
 
-// Le tableau noir, page de démarrage (V2, décision 0015) : un clic zoome dessus et ouvre la craie (TableauCraie.astro,
-// dans son propre calque au-dessus des objets).
 const tableau = OBJETS.find((objet) => objet.id === 'tableau');
 if (!tableau) throw new Error('le tableau manque dans OBJETS');
 ---

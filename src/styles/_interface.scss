@@ -1,10 +1,7 @@
 @use 'palette' as *;
 
-// Interface fine (décision 0007) : placée en coordonnées de la scène, mais réduite pour que ses pixels
-// fassent --echelle-interface pixels écran (deux fois plus fins que la scène), toujours un nombre entier.
 .interface-fine {
   position: absolute;
-  // Au-dessus des objets qui la suivent dans la page (horloge, tableau).
   z-index: 2;
   margin: 0;
   transform: scale(calc(var(--echelle-interface) / var(--echelle)));
@@ -23,7 +20,6 @@
   white-space: nowrap;
 }
 
-// Indicateur de volume : 5 barres de 2 pixels d'interface, visibles au survol, au focus et juste après un réglage.
 .radio__volume {
   display: flex;
   gap: 1px;
@@ -42,7 +38,6 @@
   }
 }
 
-// Notes qui s'échappent de la radio allumée : elles montent par paliers puis disparaissent d'un coup (pas de fondu).
 .radio__notes {
   display: none;
   width: 20px;
@@ -87,7 +82,7 @@
     visibility: visible;
   }
 
-  // visibility ne s'interpole pas : il faut la poser sur les deux étapes de fin pour que la note disparaisse.
+  // visibility ne s'interpole pas : elle doit être posée sur les deux étapes de fin.
   92%,
   100% {
     transform: translateY(-24px);
@@ -107,9 +102,7 @@
   }
 }
 
-// Crédits de la radio (décisions 0008 et 0009) : station, pluie et morceau en cours, selon ce qui joue.
-// Ancrés à gauche : le texte change avec le morceau, la position reste sur des pixels entiers.
-// Cachés par un découpage, pas par visibility : leurs liens restent atteignables au clavier, et s'affichent alors.
+// Caché par un découpage, pas par visibility : ses liens restent atteignables au clavier.
 .radio__credits {
   background: $encre;
   color: $creme;
@@ -151,8 +144,6 @@
   }
 }
 
-// Minuteur de l'horloge (étape 5) : visible tant qu'il tourne ou est en pause, au survol et au focus sinon.
-// Ancré à gauche : le texte change, la position reste sur des pixels entiers.
 .horloge__minuteur {
   padding: 0 3px;
   background: $encre;
@@ -176,8 +167,7 @@
   }
 }
 
-// Craie de l'ardoise du comptoir (étape 7) : toujours visible, deux lignes calées à gauche (pas de centrage
-// qui tomberait sur un demi-pixel d'interface).
+// Calé à gauche : un centrage tomberait sur un demi-pixel d'interface.
 .ardoise__craie {
   display: flex;
   flex-direction: column;
@@ -196,13 +186,11 @@
   color: $sauge;
 }
 
-// Commandes secondaires (appui long, étape 8) : de vrais boutons en interface fine, au-dessus des autres indications.
 .commandes {
   z-index: 3;
   display: flex;
   gap: 2px;
 
-  // Au doigt, des boutons plus espacés, et une zone touchable plus haute que le texte (::before).
   @media (pointer: coarse) {
     gap: 6px;
   }
@@ -234,7 +222,6 @@
     outline-offset: 0;
   }
 
-  // Sans souris, le contour du :hover resterait collé après un tap.
   @media (hover: hover) {
     &:hover {
       outline: 1px solid $ambre;
@@ -253,8 +240,6 @@
   }
 }
 
-// Craie du tableau ouvert (V2, décision 0015) : des pixels d'un quart de pixel de la scène (--echelle-craie),
-// toujours entiers puisque le zoom est un multiple de 4. Même mise en page sur tous les écrans.
 .craie {
   z-index: 4;
   overflow-y: auto;
@@ -268,7 +253,6 @@
   transform: scale(calc(var(--echelle-craie) / var(--echelle)));
   transform-origin: 0 0;
   image-rendering: pixelated;
-  // Le contenu peut dépasser (12 favoris en modification) : une barre fine en craie dit qu'on peut faire défiler.
   scrollbar-width: thin;
   scrollbar-color: $sauge transparent;
 

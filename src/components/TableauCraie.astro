@@ -2,8 +2,7 @@
 import { PAYSAGE } from '../scene/composition.js';
 import { placer } from '../scene/placement.js';
 
-// La craie du tableau ouvert (V2, décision 0015) : un dialogue dans son propre calque, au-dessus des objets, pour que
-// le calque des objets entier devienne inerte pendant le zoom. Pixels d'un quart de pixel de la scène (--echelle-craie).
+// Dans son propre calque : le calque des objets entier peut devenir inerte pendant le zoom.
 const { largeurCraie, hauteurCraie } = PAYSAGE.craieDuTableau;
 ---
 

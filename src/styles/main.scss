@@ -8,8 +8,6 @@
   font-display: swap;
 }
 
-// Valeurs avant le script : scène de bureau au facteur 1, en haut à gauche. cadrerLaScene() les remplace par des
-// entiers centrés dès le chargement ; aucune taille de composition n'est écrite ici (décision 0014).
 :root {
   --echelle: 1;
   --echelle-interface: 1;
@@ -36,11 +34,6 @@ body {
   -webkit-font-smoothing: none;
 }
 
-// Deux compositions (décision 0014) : cadrerLaScene() pose [data-composition] sur <html>. Les valeurs propres à chaque
-// composition (taille, découpe de la vitre, prolongement, positions) viennent du build en variables CSS
-// (--largeur-scene-paysage, --x-portrait…) : aucune coordonnée n'est écrite ici.
-
-// Autour de la scène, le café continue jusqu'aux bords de l'écran (mur, table).
 .prolongement {
   position: fixed;
   inset: 0;
@@ -51,7 +44,6 @@ body {
   }
 }
 
-// Le mur du café : le décor se pose dessus, le paysage n'apparaît que dans la vitre.
 .scene {
   position: absolute;
   top: 0;
@@ -60,7 +52,7 @@ body {
   height: var(--hauteur-scene-paysage);
   transform: translate(var(--decalage-x), var(--decalage-y)) scale(var(--echelle));
   transform-origin: 0 0;
-  // Pas de transition : un facteur intermédiaire ne serait pas entier (pixels inégaux, craie floue, décision 0003).
+  // Pas de transition : un facteur intermédiaire ne serait pas entier (le zoom avance par paliers, echelle.js).
   image-rendering: pixelated;
   background: $mur;
 }
@@ -77,7 +69,6 @@ body {
   height: 100%;
 }
 
-// Le paysage et la pluie ne se voient qu'à travers la vitre de la composition.
 .calque--dans-la-vitre {
   clip-path: var(--decoupe-vitre-paysage);
 
@@ -86,7 +77,6 @@ body {
   }
 }
 
-// Ce qui est rendu une fois par composition (décor, ville) : seule la composition active s'affiche.
 .pour-portrait,
 [data-composition='portrait'] .pour-paysage {
   display: none;
@@ -96,7 +86,6 @@ body {
   display: block;
 }
 
-// Un élément placé (objet, bulle, interface fine…) : sa position dans chaque composition vient de placer().
 .place {
   position: absolute;
   left: var(--x-paysage);
@@ -119,17 +108,14 @@ body {
   pointer-events: none;
 }
 
-// Les lueurs s'ajoutent à la scène (fondus permis aux effets, décision 0010) : le noir du canvas est neutre en screen.
 .calque--lueurs {
   mix-blend-mode: screen;
 }
 
-// Un calque remplacé par son effet WebGL (ou un effet pas encore prêt) est vraiment retiré de l'affichage.
 .calque[hidden] {
   display: none;
 }
 
-// Lien GitHub en haut à gauche de l'écran, hors de la scène (décision 0013) : un petit logo discret, plus vif au survol.
 .lien-github {
   position: fixed;
   top: 12px;

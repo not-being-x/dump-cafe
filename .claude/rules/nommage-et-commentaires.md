@@ -16,5 +16,7 @@ Le code doit se lire sans commentaires. Les noms portent le sens.
 - **Par défaut, pas de commentaire.** Un commentaire qui répète le code est supprimé.
 - Un commentaire seulement quand le code ne peut pas dire le **pourquoi** : une contrainte du navigateur (autoplay, `image-rendering`), un contournement, un choix de rendu non évident, une question encore ouverte (`// À trancher : palette définitive`).
 - En **français**, une ligne si possible, trois au maximum.
-- Pas de commentaires de section, pas de code commenté, pas d'historique : git s'en charge.
+- Pas de commentaires de section, pas de code commenté, pas d'historique : git s'en charge. Jamais de « choix de Romain », « étape 7 », « à la demande de… » dans le code : c'est le rôle du journal.
+- **Aucun commentaire dans le balisage HTML (`<!-- -->`) ni dans le SCSS**, sauf s'il est indispensable (une contrainte de navigateur, un piège de rendu).
+- Un renvoi à une décision (`décision 0014`) seulement quand le code fait quelque chose de surprenant que la décision justifie.
 - Pas de JSDoc qui recopie les noms ; un JSDoc seulement quand il apporte un type utile que le nom ne dit pas.

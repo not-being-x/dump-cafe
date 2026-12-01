@@ -5,8 +5,7 @@ import { MOTIFS } from '../scene/formes.js';
 
 const { rectangles, largeur = LARGEUR_SCENE, hauteur = HAUTEUR_SCENE, class: classe, nom = 'scene', style } = Astro.props;
 
-// Un <pattern> par couple motif et couleur utilisé ; il ne colore que les pixels du motif, le dessous reste visible.
-// L'identifiant est préfixé par le nom du SVG : deux SVG de la page peuvent utiliser le même motif.
+// Préfixé par le nom du SVG : deux SVG de la page peuvent utiliser le même motif sans collision d'identifiant.
 const identifiantDuMotif = (r) => `${nom}-motif-${r.motif}-${r.couleur}`;
 const avecMotif = rectangles.filter((r) => r.motif);
 const motifsUtilises = avecMotif.filter((r, rang) => avecMotif.findIndex((autre) => identifiantDuMotif(autre) === identifiantDuMotif(r)) === rang);

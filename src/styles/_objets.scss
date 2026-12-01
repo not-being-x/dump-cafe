@@ -40,7 +40,7 @@
   color: $encre;
   font-family: 'Silkscreen', monospace;
   font-size: 8px;
-  // Ligne de base à 9 px du haut : 1 px libre au-dessus des accents, qui montent à 8 px.
+  // 12 px : 1 px libre au-dessus des accents de Silkscreen.
   line-height: 12px;
   white-space: nowrap;
   pointer-events: none;
@@ -64,7 +64,6 @@
   }
 }
 
-// Radio : son voyant s'allume quand la pluie joue.
 .radio__voyant {
   fill: $prune;
 
@@ -73,7 +72,6 @@
   }
 }
 
-// Horloge : une seule position d'aiguille affichée, celle du minuteur ; elle saute d'une position à l'autre.
 .horloge__aiguilles {
   position: absolute;
   pointer-events: none;
@@ -90,7 +88,6 @@
   }
 }
 
-// Tasse : le café monte jusqu'au bord un instant quand on en sert un.
 .tasse__cafe-servi {
   display: none;
 
@@ -99,14 +96,11 @@
   }
 }
 
-// Ardoise du comptoir, posée sur la table : un élément du décor dessiné avec la tasse, sans interaction propre.
 .ardoise {
   position: absolute;
   pointer-events: none;
 }
 
-
-// Au toucher (étape 8) : pas de zoom au double tap, pas de menu ni de sélection sur un appui long, pas de surlignage.
 .objet {
   touch-action: manipulation;
   user-select: none;
@@ -114,12 +108,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-// Bulle « fermé pour travaux » montrée un instant après un tap (travaux.js).
 .objet[data-bulle-visible='true'] .objet__bulle {
   display: block;
 }
 
-// Sans survol, le contour et la bulle du :hover resteraient collés après un tap.
 @media (hover: none) {
   .objet:hover:not(:focus-visible) {
     outline: none;
@@ -131,7 +123,6 @@
   }
 }
 
-// Tableau ouvert (V2) : ses traits de craie décoratifs s'effacent, la vraie craie prend leur place.
 [data-tableau-ouvert='true'] .tableau__griffonnage {
   display: none;
 }
