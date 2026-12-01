@@ -36,4 +36,4 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 ## Sens de l'éclairage des sprites en portrait (01/12/2026)
 
 - Constat (relecture `gardien-de-la-scene`) : la radio et l'horloge ont leur bord chaud à gauche, côté lampe en paysage. En portrait, la lampe est à droite et en bas : le reflet est à contresens. Cela vient du choix « mêmes sprites dans les deux compositions » (décision 0014).
-- À trancher par Romain : retourner ces sprites en portrait, ou accepter tel quel.
+- [x] **Tranché le 01/12/2026 par Romain : on reste tel quel.** Mêmes sprites dans les deux compositions, reflet à gauche y compris en portrait.
