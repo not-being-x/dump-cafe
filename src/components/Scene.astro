@@ -4,6 +4,8 @@ import Exterieur from './Exterieur.astro';
 import Objet from './objets/Objet.astro';
 import Horloge from './objets/Horloge.astro';
 import Radio from './objets/Radio.astro';
+import Tableau from './objets/Tableau.astro';
+import TableauCraie from './TableauCraie.astro';
 import Tasse from './objets/Tasse.astro';
 import { PAYSAGE } from '../scene/composition.js';
 import { COMPOSITIONS, OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
@@ -13,7 +15,7 @@ import { variablesParComposition } from '../scene/placement.js';
 // Le décor et la ville sont rendus une fois par composition ; les objets, une seule fois, placés par variables CSS.
 // cadrerLaScene() choisit la composition ([data-composition] sur <html>) ; les canvas prennent sa taille.
 // Un objet actif a son propre composant (objet, interface fine, comportement) ; les autres passent par Objet.
-const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge, tasse: Tasse };
+const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge, tableau: Tableau, tasse: Tasse };
 const compositions = Object.values(COMPOSITIONS);
 const variablesDeLaScene = [
   variablesParComposition('largeur-scene', (c) => `${c.taille.largeur}px`),
@@ -45,6 +47,10 @@ const { largeur, hauteur } = PAYSAGE.taille;
         return Composant ? <Composant /> : <Objet objet={objet} />;
       })
     }
+  </div>
+  <!-- Craie du tableau ouvert (V2) : au-dessus des objets, qui deviennent inertes pendant le zoom. -->
+  <div class="calque calque--tableau">
+    <TableauCraie />
   </div>
   <!-- Vapeur du café en WebGL : au-dessus des objets, sans repli (sans WebGL, le café ne fume pas). -->
   <canvas class="calque calque--vapeur" width={largeur} height={hauteur} aria-hidden="true" hidden></canvas>

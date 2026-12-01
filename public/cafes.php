@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Cafés servis à tous les visiteurs (étape 7, décision 0011) : GET lit le total, POST sert un café.
 // Fichier plat hors de la racine web et hors des versions déployées ; l'IP n'est jamais gardée en clair.
 
-ini_set('display_errors', '0');
+require __DIR__ . '/_commun.php';
 
 const SECONDES_ENTRE_DEUX_CAFES = 20;
 const SECONDES_DE_MEMOIRE_DES_VISITEURS = 60;
@@ -14,39 +14,6 @@ const VISITEURS_RETENUS_AU_PLUS = 1000;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-
-final class ComptoirIndisponible extends RuntimeException
-{
-}
-
-function repondre(int $statut, array $corps): never
-{
-    http_response_code($statut);
-    echo json_encode($corps, JSON_THROW_ON_ERROR);
-    exit;
-}
-
-// En ligne, la racine du site est DEPLOY_PATH/current → releases/<version> : les données vivent dans DEPLOY_PATH/donnees,
-// à côté des versions, pour survivre aux déploiements. Le dossier temporaire ne sert qu'au serveur de test (php -S).
-function dossierDesDonnees(): string
-{
-    $racine = realpath(__DIR__) ?: __DIR__;
-    if (basename(dirname($racine)) === 'releases') {
-        $dossier = dirname($racine, 2) . '/donnees';
-    } elseif (PHP_SAPI === 'cli-server') {
-        $dossier = sys_get_temp_dir() . '/dump-cafe';
-    } else {
-        throw new ComptoirIndisponible();
-    }
-    if (!is_dir($dossier) && !mkdir($dossier, 0700, true) && !is_dir($dossier)) {
-        throw new ComptoirIndisponible();
-    }
-    // Un dossier qui serait un lien ou appartiendrait à un autre compte n'est pas le nôtre.
-    if (is_link($dossier) || fileowner($dossier) !== getmyuid()) {
-        throw new ComptoirIndisponible();
-    }
-    return $dossier;
-}
 
 function lireLEtat($fichier): array
 {

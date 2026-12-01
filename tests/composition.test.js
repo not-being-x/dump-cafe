@@ -125,3 +125,16 @@ describe.each(Object.values(COMPOSITIONS))('commandes au toucher, composition $n
     }
   });
 });
+
+describe.each(Object.values(COMPOSITIONS))('craie du tableau, composition $nom', (composition) => {
+  it('écrit sur l’intérieur du tableau, 2 px de marge, 304 × 192 pixels de craie entiers', () => {
+    const tableau = composition.objets.find((o) => o.id === 'tableau');
+    const { x, y, largeurCraie, hauteurCraie } = composition.craieDuTableau;
+    expect([x, y, largeurCraie, hauteurCraie].every(Number.isInteger)).toBe(true);
+    expect([largeurCraie, hauteurCraie]).toEqual([304, 192]);
+    expect(x).toBe(tableau.x + 2);
+    expect(y).toBe(tableau.y + 2);
+    expect(x + largeurCraie / 4).toBe(tableau.x + tableau.largeur - 2);
+    expect(y + hauteurCraie / 4).toBe(tableau.y + tableau.hauteur - 2);
+  });
+});

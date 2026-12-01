@@ -210,7 +210,7 @@ describe('radio active', () => {
 
   it('est active avec l’horloge, les autres restent en travaux', () => {
     expect(radio.etat).toBe('actif');
-    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio', 'horloge', 'tasse']);
+    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio', 'horloge', 'tableau', 'tasse']);
   });
 
   it('a un voyant repérable par sa classe, éteint par défaut', () => {

@@ -116,6 +116,14 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Tester le tableau noir (V2)
+
+1. `npm run dev` (avec PHP) ; clic sur le tableau : zoom net à facteur multiple de 4, craie lisible, focus dans la recherche ; la radio et l'horloge ne réagissent plus (inertes).
+2. Heure et date justes ; une recherche ouvre DuckDuckGo dans un nouvel onglet.
+3. « modifier » : ajouter un favori (une adresse `javascript:` est refusée), monter, descendre, retirer ; recharger : la liste est gardée ; « par défaut » remet GitHub seul.
+4. « en ce moment » : « rien en cours » tant que `PSEUDO_ANILIST` est vide ; `curl -s localhost:4321/anilist.php`.
+5. Échap, clic à côté, « retour » ferment ; le focus revient au tableau. Rotation pendant le zoom (cadre téléphone) : le zoom se recalcule. Mouvement réduit : zoom instantané.
+
 ### Vérifier le site en ligne (étape 9)
 
 1. `gh run list --limit 5` : le run du tag `vX.Y.Z` doit être vert jusqu'à Verify (le push sur `dev` ne fait que validate et build, c'est normal).

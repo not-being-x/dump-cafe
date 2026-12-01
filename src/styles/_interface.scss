@@ -252,3 +252,178 @@
     }
   }
 }
+
+// Craie du tableau ouvert (V2, décision 0015) : des pixels d'un quart de pixel de la scène (--echelle-craie),
+// toujours entiers puisque le zoom est un multiple de 4. Même mise en page sur tous les écrans.
+.craie {
+  z-index: 4;
+  overflow-y: auto;
+  padding: 4px 6px;
+  color: $creme;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  font-kerning: none;
+  line-height: 11px;
+  pointer-events: auto;
+  transform: scale(calc(var(--echelle-craie) / var(--echelle)));
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+  // Le contenu peut dépasser (12 favoris en modification) : une barre fine en craie dit qu'on peut faire défiler.
+  scrollbar-width: thin;
+  scrollbar-color: $sauge transparent;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p,
+  h3,
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  a {
+    color: $creme;
+    text-decoration: underline;
+    text-decoration-color: $sauge;
+    text-underline-offset: 2px;
+
+    &:focus-visible {
+      outline: 1px solid $ambre;
+      outline-offset: 1px;
+      color: $ambre;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $ambre;
+      }
+    }
+  }
+}
+
+.craie__bouton,
+.craie__champ {
+  margin: 0;
+  border: 1px solid $sauge;
+  background: none;
+  color: $creme;
+  font: inherit;
+  line-height: 9px;
+  padding: 1px 3px;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 0;
+  }
+}
+
+.craie__bouton {
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $ambre;
+      color: $ambre;
+    }
+  }
+}
+
+.craie__champ {
+  flex: 1;
+  min-width: 0;
+
+  &::placeholder {
+    color: $sauge;
+  }
+}
+
+.tableau__entete {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tableau__heure {
+  color: $creme;
+}
+
+.tableau__date {
+  flex: 1;
+  color: $sauge;
+}
+
+.tableau__recherche,
+.tableau__ajout {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.tableau__ajout {
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.tableau__champ-court {
+  flex: 0 0 60px;
+}
+
+.tableau__section {
+  margin-bottom: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.tableau__titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  color: $sauge;
+  font-size: 8px;
+  font-weight: normal;
+}
+
+.tableau__favoris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+
+  &--modification {
+    flex-direction: column;
+  }
+}
+
+.tableau__favori {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  a {
+    margin-right: auto;
+  }
+}
+
+.tableau__serie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.tableau__progression {
+  color: $sauge;
+}

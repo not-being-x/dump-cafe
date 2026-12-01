@@ -1,0 +1,54 @@
+---
+import { PAYSAGE } from '../scene/composition.js';
+import { placer } from '../scene/placement.js';
+
+// La craie du tableau ouvert (V2, décision 0015) : un dialogue dans son propre calque, au-dessus des objets, pour que
+// le calque des objets entier devienne inerte pendant le zoom. Pixels d'un quart de pixel de la scène (--echelle-craie).
+const { largeurCraie, hauteurCraie } = PAYSAGE.craieDuTableau;
+---
+
+<div
+  id="craie-tableau"
+  class="craie place tableau__contenu"
+  style={`${placer((c) => c.craieDuTableau)} width: ${largeurCraie}px; height: ${hauteurCraie}px;`}
+  role="dialog"
+  tabindex="-1"
+  aria-modal="true"
+  aria-labelledby="titre-tableau"
+  hidden
+>
+  <header class="tableau__entete">
+    <h2 id="titre-tableau" class="visuellement-cache">Tableau noir</h2>
+    <p class="tableau__heure"><time data-heure></time></p>
+    <p class="tableau__date" data-date></p>
+    <button type="button" class="craie__bouton tableau__retour" data-fermer>retour</button>
+  </header>
+
+  <form class="tableau__recherche" action="https://duckduckgo.com/" method="get" target="_blank" role="search" {...{ rel: 'noopener noreferrer' }}>
+    <label class="visuellement-cache" for="recherche-tableau">Chercher sur DuckDuckGo</label>
+    <input id="recherche-tableau" class="craie__champ" type="search" name="q" placeholder="chercher…" autocomplete="off" required />
+    <button type="submit" class="craie__bouton">ok</button>
+  </form>
+
+  <section class="tableau__section" aria-labelledby="titre-favoris">
+    <h3 id="titre-favoris" class="tableau__titre">
+      favoris
+      <button type="button" class="craie__bouton tableau__modifier" data-modifier-favoris aria-pressed="false">modifier</button>
+    </h3>
+    <ul class="tableau__favoris" data-favoris></ul>
+    <form class="tableau__ajout" data-ajout-favori hidden>
+      <label class="visuellement-cache" for="favori-texte">Nom du favori</label>
+      <input id="favori-texte" class="craie__champ tableau__champ-court" name="texte" maxlength="20" placeholder="nom" required />
+      <label class="visuellement-cache" for="favori-adresse">Adresse du favori</label>
+      <input id="favori-adresse" class="craie__champ" name="adresse" type="url" maxlength="200" placeholder="https://…" required />
+      <button type="submit" class="craie__bouton">ajouter</button>
+      <button type="button" class="craie__bouton" data-favoris-par-defaut>par défaut</button>
+    </form>
+  </section>
+
+  <section class="tableau__section" aria-labelledby="titre-en-ce-moment" data-section-anilist>
+    <h3 id="titre-en-ce-moment" class="tableau__titre">en ce moment</h3>
+    <ul class="tableau__series" data-series aria-live="polite"></ul>
+  </section>
+</div>
+

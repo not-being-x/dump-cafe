@@ -25,5 +25,5 @@ Les sprites dessinés à la main remplacent les rectangles au fil des étapes, s
 - **Effets WebGL** (fait le 30/11/2026, décision 0010) : vitre vivante, vapeur du café, lampe qui vacille et respire, écran qui scintille. Reste : faire défiler les lignes de code de l'écran.
 - **Ambiance** (fait le 30/11/2026) : lampe de bureau, pénombre (décision 0006), ombres du plafond et de la table, ville et objets enrichis, laptop aux proportions naturelles. Phase visuelle close.
 - **Phase suivante voulue par Romain** : shaders et effets animés, dont la vapeur et la fumée au-dessus du café (avec l'étape 6, tasse fumante).
-- **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList).
+- **V2 — Page de démarrage** via le tableau noir : horloge, recherche, liens favoris, « currently watching » (API GraphQL publique d'AniList). **Faite le 01/12/2026** (décision 0015) : zoom à facteur multiple de 4 et craie, favoris dans le navigateur, AniList par `public/anilist.php` avec cache ; pseudo AniList à renseigner. Release 1.1.0.
 - **V3 — Daily PHP** (pas encore décidé) via le laptop : PHP en WebAssembly dans un Web Worker, défis à graine datée, série stockée dans le navigateur.

@@ -11,10 +11,12 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 | Question | Bloque |
 | --- | --- |
 | Pomodoro resté en marche pendant une longue absence (des heures, des jours) : il se rattrape et sonne au retour ; le remettre plutôt à l'arrêt au-delà d'un tour complet (2 h 10) ? | É5 (finition) |
+| Pseudo AniList de Romain (compte en cours de création) : à mettre dans `PSEUDO_ANILIST` (`public/anilist.php`) ; d'ici là, le tableau affiche « rien en cours » | V2 (widget) |
 | Daily PHP (V3) : on le fait ? | après V1 |
 
 ## Tranchées
 
+- [x] 01/12/2026 — V2, le tableau noir : zoom sur le tableau, craie lisible ; favoris par défaut de Romain (GitHub pour l'instant), modifiables par chaque visiteur dans son navigateur ; séries AniList **de Romain**, par le serveur avec cache ; recherche DuckDuckGo (décision [0015](decisions/0015-tableau-noir-page-de-demarrage.md)).
 - [x] 01/12/2026 — Hébergement : offre **Plus** d'alwaysdata prise, site en ligne sur https://var-dump.dev (1.0.0). `DEPLOY_PATH` = `/home/vardump/dump-cafe`, **hors de `www/`** (servi par le site par défaut `vardump.alwaysdata.net`, qui aurait exposé les données du compteur) ; racine du site `dump-cafe/current` ; PHP 8.5 (la version de la CI).
 - [x] 01/12/2026 — Safari : testé par Romain sur iPhone, rien à redire (pluie, lofi, WebGL, toucher) ; pas besoin de fichiers AAC.
 - [x] 01/12/2026 — `rel="me"` : pas de Mastodon ; lien vers le GitHub de Romain (`https://github.com/not-being-x`), en petit logo en haut à gauche de l'écran, hors de la scène (décision [0013](decisions/0013-lien-github-hors-de-la-scene.md)), après plusieurs essais dans la scène, et en `<link rel="me">`.

@@ -23,6 +23,7 @@ Niveaux d'enrichissement de la pluie, dans l'ordre : pluie simple → deux couch
 
 ### V2 — La page de démarrage
 Via le tableau noir : horloge, barre de recherche, liens favoris, widget "currently watching" alimenté par l'API GraphQL publique d'AniList.
+Tranché le 01/12/2026 (décision 0015) : un clic zoome sur le tableau, écrit à la craie ; recherche DuckDuckGo ; favoris de Romain modifiables par chaque visiteur ; les séries en cours de Romain, lues par le serveur.
 
 ### V3 — Daily PHP (optionnel, pas encore décidé)
 Un défi PHP court par jour (format Wordle), ouvert depuis le laptop :

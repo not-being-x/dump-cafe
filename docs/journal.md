@@ -2,6 +2,25 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — V2 : le tableau noir, page de démarrage
+
+**Fait**
+
+- Choix de Romain : zoom sur le tableau, favoris par défaut (GitHub) modifiables par chacun, ses séries AniList par le serveur, DuckDuckGo. Décision [0015](decisions/0015-tableau-noir-page-de-demarrage.md).
+- Zoom : `cadrageDuTableau()` (facteur multiple de 4, tableau et cadre centrés, décalages entiers), pris en compte par `cadrerLaScene()` (`data-tableau-ouvert`, événement `tableau-ouvert-ou-ferme`) ; craie à `--echelle-craie` (surface fixe de 304 × 192) ; transition courte par paliers, instantanée en mouvement réduit ; traits décoratifs du tableau effacés quand il s'ouvre.
+- `Tableau.astro` et `src/scripts/objets/tableau.js` : dialogue modal, reste de la scène et lien GitHub `inert`, focus sur la recherche puis retour au tableau ; Échap, clic à côté, « retour » ; heure et date (mises à jour toutes les 15 s) ; recherche DuckDuckGo dans un nouvel onglet ; favoris (ajouter, monter, descendre, retirer, par défaut) ; « en ce moment » (titre, épisode, lien AniList).
+- `src/scene/tableau.js` (pur, testé) : `normaliserFavori` (http(s) seulement, refus de `javascript:` et `data:`), `ajouterFavori`, `retirerFavori`, `deplacerFavori`, `lireFavoris`, `formaterLHeure`, `formaterLaDate`, `ligneDeProgression`.
+- `public/anilist.php` : GraphQL `MediaListCollection` (pseudo en variable), 5 s au plus, 10 séries, champs filtrés, cache de 10 min en 0600 dans `donnees/`, dernier cache servi si AniList tombe ; `public/_commun.php` partagé avec `cafes.php`, refusé par `.htaccess` ; route `/anilist` ; test de fumée étendu.
+- Revues suivies :
+  - `gardien-de-la-scene` : plus de transition CSS du zoom (un facteur intermédiaire n'est pas entier) ; à la demande de Romain, le zoom reste progressif mais par paliers entiers (`etapesDuZoom`, testée : facteurs et décalages entiers, montée sans répétition, centre qui glisse vers le milieu), la craie apparaissant au dernier palier ; la craie dans son propre calque (`TableauCraie.astro`, `calque--tableau`), le calque des objets entier et le lien GitHub rendus `inert` puis remis dans leur état ; le clic qui suit une fermeture au doigt est avalé (il tombait sur l'horloge ou la radio) ; au doigt, le focus va au tableau et non au champ (pas de clavier virtuel) ; Échap n'efface plus le tableau quand une recherche est en cours ; `aria-haspopup` et `aria-controls` ; l'heure reste en Silkscreen 8 px ; barre de défilement fine en craie ; 5 séries au plus ; surface de craie testée dans les deux compositions.
+  - `auditeur-securite` : le cache AniList ne fait plus attendre les visiteurs pendant une panne (un seul rafraîchit, sans attente, au plus une tentative par minute, le dernier cache sinon) ; pas de redirection suivie, réponse bornée à 256 Ko ; écriture du cache vérifiée ; `.htaccess` ne refuse que `^_.*\.php$` ; `rel="noopener noreferrer"` sur le formulaire ; test de fumée avec `mktemp` et `--max-time`.
+- Vérifié : tests, `validate`, build ; `php -S` (pseudo vide : `{"enCours":[]}` ; pseudo public d'essai, le temps du test : séries renvoyées, second appel servi par le cache en 1 ms ; POST 405) ; Chrome : zoom centré, craie, focus, radio inerte, favoris ajoutés, réordonnés, gardés, `javascript:` refusé, Échap rend le focus.
+
+**Reste**
+
+- Romain : créer son compte AniList et donner son pseudo (`PSEUDO_ANILIST`) ; compléter ses favoris par défaut s'il le souhaite.
+- Release 1.1.0.
+
 ## 01/12/2026 — Étape 9 : en ligne sur var-dump.dev (1.0.0)
 
 **Fait**

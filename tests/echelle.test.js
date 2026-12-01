@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { calculerCadrage, calculerEchelle, choisirComposition } from '../src/scripts/scene/echelle.js';
+import { COMPOSITIONS } from '../src/scene/composition.js';
+import { PIXELS_DE_CRAIE_PAR_PIXEL, cadrageDuTableau, calculerCadrage, calculerEchelle, choisirComposition, etapesDuZoom } from '../src/scripts/scene/echelle.js';
 
 describe('calculerEchelle', () => {
   it('prend le plus grand facteur entier qui tient dans la fenêtre', () => {
@@ -63,5 +64,63 @@ describe('choisirComposition', () => {
   it('suit le sens de l’écran à facteur égal', () => {
     expect(nom(180, 180)).toBe('paysage');
     expect(nom(180, 200)).toBe('portrait');
+  });
+});
+
+describe('cadrageDuTableau', () => {
+  const ecrans = [[1866, 892, 'paysage'], [1920, 1080, 'paysage'], [1366, 768, 'paysage'], [390, 844, 'portrait'], [844, 390, 'paysage']];
+
+  it.each(ecrans)('sur %i × %i (%s), zoome à un facteur multiple de 4, craie entière, tableau centré', (largeur, hauteur, nom) => {
+    const composition = COMPOSITIONS[nom];
+    const tableau = composition.objets.find((o) => o.id === 'tableau');
+    const { echelle, echelleCraie, decalageX, decalageY } = cadrageDuTableau(largeur, hauteur, composition);
+    expect(echelle % PIXELS_DE_CRAIE_PAR_PIXEL).toBe(0);
+    expect(Number.isInteger(echelleCraie)).toBe(true);
+    expect([decalageX, decalageY].every(Number.isInteger)).toBe(true);
+    const gauche = decalageX + tableau.x * echelle;
+    const droite = largeur - (gauche + tableau.largeur * echelle);
+    expect(Math.abs(gauche - droite)).toBeLessThanOrEqual(1);
+    if (echelle > PIXELS_DE_CRAIE_PAR_PIXEL) expect((tableau.largeur + 4) * echelle).toBeLessThanOrEqual(largeur);
+  });
+
+  it('remplit l’écran : facteur 16 en 1920 × 1080, 12 en 1866 × 892, 4 sur un téléphone tenu droit', () => {
+    expect(cadrageDuTableau(1920, 1080, COMPOSITIONS.paysage).echelle).toBe(16);
+    expect(cadrageDuTableau(1866, 892, COMPOSITIONS.paysage).echelle).toBe(12);
+    expect(cadrageDuTableau(390, 844, COMPOSITIONS.portrait).echelle).toBe(4);
+  });
+});
+
+describe('etapesDuZoom', () => {
+  const composition = COMPOSITIONS.paysage;
+  const tableau = composition.objets.find((o) => o.id === 'tableau');
+  const centre = { x: tableau.x + tableau.largeur / 2, y: tableau.y + tableau.hauteur / 2 };
+  const scene = calculerCadrage(1920, 1080);
+  const zoom = cadrageDuTableau(1920, 1080, composition);
+
+  it('passe par des facteurs et des décalages entiers, en montant sans se répéter, et finit exactement sur le zoom', () => {
+    const etapes = etapesDuZoom(scene, zoom, centre);
+    expect(etapes.at(-1)).toBe(zoom);
+    expect(etapes.length).toBeGreaterThan(2);
+    let precedente = scene.echelle;
+    for (const etape of etapes) {
+      expect([etape.echelle, etape.decalageX, etape.decalageY, etape.echelleInterface].every(Number.isInteger)).toBe(true);
+      expect(etape.echelle).toBeGreaterThan(precedente);
+      precedente = etape.echelle;
+    }
+  });
+
+  it('fait glisser le centre du tableau vers le centre de l’écran', () => {
+    const etapes = etapesDuZoom(scene, zoom, centre);
+    const distanceAuCentre = (c) => Math.abs(c.decalageX + centre.x * c.echelle - 960);
+    const distances = [scene, ...etapes].map(distanceAuCentre);
+    for (let i = 1; i < distances.length; i += 1) expect(distances[i]).toBeLessThanOrEqual(distances[i - 1] + 1);
+  });
+
+  it('revient aussi par paliers, et saute directement quand les facteurs sont voisins', () => {
+    const retour = etapesDuZoom(zoom, scene, centre);
+    expect(retour.at(-1)).toBe(scene);
+    expect(retour.every((e, i) => i === 0 || e.echelle < retour[i - 1].echelle)).toBe(true);
+    const voisin = { ...scene, echelle: scene.echelle + 1 };
+    expect(etapesDuZoom(scene, voisin, centre)).toEqual([voisin]);
   });
 });

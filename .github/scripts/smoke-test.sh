@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage : BASE_URL=… [COFFEE_PATH=/coffee] [CAFES_PATH=/cafes] [EXPECTED_VERSION=…] smoke-test.sh
+# Usage : BASE_URL=… [COFFEE_PATH=/coffee] [CAFES_PATH=/cafes] [ANILIST_PATH=/anilist] [EXPECTED_VERSION=…] smoke-test.sh
 # Vérifie que la scène est servie, que /coffee est une théière, que le compteur de cafés répond (sans en servir)
 # et, si demandé, la version en ligne.
 set -euo pipefail
@@ -7,6 +7,7 @@ set -euo pipefail
 : "${BASE_URL:?BASE_URL manquant}"
 COFFEE_PATH="${COFFEE_PATH:-/coffee}"
 CAFES_PATH="${CAFES_PATH:-/cafes}"
+ANILIST_PATH="${ANILIST_PATH:-/anilist}"
 
 page=$(curl -fsS "$BASE_URL/")
 if ! grep -q 'calque--pluie' <<<"$page"; then
@@ -31,10 +32,22 @@ if [ "$code_hors_du_site" != "403" ]; then
   exit 1
 fi
 
+# AniList : une liste (vide tant que le pseudo n'est pas réglé) ; 503 toléré si AniList ne répond pas et sans cache.
+reponse_anilist=$(mktemp)
+code_anilist=$(curl -s --max-time 15 -o "$reponse_anilist" -w '%{http_code}' "$BASE_URL$ANILIST_PATH")
+if [ "$code_anilist" = "200" ] && ! grep -q '"enCours":\[' "$reponse_anilist"; then
+  echo "::error::$ANILIST_PATH ne renvoie pas la liste des séries en cours"
+  exit 1
+fi
+if [ "$code_anilist" != "200" ] && [ "$code_anilist" != "503" ]; then
+  echo "::error::$ANILIST_PATH répond $code_anilist"
+  exit 1
+fi
+
 version=$(curl -fsS "$BASE_URL/version.txt" | tr -d '[:space:]')
 if [ -n "${EXPECTED_VERSION:-}" ] && [ "$version" != "$EXPECTED_VERSION" ]; then
   echo "::error::Le site est en version '$version', attendu $EXPECTED_VERSION"
   exit 1
 fi
 
-echo "✓ Scène servie, $COFFEE_PATH en 418, $CAFES_PATH répond, version ${version:-inconnue}"
+echo "✓ Scène servie, $COFFEE_PATH en 418, $CAFES_PATH et $ANILIST_PATH répondent, version ${version:-inconnue}"

@@ -13,6 +13,7 @@
 :root {
   --echelle: 1;
   --echelle-interface: 1;
+  --echelle-craie: 1;
   --decalage-x: 0px;
   --decalage-y: 0px;
 }
@@ -59,6 +60,7 @@ body {
   height: var(--hauteur-scene-paysage);
   transform: translate(var(--decalage-x), var(--decalage-y)) scale(var(--echelle));
   transform-origin: 0 0;
+  // Pas de transition : un facteur intermédiaire ne serait pas entier (pixels inégaux, craie floue, décision 0003).
   image-rendering: pixelated;
   background: $mur;
 }
@@ -112,7 +114,8 @@ body {
 .calque--vitre,
 .calque--vapeur,
 .calque--lueurs,
-.calque--decor {
+.calque--decor,
+.calque--tableau {
   pointer-events: none;
 }
 

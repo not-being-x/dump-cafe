@@ -41,7 +41,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : tableau.js (favoris, heure, progression), composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -49,12 +49,12 @@ src/scene/effets/            logique pure des effets : gouttes.js, ville.js, lum
 src/scripts/scene/           mise à l'échelle et choix de la composition (echelle.js), démarrage et relance (demarrer-la-scene.js), boucle d'animation
 src/scripts/webgl/           programme.js (WebGL 1 sans bibliothèque)
 src/scripts/effets/          effets.js (boucle commune, repli), vitre.js, lueurs.js, vapeur.js
-src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js, tasse.js), appui-long.js, commandes.js, travaux.js
+src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js, tableau.js, tasse.js), appui-long.js, commandes.js, travaux.js
 src/scripts/audio/           graphes Web Audio (contexte.js partagé, pluie.js, musique.js, clochette.js)
 src/scripts/preferences.js   localStorage protégé (try/catch)
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
 src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
-public/                      coffee.php, cafes.php (compteur), .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
+public/                      coffee.php, cafes.php (compteur), anilist.php, _commun.php (jamais servi), .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
 tests/                       Vitest (logique pure)
 ```
 
@@ -83,6 +83,8 @@ tests/                       Vitest (logique pure)
 
 - **Étape 8 (mobile) faite** : deux compositions des mêmes sprites (`composer()`, `src/scene/composition.js`) : paysage 320 × 180 et portrait 180 × 320 (fenêtre en haut, étagère à gauche, tableau à droite au-dessus de la lampe, table en bas) ; `choisirComposition()` prend le plus grand facteur entier, `cadrerLaScene()` pose `[data-composition]` et émet `composition-changee` ; décor et ville rendus par composition, objets et interface fine une seule fois placés par `placer()` ; canvas et effets relancés à la rotation sans couper la musique ni le minuteur ; au toucher, tap immédiat et appui long pour les commandes (radio : volume, morceau suivant, crédits ; horloge : remise à zéro), bulle des objets en travaux au tap (décision 0014).
 
+- **V2 (tableau noir) faite** : un clic zoome sur le tableau (`cadrageDuTableau`, facteur multiple de 4, craie à `--echelle-craie`, `data-tableau-ouvert`, reste de la scène `inert`, dialogue modal, Échap) ; heure et date, recherche DuckDuckGo (nouvel onglet), favoris (`src/scene/tableau.js`, `localStorage` protégé, http(s) seulement), séries AniList de Romain par `public/anilist.php` (cache 10 min, pseudo `PSEUDO_ANILIST` à renseigner), code PHP commun dans `public/_commun.php` (décision 0015).
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
@@ -95,7 +97,7 @@ tests/                       Vitest (logique pure)
 8. Mobile portrait (**fait**) → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0 (**faite** le 01/12/2026 : https://var-dump.dev)
 
-Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V3 Daily PHP (pas décidée).
+Après : V2 (tableau noir) **faite** → 1.1.0 ; sprites définitifs ; V3 Daily PHP (pas décidée).
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 

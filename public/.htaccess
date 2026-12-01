@@ -3,6 +3,12 @@ Options -Indexes
 RewriteEngine On
 RewriteRule ^coffee/?$ coffee.php [L]
 RewriteRule ^cafes/?$ cafes.php [L]
+RewriteRule ^anilist/?$ anilist.php [L]
+
+# Les fichiers communs (« _commun.php ») ne s'appellent jamais directement : ils sont inclus.
+<FilesMatch "^_.*\.php$">
+  Require all denied
+</FilesMatch>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

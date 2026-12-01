@@ -142,8 +142,8 @@ jobs:
         run: |
           php -S 127.0.0.1:8080 -t dist > "$RUNNER_TEMP/server.log" 2>&1 &
           for _ in $(seq 1 20); do curl -so /dev/null "$BASE_URL" && break; sleep 1; done
-          # php -S ignore le .htaccess : /coffee et /cafes n'existent qu'en ligne, on teste les fichiers PHP directement
-          COFFEE_PATH=/coffee.php CAFES_PATH=/cafes.php bash .github/scripts/smoke-test.sh \
+          # php -S ignore le .htaccess : /coffee, /cafes et /anilist n'existent qu'en ligne, on teste les fichiers PHP directement
+          COFFEE_PATH=/coffee.php CAFES_PATH=/cafes.php ANILIST_PATH=/anilist.php bash .github/scripts/smoke-test.sh \
             || { cat "$RUNNER_TEMP/server.log"; exit 1; }
 
   release:

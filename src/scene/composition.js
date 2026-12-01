@@ -94,11 +94,12 @@ const SPRITES = {
       // La lampe est en bas à gauche du tableau : l'ombre part en diagonale, le coin haut-droit est le plus sombre.
       { x: 0, y: 0, ...TAILLE_DU_TABLEAU, couleur: 'mousse' },
       ...ombreEnDiagonale({ ...TAILLE_DU_TABLEAU, xEnHaut: 40, xEnBas: 74, largeurDuPalier: 6, couleur: 'ardoise' }),
-      { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge' },
-      { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge' },
-      { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge' },
+      // Traits de craie décoratifs, effacés quand le tableau s'ouvre (la vraie craie prend leur place).
+      { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
+      { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
+      { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
     ],
-    etat: 'travaux',
+    etat: 'actif',
   },
   laptop: {
     libelle: 'Ordinateur portable',
@@ -269,6 +270,14 @@ export function composer(parametres) {
     // l'horloge (elles le couvrent le temps d'un réglage, sans chevaucher les crédits de la radio).
     commandesDeLaRadio: { x: radio.x, y: radio.y - 8, largeurMaximaleInterface: 2 * (largeur - 2 - radio.x) },
     commandesDeLHorloge: { ...minuteur, largeurMaximaleInterface: 2 * (largeur - 2 - minuteur.x) },
+    // Surface d'écriture du tableau ouvert (V2) : l'intérieur du tableau, 2 px de marge, en pixels de craie
+    // (un quart de pixel de la scène) : 304 × 192 pour le tableau de 80 × 52.
+    craieDuTableau: {
+      x: cadreDuTableau.x + 2,
+      y: cadreDuTableau.y + 2,
+      largeurCraie: (cadreDuTableau.largeur - 4) * 4,
+      hauteurCraie: (cadreDuTableau.hauteur - 4) * 4,
+    },
     ardoise,
     // Zone d'écriture (intérieur de l'ardoise) : deux lignes de craie en interface fine.
     craie: { x: ardoise.x + 1, y: ardoise.y + 1, largeurInterface: 2 * (LARGEUR_DE_L_ARDOISE - 2), hauteurInterface: 2 * (HAUTEUR_DE_L_ARDOISE - 3) },

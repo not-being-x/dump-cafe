@@ -130,3 +130,8 @@
     display: none;
   }
 }
+
+// Tableau ouvert (V2) : ses traits de craie décoratifs s'effacent, la vraie craie prend leur place.
+[data-tableau-ouvert='true'] .tableau__griffonnage {
+  display: none;
+}
