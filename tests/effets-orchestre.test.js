@@ -4,7 +4,7 @@ import { demarrerLesEffets } from '../src/scripts/effets/effets.js';
 // Faux navigateur minimal : une préférence de mouvement et des images qu'on avance à la main.
 function simulerLeNavigateur({ mouvementReduit = false } = {}) {
   let prochaineImage = null;
-  vi.stubGlobal('window', { matchMedia: () => ({ matches: mouvementReduit, addEventListener: () => {} }) });
+  vi.stubGlobal('window', { matchMedia: () => ({ matches: mouvementReduit, addEventListener: () => {}, removeEventListener: () => {} }) });
   vi.stubGlobal('document', { hidden: false, addEventListener: () => {}, removeEventListener: () => {} });
   vi.stubGlobal('requestAnimationFrame', (rappel) => { prochaineImage = rappel; return 1; });
   vi.stubGlobal('cancelAnimationFrame', () => { prochaineImage = null; });
@@ -92,6 +92,29 @@ describe('demarrerLesEffets en cours de route', () => {
     ecouteurs.webglcontextlost();
     navigateur.image(16);
     expect(repli).toHaveBeenCalledOnce();
+    expect(image).toHaveBeenCalledOnce();
+  });
+});
+
+describe('demarrerLesEffets, arrêt et relance', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  it('transmet les options (la composition) à chaque effet', () => {
+    simulerLeNavigateur();
+    const creer = vi.fn(() => ({ image: () => {} }));
+    demarrerLesEffets([{ nom: 'vapeur', creer, repli: vi.fn() }], { composition: { nom: 'portrait' } });
+    expect(creer.mock.calls[0][0].composition.nom).toBe('portrait');
+  });
+
+  it('arrête la boucle et chaque effet', () => {
+    const navigateur = simulerLeNavigateur();
+    const arreterLaVapeur = vi.fn();
+    const image = vi.fn();
+    const arreter = demarrerLesEffets([{ nom: 'vapeur', creer: () => ({ image, arreter: arreterLaVapeur }), repli: vi.fn() }]);
+    navigateur.image(0);
+    arreter();
+    navigateur.image(16);
+    expect(arreterLaVapeur).toHaveBeenCalledOnce();
     expect(image).toHaveBeenCalledOnce();
   });
 });

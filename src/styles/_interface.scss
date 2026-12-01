@@ -195,3 +195,60 @@
 .ardoise__titre {
   color: $sauge;
 }
+
+// Commandes secondaires (appui long, étape 8) : de vrais boutons en interface fine, au-dessus des autres indications.
+.commandes {
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+
+  // Au doigt, des boutons plus espacés, et une zone touchable plus haute que le texte (::before).
+  @media (pointer: coarse) {
+    gap: 6px;
+  }
+  pointer-events: auto;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.commandes__bouton {
+  position: relative;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  background: $encre;
+  color: $creme;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  font-kerning: none;
+  line-height: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 0;
+  }
+
+  // Sans souris, le contour du :hover resterait collé après un tap.
+  @media (hover: hover) {
+    &:hover {
+      outline: 1px solid $ambre;
+      outline-offset: 0;
+    }
+  }
+
+  @media (pointer: coarse) {
+    padding: 0 6px;
+
+    &::before {
+      position: absolute;
+      inset: -7px -3px;
+      content: '';
+    }
+  }
+}

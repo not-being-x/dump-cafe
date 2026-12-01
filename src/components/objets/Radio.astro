@@ -1,10 +1,11 @@
 ---
+import Commandes from '../Commandes.astro';
 import Objet from './Objet.astro';
-import { CREDITS_DE_LA_RADIO, INDICATEUR_DE_VOLUME, NOTES_DE_LA_RADIO, OBJETS } from '../../scene/disposition.js';
+import { OBJETS } from '../../scene/disposition.js';
+import { placer } from '../../scene/placement.js';
 import { NIVEAU_PAR_DEFAUT, barresDeVolume } from '../../scene/radio.js';
 
 const radio = OBJETS.find((objet) => objet.id === 'radio');
-const enCoordonneesDeLaScene = ({ x, y }) => `left: ${x}px; top: ${y}px;`;
 const barres = barresDeVolume(NIVEAU_PAR_DEFAUT);
 const hauteurDesBarres = Math.max(...barres.map((barre) => barre.hauteur));
 // Note de musique de 5 × 7 pixels d'interface : hampe, tête, crochet.
@@ -18,11 +19,22 @@ const NOTE = [
 <Objet objet={radio} aidesDescriptives="station-radio aide-radio" raccourcis="N" />
 <span id="aide-radio" class="visuellement-cache">
   Clic : changer de station (pluie, lofi, pluie et lofi, éteinte). Double-clic ou touche N : morceau suivant. Molette ou flèches
-  haut et bas : volume.
+  haut et bas : volume. Appui long ou touche Menu : volume, morceau suivant et crédits.
 </span>
 <span class="visuellement-cache" aria-live="polite" data-annonce-radio></span>
+<Commandes
+  objet="radio"
+  libelle="Réglages de la radio"
+  positionDans={(c) => c.commandesDeLaRadio}
+  actions={[
+    { nom: 'moins-fort', texte: '-', libelle: 'Moins fort' },
+    { nom: 'plus-fort', texte: '+', libelle: 'Plus fort' },
+    { nom: 'suivant', texte: 'suivant', libelle: 'Morceau suivant' },
+    { nom: 'credits', texte: 'crédits', libelle: 'Crédits', interrupteur: true },
+  ]}
+/>
 
-<div class="interface-fine radio__volume" style={enCoordonneesDeLaScene(INDICATEUR_DE_VOLUME)} data-visible="false" aria-hidden="true">
+<div class="interface-fine place radio__volume" style={placer((c) => c.indicateurDeVolume)} data-visible="false" aria-hidden="true">
   {
     barres.map((barre) => (
       <span
@@ -33,7 +45,7 @@ const NOTE = [
   }
 </div>
 
-<div class="interface-fine radio__notes" style={enCoordonneesDeLaScene(NOTES_DE_LA_RADIO)} aria-hidden="true">
+<div class="interface-fine place radio__notes" style={placer((c) => c.notesDeLaRadio)} aria-hidden="true">
   {
     ['creme', 'ambre', 'creme'].map((couleur, rang) => (
       <svg class={`radio__note radio__note--${rang + 1}`} width="5" height="7" viewBox="0 0 5 7" shape-rendering="crispEdges">
@@ -44,8 +56,8 @@ const NOTE = [
 </div>
 
 <div
-  class="interface-fine radio__credits"
-  style={`left: ${CREDITS_DE_LA_RADIO.x}px; top: ${CREDITS_DE_LA_RADIO.y}px;`}
+  class="interface-fine place radio__credits"
+  style={placer((c) => c.creditsDeLaRadio)}
   data-visible="false"
   data-station="eteinte"
 >

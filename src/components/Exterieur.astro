@@ -2,8 +2,15 @@
 import Rectangles from './Rectangles.astro';
 import { genererExterieur, rectanglesDansLOrdre } from '../scene/exterieur.js';
 
-// Généré au build : aucun JS envoyé au navigateur.
-const rectangles = rectanglesDansLOrdre(genererExterieur());
+// Généré au build pour la vitre de la composition : aucun JS envoyé au navigateur. Même graine, même ville.
+const { composition } = Astro.props;
+const rectangles = rectanglesDansLOrdre(genererExterieur(undefined, composition.fenetre));
 ---
 
-<Rectangles rectangles={rectangles} nom="exterieur" />
+<Rectangles
+  rectangles={rectangles}
+  largeur={composition.taille.largeur}
+  hauteur={composition.taille.hauteur}
+  class={`pour-${composition.nom}`}
+  nom={`exterieur-${composition.nom}`}
+/>

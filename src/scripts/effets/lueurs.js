@@ -1,7 +1,6 @@
-import { DALLE_DU_LAPTOP_DANS_LA_SCENE, FENETRE, HAUTEUR_SCENE, LAMPE, LARGEUR_SCENE, Y_DU_PLATEAU } from '../../scene/disposition.js';
 import { respirationDuHalo, scintillementDeLEcran, vacillementDeLaLampe } from '../../scene/effets/lumiere-vivante.js';
 import { PALETTE } from '../../scene/palette.js';
-import { compilerProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
+import { compilerProgramme, libererProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
 
 // Lueurs douces par-dessus le halo tramé (décision 0010) : canvas opaque en mix-blend-mode screen, le noir ne change rien.
 // La lampe (aura et faisceau vers la table) vacille et respire, l'écran scintille, l'éclair pose un voile froid.
@@ -46,18 +45,19 @@ void main() {
 }
 `;
 
-export function creerEffetDesLueurs(canvas, { mouvementReduit }) {
+export function creerEffetDesLueurs(canvas, { mouvementReduit, composition }) {
+  const { fenetre, lampe, taille, yDuPlateau } = composition;
   const gl = creerContexteGL(canvas);
   const programme = compilerProgramme(gl, FRAGMENTS);
   let reduit = mouvementReduit;
-  const dalle = DALLE_DU_LAPTOP_DANS_LA_SCENE;
+  const dalle = composition.dalleDuLaptop;
 
   regler(gl, programme, {
-    uTaille: [LARGEUR_SCENE, HAUTEUR_SCENE],
-    uAmpoule: [LAMPE.x + 0.5, LAMPE.ampouleY],
-    uPlateau: Y_DU_PLATEAU,
+    uTaille: [taille.largeur, taille.hauteur],
+    uAmpoule: [lampe.x + 0.5, lampe.ampouleY],
+    uPlateau: yDuPlateau,
     uDalle: [dalle.x, dalle.y, dalle.largeur, dalle.hauteur],
-    uFenetre: [FENETRE.x, FENETRE.y, FENETRE.largeur, FENETRE.hauteur],
+    uFenetre: [fenetre.x, fenetre.y, fenetre.largeur, fenetre.hauteur],
     uAmbre: enVec3(PALETTE.ambre),
     uVieuxRose: enVec3(PALETTE['vieux-rose']),
     uBleuAcier: enVec3(PALETTE['bleu-acier']),
@@ -75,6 +75,7 @@ export function creerEffetDesLueurs(canvas, { mouvementReduit }) {
       });
       dessinerPleinCadre(gl);
     },
+    arreter: () => libererProgramme(gl, programme),
     changerDeMouvement(nouveau) {
       reduit = nouveau;
     },

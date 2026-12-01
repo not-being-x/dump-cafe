@@ -11,8 +11,8 @@ Commence par lire `VISION.md`, `.claude/rules/scene.md`, `.claude/rules/animatio
 Vérifie, dans cet ordre :
 
 1. **La scène est le site** : nouvelle page, section HTML, menu ou bouton flottant ajouté hors d'un objet du décor (seule exception admise : le lien GitHub en haut à gauche de l'écran, décision 0013).
-2. **Repère** : positions et tailles en pixels de la scène (320 × 180) ; pas de `%`, `vw`, `rem` ni de pixels écran pour placer un élément de la scène ; pas de `scale` non entier ; `image-rendering: pixelated` présent sur ce qui est agrandi.
-3. **Objets** : un composant + un module par objet ; survol visible ; `<button>` ou équivalent clavier avec `aria-label` ; objet inactif en « fermé pour travaux » ; aucun objet qui modifie le DOM d'un autre.
+2. **Repère** : positions et tailles en pixels de la scène, dans les deux compositions (paysage 320 × 180 et portrait 180 × 320, décision 0014 ; élément placé par `placer()`) ; pas de `%`, `vw`, `rem` ni de pixels écran pour placer un élément de la scène ; pas de `scale` non entier ; `image-rendering: pixelated` présent sur ce qui est agrandi.
+3. **Objets** : un composant + un module par objet ; survol visible ; utilisable au toucher (tap, appui long, rien qui ne dépende que du survol) ; `<button>` ou équivalent clavier avec `aria-label` ; objet inactif en « fermé pour travaux » ; aucun objet qui modifie le DOM d'un autre.
 4. **Animations** : `requestAnimationFrame` avec pas de temps ; arrêt sur `visibilitychange` ; `prefers-reduced-motion` respecté ; canvas en 320 × 180 ; pas de `setInterval` pour animer.
 5. **Audio** : `AudioContext` créé ou repris seulement après un geste ; musique chargée à la demande ; chaque fichier audio présent dans `docs/credits.md`.
 6. **Dépendances** : tout ajout dans `dependencies` du `package.json` ; framework côté navigateur interdit sans ADR.

@@ -6,7 +6,9 @@ import { demarrerBoucle } from '../scene/boucle.js';
 // Chaque effet se crée à part : s'il échoue (pas de WebGL, shader refusé), seul lui retombe sur son repli.
 // Il y retombe aussi en cours de route : erreur pendant une image, ou contexte WebGL perdu (veille du GPU, mobile).
 // fabriques : [{ nom, creer(options) → { gl?, image({ temps, delta, eclair }) → { eclair? }, changerDeMouvement? }, reussite?(), repli() }]
-export function demarrerLesEffets(fabriques) {
+// options (facultatif) : transmises à chaque fabrique, avec le tirage et la préférence de mouvement (la composition).
+// Renvoie arreter() : la boucle, les écouteurs et chaque effet s'arrêtent ; les effets peuvent alors être relancés.
+export function demarrerLesEffets(fabriques, options = {}) {
   const tirage = creerTirage(Date.now());
   const preferenceDeMouvement = window.matchMedia('(prefers-reduced-motion: reduce)');
   let temps = 0;
@@ -26,10 +28,10 @@ export function demarrerLesEffets(fabriques) {
 
   for (const fabrique of fabriques) {
     try {
-      const effet = fabrique.creer({ tirage, mouvementReduit: preferenceDeMouvement.matches });
-      const enCours = { fabrique, effet };
+      const effet = fabrique.creer({ ...options, tirage, mouvementReduit: preferenceDeMouvement.matches });
+      const enCours = { fabrique, effet, quandLeContexteEstPerdu: () => abandonner(enCours, 'contexte WebGL perdu') };
       effets.push(enCours);
-      effet.gl?.canvas?.addEventListener?.('webglcontextlost', () => abandonner(enCours, 'contexte WebGL perdu'));
+      effet.gl?.canvas?.addEventListener?.('webglcontextlost', enCours.quandLeContexteEstPerdu);
       fabrique.reussite?.();
     } catch (erreur) {
       signaler(fabrique.nom, erreur);
@@ -60,5 +62,10 @@ export function demarrerLesEffets(fabriques) {
   return function arreter() {
     arreterLaBoucle();
     preferenceDeMouvement.removeEventListener('change', suivreLaPreference);
+    for (const { effet, quandLeContexteEstPerdu } of effets) {
+      effet.gl?.canvas?.removeEventListener?.('webglcontextlost', quandLeContexteEstPerdu);
+      effet.arreter?.();
+    }
+    effets = [];
   };
 }

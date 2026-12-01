@@ -2,6 +2,22 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Étape 8 : le café sur téléphone
+
+**Fait**
+
+- Choix de Romain : composition portrait 180 × 320 sur téléphone tenu droit, scène de bureau à l'horizontale, appui long pour les commandes secondaires. Décision [0014](decisions/0014-composition-portrait.md).
+- 8a : `composer()` (`src/scene/composition.js`) construit une composition depuis quelques ancrages (fenêtre, plateau, étagère, tableau, objets sur la table) ; la composition paysage est **identique** à avant (décor, objets, lumière, prolongement comparés valeur par valeur avec la version publiée) ; `disposition.js` garde ses noms (paysage) ; lumière, pluie, gouttes et effets reçoivent la composition. Corrigé au passage : montant et traverse de la fenêtre, interface fine de la radio, taille de la scène, tous déduits au lieu d'être tapés.
+- 8b : décor et ville rendus par composition (`.pour-paysage`, `.pour-portrait`) ; objets, bulles, interface fine, aiguilles et ardoise placés par `placer()` (variables CSS par composition) ; `choisirComposition()` (plus grand facteur entier, sinon le sens de l'écran) ; `demarrerLaScene()` relance canvas, lumière, pluie et effets à la rotation (les effets ont maintenant un vrai arrêt : écouteurs retirés). En portrait, le tableau passe à droite au-dessus de la lampe (ombre dans le bon sens) et le minuteur à droite de l'horloge.
+- 8c : `brancherAppuiLong()` (500 ms, 8 px de tolérance, touche Menu ou Maj + F10), `brancherCommandes()` et `Commandes.astro` ; radio : tap immédiat, commandes volume −/+, morceau suivant, crédits (attribution accessible sans survol) ; horloge : tap immédiat, commande « remettre à zéro » ; bulle « fermé pour travaux » au tap ; `@media (hover: none)`, `touch-action: manipulation`, pas de menu sur l'appui long.
+- Revue `gardien-de-la-scene` suivie : l'appui long n'avale plus un vrai clic quand le clic final manque (Android, souris relâchée dehors) ; les commandes restent ouvertes tant qu'on les utilise au clavier ou au lecteur d'écran ; cibles tactiles agrandies au doigt (`pointer: coarse`) ; le zoom à deux doigts ne change plus l'échelle ni la composition ; programmes, textures et tampons WebGL libérés à la relance ; `aria-expanded` sur l'objet, `aria-pressed` sur « crédits », libellé « Remettre à zéro le minuteur » ; plus de 320 × 180 dans les styles ; positions de l'interface fine vérifiées entières.
+- Vérifié : tests sur les deux compositions, `validate` ; Chrome (cadre de 390 × 844) : portrait au facteur 2, effets WebGL actifs ; rotation en direct vers 844 × 390 et retour, minuteur et état gardés ; tap, appui long, commandes, crédits, fermeture, bulle du tableau (événements de toucher simulés).
+
+**Reste**
+
+- Romain : essayer sur un vrai téléphone (Safari iOS en particulier : WebGL, audio, appui long).
+- Release 0.6.0.
+
 ## 01/12/2026 — Étape 7 : petits bonus
 
 **Fait**

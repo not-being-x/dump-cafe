@@ -2,6 +2,7 @@
 import Objet from './Objet.astro';
 import Rectangles from '../Rectangles.astro';
 import { ARDOISE_DU_COMPTOIR, CRAIE_DE_L_ARDOISE, OBJETS } from '../../scene/disposition.js';
+import { placer } from '../../scene/placement.js';
 
 const tasse = OBJETS.find((objet) => objet.id === 'tasse');
 if (!tasse) throw new Error('la tasse manque dans OBJETS');
@@ -17,14 +18,14 @@ const ardoise = ARDOISE_DU_COMPTOIR;
   rectangles={ardoise.formes}
   largeur={ardoise.largeur}
   hauteur={ardoise.hauteur}
-  class="ardoise"
+  class="ardoise place"
   nom="ardoise"
-  style={`left: ${ardoise.x}px; top: ${ardoise.y}px;`}
+  style={placer((c) => c.ardoise)}
 />
 <p
-  class="interface-fine ardoise__craie"
+  class="interface-fine place ardoise__craie"
   id="compteur-tasse"
-  style={`left: ${CRAIE_DE_L_ARDOISE.x}px; top: ${CRAIE_DE_L_ARDOISE.y}px; width: ${CRAIE_DE_L_ARDOISE.largeurInterface}px; height: ${CRAIE_DE_L_ARDOISE.hauteurInterface}px;`}
+  style={`${placer((c) => c.craie)} width: ${CRAIE_DE_L_ARDOISE.largeurInterface}px; height: ${CRAIE_DE_L_ARDOISE.hauteurInterface}px;`}
 >
   <span class="ardoise__titre">cafés</span>
   <span class="ardoise__total" data-total>-</span>

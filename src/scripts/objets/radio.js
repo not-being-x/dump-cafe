@@ -10,6 +10,8 @@ import {
   paliersDeMolette,
 } from '../../scene/radio.js';
 import { libererLeContexte, obtenirContexteAudio, retenirLeContexte } from '../audio/contexte.js';
+import { brancherAppuiLong } from './appui-long.js';
+import { brancherCommandes } from './commandes.js';
 import { creerLecteurDeMusique } from '../audio/musique.js';
 import { CONSTANTE_DE_RAMPE_EN_SECONDES, creerSonDePluie } from '../audio/pluie.js';
 import { ecrirePreference, lirePreference } from '../preferences.js';
@@ -36,6 +38,7 @@ export function brancherRadio(bouton) {
   const artiste = credits.querySelector('[data-morceau-artiste]');
   const lienDeLaLicence = credits.querySelector('[data-morceau-licence]');
   const annonce = calque.querySelector('[data-annonce-radio]');
+  const commandes = calque.querySelector('[data-commandes="radio"]');
 
   let etat = etatInitialDeLaRadio(lirePreference(CLE_DU_VOLUME, undefined));
   let contexte = null;
@@ -48,6 +51,8 @@ export function brancherRadio(bouton) {
   let changementRecent = 0;
   let masquagePrevu = 0;
   let clicEnAttente = 0;
+  // Au toucher, pas de survol : les crédits s'affichent à la demande (commande « crédits »).
+  let creditsDemandes = false;
   // Chaque application du son a son numéro : une pause programmée par une application dépassée est ignorée.
   let generationDuSon = 0;
 
@@ -84,7 +89,7 @@ export function brancherRadio(bouton) {
     const creditsActifs = credits.matches(':hover, :focus-within');
     const montrer = estSurvolee || creditsActifs || bouton.matches(':focus-visible');
     indicateur.dataset.visible = String(montrer || Boolean(reglageRecent));
-    credits.dataset.visible = String(estAllumee(etat) && (montrer || Boolean(changementRecent)));
+    credits.dataset.visible = String(estAllumee(etat) && (montrer || creditsDemandes || Boolean(changementRecent)));
   };
 
   const montrerUnInstant = (duree, quandFini) => {
@@ -197,7 +202,25 @@ export function brancherRadio(bouton) {
     annoncer(`${musique.morceau().titre}, par ${musique.morceau().artiste}`);
   };
 
+  const appuiLong = brancherAppuiLong(bouton, () => reglages.ouvrir());
+  const reglages = brancherCommandes(commandes, bouton, {
+    'moins-fort': () => changer(changerLeVolumeDe(etat, -1)),
+    'plus-fort': () => changer(changerLeVolumeDe(etat, 1)),
+    suivant: morceauSuivant,
+    credits: () => {
+      creditsDemandes = !creditsDemandes;
+      commandes.querySelector('[data-action="credits"]')?.setAttribute('aria-pressed', String(creditsDemandes));
+      if (!estAllumee(etat) && creditsDemandes) annoncer('La radio est éteinte : pas de crédits à afficher.');
+      afficherLInterface();
+    },
+  });
+
   bouton.addEventListener('click', (evenement) => {
+    // Au toucher, pas de double-clic à attendre (le morceau suivant est dans les commandes) : la station change tout de suite.
+    if (appuiLong.agitSansAttendre()) {
+      changer(changerDeStation(etat));
+      return;
+    }
     // Le deuxième clic d'un double-clic (detail 2) annule la station en attente : c'est un « morceau suivant ».
     if (evenement.detail >= 2) {
       window.clearTimeout(clicEnAttente);

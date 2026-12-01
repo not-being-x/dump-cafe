@@ -1,10 +1,9 @@
-import { FENETRE, HAUTEUR_SCENE, LARGEUR_SCENE } from '../../scene/disposition.js';
 import { REGLAGES_DES_GOUTTES, allongementDeLaGoutte, avancerVitre, creerVitre, reglagesDesGouttes } from '../../scene/effets/gouttes.js';
 import { avancerVille, creerVilleVivante, eclairEnCours, lampadaireAllume } from '../../scene/effets/ville.js';
 import { genererExterieur, rectanglesDansLOrdre } from '../../scene/exterieur.js';
 import { couleur, PALETTE } from '../../scene/palette.js';
 import { creerLaPluie } from '../scene/pluie.js';
-import { compilerProgramme, creerContexteGL, creerTexture, dessinerPleinCadre, enVec3, mettreAJourLaTexture, regler } from '../webgl/programme.js';
+import { compilerProgramme, libererProgramme, creerContexteGL, creerTexture, dessinerPleinCadre, enVec3, mettreAJourLaTexture, regler } from '../webgl/programme.js';
 
 const MAXIMUM_DE_GOUTTES = 32;
 
@@ -84,9 +83,9 @@ void main() {
 `;
 
 // Canvas 2D hors écran à la taille de la scène ; sans contexte 2D, l'effet échoue et la scène garde son repli.
-function canvasHorsEcran() {
+function canvasHorsEcran({ largeur, hauteur }) {
   const canvas = document.createElement('canvas');
-  Object.assign(canvas, { width: LARGEUR_SCENE, height: HAUTEUR_SCENE });
+  Object.assign(canvas, { width: largeur, height: hauteur });
   const contexte = canvas.getContext('2d');
   if (!contexte) throw new Error('canvas 2D indisponible');
   return { canvas, contexte };
@@ -95,8 +94,8 @@ function canvasHorsEcran() {
 const dansLeRectangle = (point, r) => point.x >= r.x && point.x < r.x + r.largeur && point.y >= r.y && point.y < r.y + r.hauteur;
 
 // Ville statique dessinée une fois ; les fenêtres vivantes et le lampadaire sont repeints par-dessus à chaque image.
-function preparerLaVille(exterieur) {
-  const { canvas: fond, contexte } = canvasHorsEcran();
+function preparerLaVille(exterieur, taille) {
+  const { canvas: fond, contexte } = canvasHorsEcran(taille);
   for (const r of rectanglesDansLOrdre(exterieur)) {
     contexte.fillStyle = couleur(r.couleur);
     contexte.fillRect(r.x, r.y, r.largeur, r.hauteur);
@@ -107,7 +106,7 @@ function preparerLaVille(exterieur) {
   const teteDuLampadaire = exterieur.rue.find((r) => r.couleur === 'ambre');
 
   // Masque du ciel (blanc) : seul ce qui reste visible du ciel s'éclaire franchement pendant un éclair.
-  const { canvas: ciel, contexte: contexteDuCiel } = canvasHorsEcran();
+  const { canvas: ciel, contexte: contexteDuCiel } = canvasHorsEcran(taille);
   contexteDuCiel.fillStyle = couleur('creme');
   for (const r of exterieur.ciel) contexteDuCiel.fillRect(r.x, r.y, r.largeur, r.hauteur);
   contexteDuCiel.fillStyle = couleur('encre');
@@ -115,25 +114,27 @@ function preparerLaVille(exterieur) {
   return { fond, fenetres, teteDuLampadaire, ciel };
 }
 
-export function creerEffetDeLaVitre(canvas, { tirage, mouvementReduit }) {
+export function creerEffetDeLaVitre(canvas, { tirage, mouvementReduit, composition }) {
+  const { fenetre: vitreDeLaScene, taille } = composition;
   const gl = creerContexteGL(canvas);
   const programme = compilerProgramme(gl, FRAGMENTS);
   const texture = creerTexture(gl, 0);
-  const ville = preparerLaVille(genererExterieur());
-  mettreAJourLaTexture(gl, creerTexture(gl, 1), ville.ciel, 1);
-  const { canvas: peinture, contexte } = canvasHorsEcran();
+  const ville = preparerLaVille(genererExterieur(undefined, vitreDeLaScene), taille);
+  const textureDuCiel = creerTexture(gl, 1);
+  mettreAJourLaTexture(gl, textureDuCiel, ville.ciel, 1);
+  const { canvas: peinture, contexte } = canvasHorsEcran(taille);
 
   let reglagesDesGouttesEnCours = reglagesDesGouttes(mouvementReduit, REGLAGES_DES_GOUTTES);
-  const vitre = creerVitre(tirage, { reglages: reglagesDesGouttesEnCours });
+  const vitre = creerVitre(tirage, { vitre: vitreDeLaScene, reglages: reglagesDesGouttesEnCours });
   let vie = creerVilleVivante(ville.fenetres.length, ville.fenetres.map(() => true), tirage, { mouvementReduit });
-  const pluie = creerLaPluie(tirage, mouvementReduit);
+  const pluie = creerLaPluie(tirage, mouvementReduit, vitreDeLaScene);
   const gouttesEnUniforme = new Float32Array(MAXIMUM_DE_GOUTTES * 4);
 
   regler(gl, programme, {
     uVille: { entier: 0 },
     uCiel: { entier: 1 },
-    uTaille: [LARGEUR_SCENE, HAUTEUR_SCENE],
-    uVitre: [FENETRE.x, FENETRE.y, FENETRE.largeur, FENETRE.hauteur],
+    uTaille: [taille.largeur, taille.hauteur],
+    uVitre: [vitreDeLaScene.x, vitreDeLaScene.y, vitreDeLaScene.largeur, vitreDeLaScene.hauteur],
     uReflet: enVec3(PALETTE.creme),
     uBuee: enVec3(PALETTE['bleu-acier']),
     uEclairDuCiel: enVec3(PALETTE.menthe),
@@ -159,7 +160,7 @@ export function creerEffetDeLaVitre(canvas, { tirage, mouvementReduit }) {
     image({ temps, delta }) {
       avancerVille(vie, temps, tirage);
       pluie.avancer(delta);
-      avancerVitre(vitre, delta, { tirage, reglages: reglagesDesGouttesEnCours });
+      avancerVitre(vitre, delta, { tirage, vitre: vitreDeLaScene, reglages: reglagesDesGouttesEnCours });
       peindreLaVille(temps);
       mettreAJourLaTexture(gl, texture, peinture);
 
@@ -176,6 +177,7 @@ export function creerEffetDeLaVitre(canvas, { tirage, mouvementReduit }) {
       dessinerPleinCadre(gl);
       return { eclair };
     },
+    arreter: () => libererProgramme(gl, programme, [texture, textureDuCiel]),
     changerDeMouvement(reduit, temps) {
       reglagesDesGouttesEnCours = reglagesDesGouttes(reduit, REGLAGES_DES_GOUTTES);
       pluie.changerDeMouvement(reduit);

@@ -17,7 +17,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ## Principes (importants)
 
 - **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée. Seule exception : le petit lien GitHub en haut à gauche de l'écran (décision 0013).
-- **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
+- **Repère de la composition** : paysage 320 × 180 (bureau) ou portrait 180 × 320 (téléphone tenu droit, décision 0014) ; tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
 - Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches), ou vitre WebGL à leur place → décor fixe → lueurs WebGL → objets interactifs → vapeur WebGL.
 - Lumière et ombre **par tramage** de la palette, jamais par transparence : zones pleines et frange en damier loin des bords (lumière de la lampe), lignes horizontales près des bords (plafond, bas de la table).
 - **Pénombre** (décision 0006) : mur `ardoise`, lumière en faisceau `vieux-rose` puis `prune` fondu en damier autour de la lampe ; la lampe et la fenêtre sont les seules sources claires, le reste est dans l'ombre avec un bord chaud côté lampe.
@@ -41,15 +41,15 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
 src/scene/effets/            logique pure des effets : gouttes.js, ville.js, lumiere-vivante.js, vapeur.js (café servi)
-src/scripts/scene/           mise à l'échelle, boucle d'animation
+src/scripts/scene/           mise à l'échelle et choix de la composition (echelle.js), démarrage et relance (demarrer-la-scene.js), boucle d'animation
 src/scripts/webgl/           programme.js (WebGL 1 sans bibliothèque)
 src/scripts/effets/          effets.js (boucle commune, repli), vitre.js, lueurs.js, vapeur.js
-src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js, tasse.js)
+src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js, tasse.js), appui-long.js, commandes.js, travaux.js
 src/scripts/audio/           graphes Web Audio (contexte.js partagé, pluie.js, musique.js, clochette.js)
 src/scripts/preferences.js   localStorage protégé (try/catch)
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
@@ -81,6 +81,8 @@ tests/                       Vitest (logique pure)
 
 - **Étape 7 (petits bonus) faite** : petit logo GitHub (Octicons, MIT) en haut à gauche de l'écran, hors de la scène (`src/components/LienGithub.astro`, `LIEN_GITHUB` dans `src/scene/liens.js`, décision 0013), lien `rel="me"` et `<link rel="me">` ; tasse active : un clic sert un café (`src/scripts/objets/tasse.js`), total commun gardé par `public/cafes.php` (route `/cafes`, fichier plat `DEPLOY_PATH/donnees/cafes.json` hors des versions, `flock`, un café par 20 s, refus hors du site, HMAC salé sans IP en clair, décision 0011), affiché en permanence sur l'**ardoise du comptoir** posée entre le laptop et la tasse (`ARDOISE_DU_COMPTOIR`, craie en interface fine, `totalPourLArdoise`) ; événement `cafe-servi` qui ravive la vapeur (`densiteDeLaVapeur`).
 
+- **Étape 8 (mobile) faite** : deux compositions des mêmes sprites (`composer()`, `src/scene/composition.js`) : paysage 320 × 180 et portrait 180 × 320 (fenêtre en haut, étagère à gauche, tableau à droite au-dessus de la lampe, table en bas) ; `choisirComposition()` prend le plus grand facteur entier, `cadrerLaScene()` pose `[data-composition]` et émet `composition-changee` ; décor et ville rendus par composition, objets et interface fine une seule fois placés par `placer()` ; canvas et effets relancés à la rotation sans couper la musique ni le minuteur ; au toucher, tap immédiat et appui long pour les commandes (radio : volume, morceau suivant, crédits ; horloge : remise à zéro), bulle des objets en travaux au tap (décision 0014).
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
@@ -90,7 +92,7 @@ tests/                       Vitest (logique pure)
 5. Horloge Pomodoro (**faite**) → 0.4.0
 6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (**faits** : lien GitHub, cafés servis sur l'ardoise) → 0.5.0
-8. Mobile portrait → 0.6.0
+8. Mobile portrait (**fait**) → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0
 
 Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V3 Daily PHP (pas décidée).

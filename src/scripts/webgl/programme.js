@@ -40,6 +40,16 @@ function compilerShader(gl, type, source) {
   return shader;
 }
 
+const tampons = new WeakMap();
+
+// Rend au GPU un programme, son tampon et ses textures : un effet arrêté (rotation du téléphone) ne laisse rien derrière lui.
+export function libererProgramme(gl, programme, textures = []) {
+  for (const texture of textures) gl.deleteTexture(texture);
+  const tampon = tampons.get(programme);
+  if (tampon) gl.deleteBuffer(tampon);
+  gl.deleteProgram(programme);
+}
+
 export function compilerProgramme(gl, sourceDesFragments) {
   const programme = gl.createProgram();
   const shaders = [compilerShader(gl, gl.VERTEX_SHADER, SOMMETS_PLEIN_CADRE), compilerShader(gl, gl.FRAGMENT_SHADER, PRECISION + sourceDesFragments)];
@@ -53,6 +63,7 @@ export function compilerProgramme(gl, sourceDesFragments) {
   gl.useProgram(programme);
 
   const tampon = gl.createBuffer();
+  tampons.set(programme, tampon);
   gl.bindBuffer(gl.ARRAY_BUFFER, tampon);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const position = gl.getAttribLocation(programme, 'aPosition');

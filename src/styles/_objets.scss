@@ -105,3 +105,28 @@
   pointer-events: none;
 }
 
+
+// Au toucher (étape 8) : pas de zoom au double tap, pas de menu ni de sélection sur un appui long, pas de surlignage.
+.objet {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Bulle « fermé pour travaux » montrée un instant après un tap (travaux.js).
+.objet[data-bulle-visible='true'] .objet__bulle {
+  display: block;
+}
+
+// Sans survol, le contour et la bulle du :hover resteraient collés après un tap.
+@media (hover: none) {
+  .objet:hover:not(:focus-visible) {
+    outline: none;
+    animation: none;
+  }
+
+  .objet:hover:not([data-bulle-visible='true']) .objet__bulle {
+    display: none;
+  }
+}

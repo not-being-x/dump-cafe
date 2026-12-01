@@ -5,29 +5,39 @@ import Objet from './objets/Objet.astro';
 import Horloge from './objets/Horloge.astro';
 import Radio from './objets/Radio.astro';
 import Tasse from './objets/Tasse.astro';
-import { OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
+import { PAYSAGE } from '../scene/composition.js';
+import { COMPOSITIONS, OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
+import { variablesParComposition } from '../scene/placement.js';
 
-// Repère de la scène : 320 × 180. Chaque calque y place ses éléments en pixels de la scène.
+// Deux compositions (décision 0014) : bureau (paysage, 320 × 180) et téléphone tenu droit (portrait, 180 × 320).
+// Le décor et la ville sont rendus une fois par composition ; les objets, une seule fois, placés par variables CSS.
+// cadrerLaScene() choisit la composition ([data-composition] sur <html>) ; les canvas prennent sa taille.
 // Un objet actif a son propre composant (objet, interface fine, comportement) ; les autres passent par Objet.
 const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge, tasse: Tasse };
-const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
-const prolongement = `background: ${degradeDuProlongement()};`;
+const compositions = Object.values(COMPOSITIONS);
+const variablesDeLaScene = [
+  variablesParComposition('largeur-scene', (c) => `${c.taille.largeur}px`),
+  variablesParComposition('hauteur-scene', (c) => `${c.taille.hauteur}px`),
+  variablesParComposition('decoupe-vitre', (c) => insetDeLaVitre(c)),
+].join(' ');
+const prolongement = variablesParComposition('prolongement', (c) => degradeDuProlongement(c.bandesDuProlongement));
+const { largeur, hauteur } = PAYSAGE.taille;
 ---
 
 <div class="prolongement" style={prolongement} aria-hidden="true"></div>
-<main class="scene" aria-label="Un café de nuit, la pluie tombe derrière la fenêtre">
-  <canvas class="calque calque--lumiere" width="320" height="180" aria-hidden="true"></canvas>
-  <div class="calque calque--exterieur" style={decoupeDeLaVitre}>
-    <Exterieur />
+<main class="scene" style={variablesDeLaScene} aria-label="Un café de nuit, la pluie tombe derrière la fenêtre">
+  <canvas class="calque calque--lumiere" width={largeur} height={hauteur} aria-hidden="true"></canvas>
+  <div class="calque calque--exterieur calque--dans-la-vitre">
+    {compositions.map((composition) => <Exterieur composition={composition} />)}
   </div>
-  <canvas class="calque calque--pluie" width="320" height="180" style={decoupeDeLaVitre} aria-hidden="true"></canvas>
+  <canvas class="calque calque--pluie calque--dans-la-vitre" width={largeur} height={hauteur} aria-hidden="true"></canvas>
   <!-- Vitre vivante en WebGL (décision 0010) : cachée tant qu'elle n'a pas remplacé la ville et la pluie de repli. -->
-  <canvas class="calque calque--vitre" width="320" height="180" style={decoupeDeLaVitre} aria-hidden="true" hidden></canvas>
+  <canvas class="calque calque--vitre calque--dans-la-vitre" width={largeur} height={hauteur} aria-hidden="true" hidden></canvas>
   <div class="calque calque--decor">
-    <Decor />
+    {compositions.map((composition) => <Decor composition={composition} />)}
   </div>
   <!-- Lueurs vivantes (lampe, écran, éclair) en WebGL, fondues en screen par-dessus le décor : sans WebGL, le halo tramé suffit. -->
-  <canvas class="calque calque--lueurs" width="320" height="180" aria-hidden="true" hidden></canvas>
+  <canvas class="calque calque--lueurs" width={largeur} height={hauteur} aria-hidden="true" hidden></canvas>
   <div class="calque calque--objets">
     {
       OBJETS.map((objet) => {
@@ -37,76 +47,11 @@ const prolongement = `background: ${degradeDuProlongement()};`;
     }
   </div>
   <!-- Vapeur du café en WebGL : au-dessus des objets, sans repli (sans WebGL, le café ne fume pas). -->
-  <canvas class="calque calque--vapeur" width="320" height="180" aria-hidden="true" hidden></canvas>
+  <canvas class="calque calque--vapeur" width={largeur} height={hauteur} aria-hidden="true" hidden></canvas>
 </main>
 
 <script>
-  import { cadrerLaScene } from '../scripts/scene/echelle.js';
-  import { dessinerLaLumiere } from '../scripts/scene/lumiere.js';
-  import { animerLaPluie } from '../scripts/scene/pluie.js';
-  import { demarrerLesEffets } from '../scripts/effets/effets.js';
-  import { creerEffetDesLueurs } from '../scripts/effets/lueurs.js';
-  import { creerEffetDeLaVapeur } from '../scripts/effets/vapeur.js';
-  import { creerEffetDeLaVitre } from '../scripts/effets/vitre.js';
+  import { demarrerLaScene } from '../scripts/scene/demarrer-la-scene.js';
 
-  cadrerLaScene();
-  const canvasDeLaLumiere = document.querySelector('.calque--lumiere');
-  if (canvasDeLaLumiere instanceof HTMLCanvasElement) dessinerLaLumiere(canvasDeLaLumiere);
-
-  const canvasDeLaPluie = document.querySelector('.calque--pluie');
-  const canvasDeLaVitre = document.querySelector('.calque--vitre');
-  const exterieurSvg = document.querySelector('.calque--exterieur');
-  const canvasDeLaVapeur = document.querySelector('.calque--vapeur');
-  const canvasDesLueurs = document.querySelector('.calque--lueurs');
-
-  demarrerLesEffets([
-    {
-      nom: 'vitre',
-      creer: (options) => {
-        if (!(canvasDeLaVitre instanceof HTMLCanvasElement)) throw new Error('canvas de la vitre absent');
-        return creerEffetDeLaVitre(canvasDeLaVitre, options);
-      },
-      // La vitre reprend la ville et la pluie dans sa texture : les calques de repli se cachent.
-      reussite: () => {
-        if (canvasDeLaVitre instanceof HTMLCanvasElement) canvasDeLaVitre.hidden = false;
-        if (canvasDeLaPluie instanceof HTMLCanvasElement) canvasDeLaPluie.hidden = true;
-        if (exterieurSvg instanceof HTMLElement) exterieurSvg.hidden = true;
-      },
-      // Aussi appelé si la vitre s'arrête en cours de route : la ville SVG et la pluie 2D reviennent.
-      repli: () => {
-        if (canvasDeLaVitre instanceof HTMLCanvasElement) canvasDeLaVitre.hidden = true;
-        if (exterieurSvg instanceof HTMLElement) exterieurSvg.hidden = false;
-        if (canvasDeLaPluie instanceof HTMLCanvasElement) {
-          canvasDeLaPluie.hidden = false;
-          animerLaPluie(canvasDeLaPluie);
-        }
-      },
-    },
-    {
-      nom: 'lueurs',
-      creer: (options) => {
-        if (!(canvasDesLueurs instanceof HTMLCanvasElement)) throw new Error('canvas des lueurs absent');
-        return creerEffetDesLueurs(canvasDesLueurs, options);
-      },
-      reussite: () => {
-        if (canvasDesLueurs instanceof HTMLCanvasElement) canvasDesLueurs.hidden = false;
-      },
-      repli: () => {
-        if (canvasDesLueurs instanceof HTMLCanvasElement) canvasDesLueurs.hidden = true;
-      },
-    },
-    {
-      nom: 'vapeur',
-      creer: (options) => {
-        if (!(canvasDeLaVapeur instanceof HTMLCanvasElement)) throw new Error('canvas de la vapeur absent');
-        return creerEffetDeLaVapeur(canvasDeLaVapeur, options);
-      },
-      reussite: () => {
-        if (canvasDeLaVapeur instanceof HTMLCanvasElement) canvasDeLaVapeur.hidden = false;
-      },
-      repli: () => {
-        if (canvasDeLaVapeur instanceof HTMLCanvasElement) canvasDeLaVapeur.hidden = true;
-      },
-    },
-  ]);
+  demarrerLaScene();
 </script>

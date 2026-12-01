@@ -1,21 +1,28 @@
 ---
 import Rectangles from '../Rectangles.astro';
 import { rectangleDeLaBulle } from '../../scene/disposition.js';
+import { objetDans, placer } from '../../scene/placement.js';
 
 // interrupteur : l'objet s'allume et s'éteint (aria-pressed) ; aidesDescriptives : id d'un texte d'aide (aria-describedby) ;
 // raccourcis : touches propres à l'objet (aria-keyshortcuts).
 const { objet, interrupteur = false, aidesDescriptives, raccourcis } = Astro.props;
 const estEnTravaux = objet.etat === 'travaux';
-const position = `left: ${objet.x}px; top: ${objet.y}px; width: ${objet.largeur}px; height: ${objet.hauteur}px;`;
+// Même sprite dans chaque composition : seule la position change (variables CSS, classe .place).
+const position = `${placer((composition) => objetDans(composition, objet.id))} width: ${objet.largeur}px; height: ${objet.hauteur}px;`;
 
-// La bulle est positionnée par rapport au bouton : on retire le coin de l'objet.
-const bulle = rectangleDeLaBulle(objet);
-const positionDeLaBulle = `left: ${bulle.x - objet.x}px; top: ${bulle.y - objet.y}px; width: ${bulle.largeur}px; height: ${bulle.hauteur}px;`;
+// La bulle est positionnée par rapport au bouton : on retire le coin de l'objet. Elle passe à droite près du bord.
+const bulleDans = (composition) => {
+  const objetIci = objetDans(composition, objet.id);
+  const bulle = rectangleDeLaBulle(objetIci, composition);
+  return { x: bulle.x - objetIci.x, y: bulle.y - objetIci.y };
+};
+const premiereBulle = rectangleDeLaBulle(objet);
+const positionDeLaBulle = `${placer(bulleDans)} width: ${premiereBulle.largeur}px; height: ${premiereBulle.hauteur}px;`;
 ---
 
 <button
   type="button"
-  class="objet"
+  class="objet place"
   data-objet={objet.id}
   data-etat={objet.etat}
   aria-disabled={estEnTravaux ? 'true' : undefined}
@@ -28,7 +35,7 @@ const positionDeLaBulle = `left: ${bulle.x - objet.x}px; top: ${bulle.y - objet.
   <Rectangles rectangles={objet.formes} largeur={objet.largeur} hauteur={objet.hauteur} class="objet__forme" nom={objet.id} />
   {
     estEnTravaux && (
-      <span class="objet__bulle" style={positionDeLaBulle} aria-hidden="true">
+      <span class="objet__bulle place" style={positionDeLaBulle} aria-hidden="true">
         fermé pour travaux
       </span>
     )

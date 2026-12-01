@@ -1,0 +1,24 @@
+---
+import { placer } from '../scene/placement.js';
+
+// Commandes secondaires d'un objet (étape 8) : de vrais boutons en interface fine, ouverts par un appui long ou par
+// la touche Menu, fermés par Échap, un geste ailleurs ou 6 s sans geste. positionDans(composition) → { x, y }.
+// actions : [{ nom, texte, libelle, interrupteur? }] ; le comportement de chaque action est branché par le module de l'objet.
+const { objet, libelle, actions, positionDans } = Astro.props;
+---
+
+<div class="interface-fine place commandes" data-commandes={objet} style={placer(positionDans)} role="group" aria-label={libelle} hidden>
+  {
+    actions.map(({ nom, texte, libelle: libelleDeLAction, interrupteur = false }) => (
+      <button
+        type="button"
+        class="commandes__bouton"
+        data-action={nom}
+        aria-label={libelleDeLAction}
+        aria-pressed={interrupteur ? 'false' : undefined}
+      >
+        {texte}
+      </button>
+    ))
+  }
+</div>

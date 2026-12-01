@@ -116,6 +116,13 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Tester le mobile (étape 8)
+
+1. Chrome DevTools, barre d'appareils (Ctrl/Cmd + Maj + M), iPhone 14 : composition portrait (`document.documentElement.dataset.composition`), facteur 2, interface fine nette. Tourner l'appareil : la scène de bureau ; la musique et le minuteur continuent.
+2. Au toucher : un tap sur la radio change de station tout de suite ; un appui long ouvre « - + suivant crédits » ; « crédits » montre les crédits ; un tap ailleurs ou Échap ferme. Un tap sur l'horloge démarre ou met en pause ; un appui long propose « remettre à zéro ». Un tap sur le tableau ou le laptop montre « fermé pour travaux ».
+3. Au clavier : touche Menu (ou Maj + F10) sur la radio ou l'horloge ouvre les mêmes commandes, le focus va au premier bouton puis revient à l'objet.
+4. Sur bureau : rien n'a changé (comparer avec une capture de la version précédente).
+
 ### Tester les petits bonus (étape 7)
 
 1. `npm run dev` suffit : il lance aussi `php -S` sur `public/` (port 8090), vers lequel Astro relaie les requêtes `.php` (`scripts/dev.mjs`, `astro.config.mjs`). Sans PHP installé, la tasse sert le café sans total (« - » sur l'ardoise). Pour la version construite : `npm run build`, puis `php -S 127.0.0.1:8080 -t dist`.

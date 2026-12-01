@@ -1,7 +1,15 @@
 ---
 import Rectangles from './Rectangles.astro';
-import { DECOR } from '../scene/disposition.js';
 import { decorDeLaLumiere } from '../scene/lumiere.js';
+
+// Rendu au build pour une composition ; la scène en contient un par composition et n'affiche que l'active.
+const { composition } = Astro.props;
 ---
 
-<Rectangles rectangles={[...DECOR, ...decorDeLaLumiere()]} nom="decor" />
+<Rectangles
+  rectangles={[...composition.decor, ...decorDeLaLumiere(composition)]}
+  largeur={composition.taille.largeur}
+  hauteur={composition.taille.hauteur}
+  class={`pour-${composition.nom}`}
+  nom={`decor-${composition.nom}`}
+/>

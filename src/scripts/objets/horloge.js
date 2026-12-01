@@ -10,6 +10,8 @@ import {
   tempsRestantEnMs,
 } from '../../scene/pomodoro.js';
 import { creerClochette } from '../audio/clochette.js';
+import { brancherAppuiLong } from './appui-long.js';
+import { brancherCommandes } from './commandes.js';
 import { ecrirePreference, lirePreference } from '../preferences.js';
 
 const CLE_DU_MINUTEUR = 'horloge:minuteur';
@@ -104,9 +106,25 @@ export function brancherHorloge(bouton) {
     changer(remettreAZero(), 'Minuteur remis à zéro');
   };
 
+  const commandes = calque.querySelector('[data-commandes="horloge"]');
+  const reglages = brancherCommandes(commandes, bouton, {
+    zero: () => {
+      // Un vrai clic : le navigateur accorde l'audio ici (un appui long au doigt n'est pas un geste pour lui).
+      clochette.preparer();
+      remettreLeMinuteurAZero();
+      reglages.fermer();
+    },
+  });
+  const appuiLong = brancherAppuiLong(bouton, () => reglages.ouvrir());
+
   bouton.addEventListener('click', (evenement) => {
     // Le geste du visiteur : le contexte audio et la clochette se préparent ici, pour sonner plus tard.
     clochette.preparer();
+    // Au toucher, pas de double-clic à attendre (la remise à zéro est dans les commandes) : on agit tout de suite.
+    if (appuiLong.agitSansAttendre()) {
+      basculerLeMinuteur();
+      return;
+    }
     if (evenement.detail >= 2) {
       window.clearTimeout(clicEnAttente);
       clicEnAttente = 0;

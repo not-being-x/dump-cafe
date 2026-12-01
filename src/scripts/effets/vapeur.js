@@ -1,11 +1,10 @@
-import { HAUTEUR_SCENE, LARGEUR_SCENE, VAPEUR } from '../../scene/disposition.js';
 import { EVENEMENT_CAFE_SERVI } from '../../scene/cafes.js';
 import { densiteDeLaVapeur } from '../../scene/effets/vapeur.js';
 import { PALETTE } from '../../scene/palette.js';
-import { compilerProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
+import { compilerProgramme, libererProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
 
 // Vapeur du café : un panache en bruit (fbm) qui monte, ondule, s'élargit et se dissipe ; crème, réchauffé
-// d'ambre côté lampe (à droite). Alpha prémultiplié, uniquement dans la zone VAPEUR.
+// d'ambre côté lampe (à droite). Alpha prémultiplié, uniquement dans la zone de la vapeur de la composition.
 const FRAGMENTS = `
 uniform vec2 uTaille;
 uniform vec4 uZone;
@@ -59,7 +58,8 @@ void main() {
 // Mouvement réduit : la vapeur ralentit et s'éclaircit (décision 0010), et un café servi ne la ravive pas.
 const VITESSE_REDUITE = 0.3;
 
-export function creerEffetDeLaVapeur(canvas, { mouvementReduit }) {
+export function creerEffetDeLaVapeur(canvas, { mouvementReduit, composition }) {
+  const { taille, vapeur } = composition;
   const gl = creerContexteGL(canvas, { transparent: true });
   const programme = compilerProgramme(gl, FRAGMENTS);
   let reduit = mouvementReduit;
@@ -69,13 +69,14 @@ export function creerEffetDeLaVapeur(canvas, { mouvementReduit }) {
   const suivreLeMouvement = (nouveau) => {
     reduit = nouveau;
   };
-  document.addEventListener(EVENEMENT_CAFE_SERVI, () => {
+  const raviver = () => {
     tempsDuDernierCafe = tempsCourant;
-  });
+  };
+  document.addEventListener(EVENEMENT_CAFE_SERVI, raviver);
 
   regler(gl, programme, {
-    uTaille: [LARGEUR_SCENE, HAUTEUR_SCENE],
-    uZone: [VAPEUR.x, VAPEUR.y, VAPEUR.largeur, VAPEUR.hauteur],
+    uTaille: [taille.largeur, taille.hauteur],
+    uZone: [vapeur.x, vapeur.y, vapeur.largeur, vapeur.hauteur],
     uCreme: enVec3(PALETTE.creme),
     uAmbre: enVec3(PALETTE.ambre),
   });
@@ -91,5 +92,9 @@ export function creerEffetDeLaVapeur(canvas, { mouvementReduit }) {
       dessinerPleinCadre(gl);
     },
     changerDeMouvement: suivreLeMouvement,
+    arreter() {
+      document.removeEventListener(EVENEMENT_CAFE_SERVI, raviver);
+      libererProgramme(gl, programme);
+    },
   };
 }
