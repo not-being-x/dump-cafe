@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [0.6.0] - 2026-12-01
+
+### Nouveautés
+
+- **mobile** : composer le café en portrait et le commander au toucher (8e0924a)
+
 ## [0.5.0] - 2026-12-01
 
 ### Nouveautés
