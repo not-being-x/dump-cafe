@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.0.0] - 2026-12-01
+
+### Maintenance
+
+- **deploy** : sécuriser le premier déploiement et les secrets de production (bce0a11)
+
 ## [0.6.0] - 2026-12-01
 
 ### Nouveautés
