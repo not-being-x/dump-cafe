@@ -1,5 +1,4 @@
-// Préférences du visiteur dans localStorage : jamais rien d'important, et aucune erreur ne remonte
-// (navigation privée, stockage plein ou désactivé, JSON abîmé) : on retombe sur la valeur par défaut.
+// Aucune erreur ne remonte (navigation privée, stockage plein, JSON abîmé) : on retombe sur la valeur par défaut.
 export const PREFIXE_DES_PREFERENCES = 'dump-cafe:';
 
 function stockageDisponible() {

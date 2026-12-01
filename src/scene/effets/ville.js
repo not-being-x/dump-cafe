@@ -1,9 +1,5 @@
-// Ville vivante : quelques fenêtres changent d'état de temps en temps, le lampadaire grésille parfois,
-// et un éclair rare traverse le ciel. Tout est piloté par le temps écoulé (en secondes) et un tirage.
-
 export const REGLAGES_DE_LA_VILLE = {
   intervalleEntreFenetres: [4, 12],
-  // Au plus deux fenêtres changent à la fois : la ville vit sans clignoter.
   fenetresParChangement: [1, 2],
   intervalleEntreGresillements: [15, 40],
   dureeDUnGresillement: [0.6, 1.4],
@@ -18,7 +14,7 @@ export function creerVilleVivante(nombreDeFenetres, allumeesAuDepart, tirage, { 
     allumees: Array.from({ length: nombreDeFenetres }, (_, rang) => allumeesAuDepart[rang] ?? false),
     prochainChangement: maintenant + entre(tirage, reglages.intervalleEntreFenetres),
     gresillement: { debut: maintenant + entre(tirage, reglages.intervalleEntreGresillements), duree: entre(tirage, reglages.dureeDUnGresillement) },
-    // En mouvement réduit : ni éclair ni grésillement (flashs).
+    // Ni éclair ni grésillement en mouvement réduit : ce sont des flashs.
     prochainEclair: mouvementReduit ? Infinity : prochainEclair(tirage, maintenant, reglages),
     debutDeLEclair: -Infinity,
     mouvementReduit,
@@ -29,7 +25,7 @@ export function prochainEclair(tirage, maintenant, reglages = REGLAGES_DE_LA_VIL
   return maintenant + entre(tirage, reglages.intervalleEntreEclairs);
 }
 
-// Éclair doux : montée en 50 ms, une seconde lueur plus faible, extinction avant 300 ms. Jamais de flash plein.
+// Jamais de flash plein : intensité plafonnée, éteint avant 300 ms.
 export function intensiteDeLEclair(secondesDepuisLeDebut, reglages = REGLAGES_DE_LA_VILLE) {
   const t = secondesDepuisLeDebut;
   if (t < 0 || t >= 0.3) return 0;
@@ -38,7 +34,6 @@ export function intensiteDeLEclair(secondesDepuisLeDebut, reglages = REGLAGES_DE
   return reglages.intensiteMaximaleDeLEclair * Math.max(premiere, seconde);
 }
 
-// Pendant un grésillement, le lampadaire s'éteint et se rallume par à-coups (environ 12 par seconde).
 export function lampadaireAllume(etat, maintenant) {
   if (etat.mouvementReduit) return true;
   const { debut, duree } = etat.gresillement;

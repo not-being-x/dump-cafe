@@ -1,6 +1,5 @@
 export const DELTA_MAXIMAL_EN_SECONDES = 0.1;
 
-// Après une image très lente, on avance d'au plus 0,1 s : pas de saut visible.
 export function borneDelta(deltaEnSecondes) {
   return Math.min(DELTA_MAXIMAL_EN_SECONDES, Math.max(0, deltaEnSecondes));
 }

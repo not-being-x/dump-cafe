@@ -7,8 +7,7 @@ import { compilerProgramme, libererProgramme, creerContexteGL, creerTexture, des
 
 const MAXIMUM_DE_GOUTTES = 32;
 
-// La vitre : la ville (texture) vue à travers des gouttes qui la réfractent, un peu de buée en bas, l'éclair.
-// Coordonnées en pixels de la scène, origine en haut à gauche (la texture d'un canvas garde la ligne 0 en haut).
+// Pixels de la scène, origine en haut à gauche : la texture d'un canvas garde la ligne 0 en haut.
 const FRAGMENTS = `
 uniform sampler2D uVille;
 uniform sampler2D uCiel;
@@ -44,7 +43,6 @@ void main() {
     float allongement = goutte.w;
     vec2 ecart = p - goutte.xy;
 
-    // Une goutte qui coule : tête ronde en bas, queue effilée au-dessus.
     float hauteurDeLaQueue = rayon * (1.0 + allongement);
     float montee = clamp(-ecart.y / hauteurDeLaQueue, 0.0, 1.0);
     vec2 forme = ecart;
@@ -52,8 +50,6 @@ void main() {
     float distance = length(forme) / rayon;
 
     if (distance < 1.0) {
-      // L'eau est transparente : la ville voisine, un peu décalée et inversée, un peu plus claire, jamais assombrie.
-      // De nuit, une goutte se repère à la lumière qu'elle accroche : un croissant clair en bas, un point de reflet en haut.
       vec3 eau = lire(goutte.xy - ecart * 0.8 - vec2(0.0, 1.0)) * 1.15 + uBuee * 0.14;
       if (ecart.y > 0.0 && distance > 0.5) eau = mix(eau, uReflet, 0.22);
       vec2 coinDuReflet = floor(goutte.xy - vec2(rayon * 0.45));
@@ -62,7 +58,6 @@ void main() {
       ciel = 0.0;
       dansUneGoutte = true;
     } else if (allongement > 0.0 && ecart.y < -hauteurDeLaQueue * 0.8 && ecart.y > -hauteurDeLaQueue - 4.0 * rayon && abs(ecart.x) < 0.6) {
-      // Traînée mouillée laissée par la goutte : à peine visible, elle emporte la bruine.
       mouille = 1.0;
     }
   }
@@ -76,13 +71,11 @@ void main() {
   float buee = smoothstep(20.0, 0.0, basDeLaVitre - p.y) * 0.2;
   couleur = mix(couleur, uBuee, buee);
 
-  // Le ciel s'éclaire franchement, les immeubles à peine : ils se découpent un instant.
   couleur += uEclair * mix(uBuee * 0.3, uEclairDuCiel * 0.85, clamp(ciel, 0.0, 1.0));
   gl_FragColor = vec4(couleur, 1.0);
 }
 `;
 
-// Canvas 2D hors écran à la taille de la scène ; sans contexte 2D, l'effet échoue et la scène garde son repli.
 function canvasHorsEcran({ largeur, hauteur }) {
   const canvas = document.createElement('canvas');
   Object.assign(canvas, { width: largeur, height: hauteur });
@@ -93,7 +86,6 @@ function canvasHorsEcran({ largeur, hauteur }) {
 
 const dansLeRectangle = (point, r) => point.x >= r.x && point.x < r.x + r.largeur && point.y >= r.y && point.y < r.y + r.hauteur;
 
-// Ville statique dessinée une fois ; les fenêtres vivantes et le lampadaire sont repeints par-dessus à chaque image.
 function preparerLaVille(exterieur, taille) {
   const { canvas: fond, contexte } = canvasHorsEcran(taille);
   for (const r of rectanglesDansLOrdre(exterieur)) {
@@ -105,7 +97,6 @@ function preparerLaVille(exterieur, taille) {
   );
   const teteDuLampadaire = exterieur.rue.find((r) => r.couleur === 'ambre');
 
-  // Masque du ciel (blanc) : seul ce qui reste visible du ciel s'éclaire franchement pendant un éclair.
   const { canvas: ciel, contexte: contexteDuCiel } = canvasHorsEcran(taille);
   contexteDuCiel.fillStyle = couleur('creme');
   for (const r of exterieur.ciel) contexteDuCiel.fillRect(r.x, r.y, r.largeur, r.hauteur);

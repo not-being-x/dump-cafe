@@ -3,8 +3,6 @@ import { densiteDeLaVapeur } from '../../scene/effets/vapeur.js';
 import { PALETTE } from '../../scene/palette.js';
 import { compilerProgramme, libererProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
 
-// Vapeur du café : un panache en bruit (fbm) qui monte, ondule, s'élargit et se dissipe ; crème, réchauffé
-// d'ambre côté lampe (à droite). Alpha prémultiplié, uniquement dans la zone de la vapeur de la composition.
 const FRAGMENTS = `
 uniform vec2 uTaille;
 uniform vec4 uZone;
@@ -55,7 +53,6 @@ void main() {
 }
 `;
 
-// Mouvement réduit : la vapeur ralentit et s'éclaircit (décision 0010), et un café servi ne la ravive pas.
 const VITESSE_REDUITE = 0.3;
 
 export function creerEffetDeLaVapeur(canvas, { mouvementReduit, composition }) {

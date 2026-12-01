@@ -1,8 +1,6 @@
 import { FENETRE } from './disposition.js';
 import { creerTirage, entierEntre } from './tirage.js';
 
-// Niveau 2 : deux couches. La lointaine, lente et sombre, est dessinée d'abord ; la proche, rapide et claire, passe devant.
-// Même biais pour les deux (même vent) : la profondeur vient de la vitesse, de la taille et de la couleur.
 export const COUCHES_DE_LA_PLUIE = [
   {
     nom: 'lointaine',
@@ -11,7 +9,6 @@ export const COUCHES_DE_LA_PLUIE = [
     longueurMaximale: 3,
     vitesseMinimaleEnPixelsParSeconde: 50,
     vitesseMaximaleEnPixelsParSeconde: 70,
-    // Comme les immeubles du premier rang : la couche lointaine ne se voit que sur le ciel et le second rang, voulu.
     couleur: 'bleu-acier',
     // Pixels vers la gauche pour 1 pixel de chute.
     biais: 1 / 4,
@@ -46,7 +43,6 @@ function largeurDeNaissance(vitre, reglages) {
   return vitre.largeur + Math.ceil(reglages.biais * (vitre.hauteur + reglages.longueurMaximale));
 }
 
-// Dans une couche, les gouttes longues tombent un peu plus vite.
 function vitessePourLongueur(longueur, tirage, reglages) {
   const { longueurMinimale, longueurMaximale } = reglages;
   const minimum = reglages.vitesseMinimaleEnPixelsParSeconde;
@@ -67,7 +63,6 @@ function creerGoutte(tirage, vitre, reglages, y) {
   };
 }
 
-// Hauteur parcourue avant qu'une goutte revienne en haut : la vitre plus une goutte de chaque côté.
 function hauteurDuCycle(vitre, reglages) {
   return vitre.hauteur + 2 * reglages.longueurMaximale;
 }

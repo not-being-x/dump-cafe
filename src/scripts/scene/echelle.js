@@ -1,19 +1,15 @@
 import { COMPOSITIONS, PAYSAGE } from '../../scene/composition.js';
 
-// Événement de page émis quand on passe d'une composition à l'autre (on tourne le téléphone) : detail = composition.
 export const EVENEMENT_COMPOSITION_CHANGEE = 'composition-changee';
-// Événement de page émis par le tableau quand il s'ouvre ou se ferme (data-tableau-ouvert sur <html>).
 export const EVENEMENT_TABLEAU = 'tableau-ouvert-ou-ferme';
-// Émis quand le zoom vers le tableau (ou le retour) a posé son dernier palier : la craie peut s'afficher.
 export const EVENEMENT_ZOOM_TERMINE = 'zoom-termine';
 
-// Facteur entier : un pixel de la scène devient un carré net de N × N pixels écran.
 export function calculerEchelle(largeurFenetre, hauteurFenetre, taille = PAYSAGE.taille) {
   const echelle = Math.floor(Math.min(largeurFenetre / taille.largeur, hauteurFenetre / taille.hauteur));
   return Math.max(1, echelle);
 }
 
-// La composition qui donne la scène la plus grande ; à égalité, celle qui suit le sens de l'écran (décision 0014).
+// À facteur égal, la composition qui suit le sens de l'écran.
 export function choisirComposition(largeurFenetre, hauteurFenetre, compositions = COMPOSITIONS) {
   const { paysage, portrait } = compositions;
   const echellePaysage = calculerEchelle(largeurFenetre, hauteurFenetre, paysage.taille);
@@ -22,21 +18,17 @@ export function choisirComposition(largeurFenetre, hauteurFenetre, compositions 
   return hauteurFenetre > largeurFenetre ? portrait : paysage;
 }
 
-// Décalages entiers : la scène et le décor prolongé autour tombent sur les mêmes pixels écran.
 export function calculerCadrage(largeurFenetre, hauteurFenetre, taille = PAYSAGE.taille) {
   const echelle = calculerEchelle(largeurFenetre, hauteurFenetre, taille);
   return {
     echelle,
-    // L'interface (volume, notes, mentions) est dessinée avec des pixels deux fois plus fins que la scène, toujours entiers.
     echelleInterface: Math.max(1, Math.floor(echelle / 2)),
     decalageX: Math.floor((largeurFenetre - taille.largeur * echelle) / 2),
     decalageY: Math.floor((hauteurFenetre - taille.hauteur * echelle) / 2),
   };
 }
 
-// Le tableau noir ouvert (V2, décision 0015) remplit l'écran : facteur entier multiple de 4, pour que la craie
-// (pixels d'un quart de pixel de la scène, --echelle-craie) reste elle aussi entière. Le tableau et son cadre (2 px)
-// sont centrés ; au-dessous de 4, on garde 4 (très petits écrans : le cadre peut déborder un peu).
+// Multiple de 4 : la craie (un quart de pixel de la scène) reste entière ; au-dessous de 4, le cadre peut déborder.
 export const PIXELS_DE_CRAIE_PAR_PIXEL = 4;
 const MARGE_DU_CADRE_DU_TABLEAU = 2;
 
@@ -56,11 +48,7 @@ export function cadrageDuTableau(largeurFenetre, hauteurFenetre, composition) {
   };
 }
 
-// Choisit la composition, pose [data-composition] et les variables du cadrage, et prévient quand la composition change.
-// Renvoie la composition de départ.
-// Zoom progressif vers le tableau (ou retour) sans jamais quitter les pixels nets : chaque palier a un facteur entier
-// et des décalages entiers. Le point visé (le centre du tableau) glisse en ligne droite de sa place de départ jusqu'à
-// sa place d'arrivée. Les paliers de même facteur sont fusionnés ; le dernier est exactement l'arrivée.
+// Chaque palier a un facteur et des décalages entiers (une transition CSS passerait par des facteurs fractionnaires).
 export function etapesDuZoom(depart, arrivee, centre, nombreDEtapes = 6) {
   const ecran = (cadrage) => ({ x: cadrage.decalageX + centre.x * cadrage.echelle, y: cadrage.decalageY + centre.y * cadrage.echelle });
   const debut = ecran(depart);
@@ -82,9 +70,6 @@ export function etapesDuZoom(depart, arrivee, centre, nombreDEtapes = 6) {
 
 const DUREE_D_UNE_ETAPE_DU_ZOOM_EN_MS = 60;
 
-// Choisit la composition, pose [data-composition] et les variables du cadrage, et prévient quand la composition change.
-// À l'ouverture et à la fermeture du tableau, le cadrage avance par paliers entiers (sauf en mouvement réduit).
-// Renvoie la composition de départ.
 export function cadrerLaScene(racine = document.documentElement) {
   let compositionEnCours = null;
   let cadrageEnCours = null;
@@ -146,7 +131,6 @@ export function cadrerLaScene(racine = document.documentElement) {
   mettreAJour();
   window.addEventListener('resize', mettreAJour);
   window.addEventListener('orientationchange', mettreAJour);
-  // Le tableau s'ouvre ou se ferme : zoom par paliers entiers vers le tableau, ou retour à la scène entière.
   document.addEventListener(EVENEMENT_TABLEAU, zoomerVersLeTableauOuLaScene);
   return compositionEnCours;
 }

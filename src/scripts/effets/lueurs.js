@@ -2,8 +2,7 @@ import { respirationDuHalo, scintillementDeLEcran, vacillementDeLaLampe } from '
 import { PALETTE } from '../../scene/palette.js';
 import { compilerProgramme, libererProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
 
-// Lueurs douces par-dessus le halo tramé (décision 0010) : canvas opaque en mix-blend-mode screen, le noir ne change rien.
-// La lampe (aura et faisceau vers la table) vacille et respire, l'écran scintille, l'éclair pose un voile froid.
+// Canvas opaque en mix-blend-mode screen : le noir ne change rien.
 const FRAGMENTS = `
 uniform vec2 uTaille;
 uniform vec2 uAmpoule;
@@ -38,7 +37,6 @@ void main() {
   float devantLEcran = smoothstep(uPlateau + 8.0, uPlateau, p.y) * step(uDalle.y + uDalle.w, p.y);
   lumiere += uBleuAcier * uEcran * (lueurDeLEcran * 0.10 + devantLEcran * lueurDeLEcran * 0.10);
 
-  // L'éclair entre par la fenêtre : le voile s'éteint avant les bords de la scène (le prolongement ne s'éclaire pas).
   vec2 horsDeLaFenetre = max(abs(p - (uFenetre.xy + uFenetre.zw * 0.5)) - uFenetre.zw * 0.5, 0.0);
   lumiere += uMenthe * uEclair * 0.18 * exp(-dot(horsDeLaFenetre, horsDeLaFenetre) / (2.0 * 14.0 * 14.0));
   gl_FragColor = vec4(lumiere, 1.0);

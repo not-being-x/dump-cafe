@@ -17,13 +17,12 @@ import { CONSTANTE_DE_RAMPE_EN_SECONDES, creerSonDePluie } from '../audio/pluie.
 import { ecrirePreference, lirePreference } from '../preferences.js';
 
 const CLE_DU_VOLUME = 'radio:volume';
-// Après la rampe de coupure (environ 5 constantes de temps), on suspend le contexte audio ou on met la musique en pause.
+// Après la rampe de coupure (environ 5 constantes de temps).
 const DELAI_APRES_LA_RAMPE_EN_MS = CONSTANTE_DE_RAMPE_EN_SECONDES * 5 * 1000;
 const DUREE_DE_L_INDICATEUR_APRES_REGLAGE_EN_MS = 1500;
 const DUREE_DES_CREDITS_APRES_UN_CHANGEMENT_EN_MS = 2000;
-// Le temps de glisser la souris de la radio jusqu'aux liens des crédits.
 const DELAI_AVANT_DE_CACHER_EN_MS = 500;
-// Un clic simple attend ce délai pour ne pas être confondu avec le premier clic d'un double-clic.
+// Un clic simple attend ce délai : il ne doit pas être le premier clic d'un double-clic.
 const DELAI_DU_DOUBLE_CLIC_EN_MS = 350;
 
 const TOUCHES_DE_VOLUME = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
@@ -51,9 +50,8 @@ export function brancherRadio(bouton) {
   let changementRecent = 0;
   let masquagePrevu = 0;
   let clicEnAttente = 0;
-  // Au toucher, pas de survol : les crédits s'affichent à la demande (commande « crédits »).
   let creditsDemandes = false;
-  // Chaque application du son a son numéro : une pause programmée par une application dépassée est ignorée.
+  // Une pause programmée par une application dépassée du son est ignorée.
   let generationDuSon = 0;
 
   const annoncer = (texte) => {
@@ -64,7 +62,7 @@ export function brancherRadio(bouton) {
     const { titre, licence } = lignesDeCredit(morceau);
     lienDuTitre.textContent = titre;
     lienDuTitre.href = morceau.source;
-    // L'artiste est un lien vers son site quand sa notice le demande, sinon un simple texte.
+    // Lien vers le site de l'artiste quand sa notice le demande.
     if (morceau.lienDeLArtiste) {
       const lien = document.createElement('a');
       Object.assign(lien, { href: morceau.lienDeLArtiste, rel: 'noopener', target: '_blank', textContent: morceau.artiste });
@@ -84,7 +82,6 @@ export function brancherRadio(bouton) {
     barres.forEach((barre, rang) => barre.classList.toggle('radio__barre--pleine', rang < etat.volume));
   };
 
-  // Indicateur et crédits : visibles tant que la radio ou les crédits sont survolés ou ont le focus, et juste après un changement.
   const afficherLInterface = () => {
     const creditsActifs = credits.matches(':hover, :focus-within');
     const montrer = estSurvolee || creditsActifs || bouton.matches(':focus-visible');
@@ -123,7 +120,7 @@ export function brancherRadio(bouton) {
     }, DELAI_AVANT_DE_CACHER_EN_MS);
   };
 
-  // L'enchaînement automatique met seulement le crédit à jour ; l'annonce est réservée aux changements demandés.
+  // L'annonce est réservée aux changements demandés, pas à l'enchaînement automatique.
   const quandLeMorceauChange = (morceau) => {
     afficherLeMorceau(morceau);
     if (joueMusique(etat.station)) signalerUnChangement();
@@ -136,8 +133,7 @@ export function brancherRadio(bouton) {
     appliquerLeSon().catch(() => {});
   };
 
-  // Rien ne joue avant un geste. Appelée DANS le gestionnaire du geste (sans attente avant) : Safari n'accorde
-  // l'audio que dans la pile du clic. Les sources démarrent muettes ; appliquerLeSon règle ensuite les gains.
+  // À appeler dans le gestionnaire du geste, sans attente avant : Safari n'accorde l'audio que dans la pile du clic.
   const preparerLAudio = (station) => {
     if (station === 'eteinte') return;
     contexte = obtenirContexteAudio();
@@ -186,7 +182,7 @@ export function brancherRadio(bouton) {
       signalerUnChangement();
     }
     afficherLInterface();
-    // Si le navigateur refuse l'audio, la radio revient éteinte plutôt que d'afficher un voyant allumé sans son.
+    // Audio refusé : la radio revient éteinte plutôt que d'afficher un voyant allumé sans son.
     appliquerLeSon().catch(() => {
       libererLeContexte('radio');
       pluie = null;
@@ -216,26 +212,25 @@ export function brancherRadio(bouton) {
   });
 
   bouton.addEventListener('click', (evenement) => {
-    // Au toucher, pas de double-clic à attendre (le morceau suivant est dans les commandes) : la station change tout de suite.
     if (appuiLong.agitSansAttendre()) {
       changer(changerDeStation(etat));
       return;
     }
-    // Le deuxième clic d'un double-clic (detail 2) annule la station en attente : c'est un « morceau suivant ».
+    // Le deuxième clic d'un double-clic (detail 2) annule la station en attente.
     if (evenement.detail >= 2) {
       window.clearTimeout(clicEnAttente);
       clicEnAttente = 0;
       morceauSuivant();
-      // Le premier clic a pu préparer une source pour une station qui ne viendra pas : on remet le son en ordre.
+      // Le premier clic a pu préparer une source pour une station qui ne viendra pas.
       appliquerLeSon().catch(() => {});
       return;
     }
-    // Clic au clavier (Entrée, Espace : detail 0) : pas de double-clic possible, on change de station tout de suite.
+    // Au clavier (detail 0), pas de double-clic possible.
     if (evenement.detail === 0) {
       changer(changerDeStation(etat));
       return;
     }
-    // L'audio se prépare tout de suite, dans le geste ; seul le changement de station attend un éventuel double-clic.
+    // L'audio se prépare dans le geste ; seul le changement de station attend un éventuel double-clic.
     preparerLAudio(stationSuivante(etat.station));
     window.clearTimeout(clicEnAttente);
     clicEnAttente = window.setTimeout(() => {
@@ -256,12 +251,11 @@ export function brancherRadio(bouton) {
     changer(changerLeVolumeDe(etat, sens));
   });
 
-  // La molette règle le volume au survol de la radio ; la page ne défile pas.
   bouton.addEventListener(
     'wheel',
     (evenement) => {
       evenement.preventDefault();
-      // En mode « lignes » (deltaMode 1), un cran vaut environ 3 lignes : on ramène en pixels pour garder un palier par cran.
+      // En mode « lignes » (deltaMode 1), un cran vaut environ 3 lignes.
       const deltaEnPixels = evenement.deltaMode === 1 ? evenement.deltaY * 16 : evenement.deltaY;
       const { paliers, reste } = paliersDeMolette(cumulDeMolette - deltaEnPixels);
       cumulDeMolette = reste;

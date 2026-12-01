@@ -1,11 +1,7 @@
 import { libererLeContexte, obtenirContexteAudio, retenirLeContexte } from './contexte.js';
 
-// Clochette de porte de café, à la fin d'une phase du Pomodoro : générée en Web Audio, sans fichier
-// (retenue telle quelle par Romain le 01/12/2026).
-
 const VOLUME_DE_LA_CLOCHETTE = 0.35;
 const DUREE_DU_SON_EN_MS = 2500;
-// Partiels inharmoniques d'une petite cloche, et trois tintements : la clochette rebondit sur la porte qui s'ouvre.
 const PARTIELS = [
   { frequence: 2093, amplitude: 1, extinctionEnSecondes: 1.3 },
   { frequence: 3388, amplitude: 0.5, extinctionEnSecondes: 0.9 },
@@ -36,11 +32,10 @@ function tinterLaClochette(contexte, sortie) {
 }
 
 export function creerClochette() {
-  // Rien ne sonne avant un geste du visiteur : une fin de phase sans geste reste visuelle et annoncée.
+  // Rien ne sonne avant un geste du visiteur : sans geste, la fin de phase reste visuelle et annoncée.
   let aEteAutorisee = false;
 
-  // Dans le geste du visiteur : déverrouille l'audio (Safari l'exige dans la pile du geste), puis rend le contexte
-  // s'il ne joue rien d'autre.
+  // Safari n'accorde l'audio que dans la pile du geste.
   const preparer = () => {
     aEteAutorisee = true;
     // Nom à part : la libération de ce déverrouillage ne doit pas défaire la retenue d'une clochette qui sonne.

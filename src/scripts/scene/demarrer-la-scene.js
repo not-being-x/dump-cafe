@@ -12,8 +12,6 @@ const canvasDe = (selecteur) => {
   return element instanceof HTMLCanvasElement ? element : null;
 };
 
-// Démarre la scène dans la composition choisie, et la relance quand on tourne le téléphone : canvas à la nouvelle
-// taille, lumière redessinée, pluie et effets recréés. Les objets, l'audio et le minuteur ne sont pas touchés.
 export function demarrerLaScene() {
   const lumiere = canvasDe('.calque--lumiere');
   const pluie = canvasDe('.calque--pluie');
@@ -30,7 +28,6 @@ export function demarrerLaScene() {
     for (const c of canvas) Object.assign(c, { width: composition.taille.largeur, height: composition.taille.hauteur });
     if (lumiere) dessinerLaLumiere(lumiere, composition);
 
-    // État de départ : la ville SVG et la pluie 2D visibles, les effets cachés tant qu'ils ne sont pas prêts.
     if (exterieur instanceof HTMLElement) exterieur.hidden = false;
     for (const c of [vitre, lueurs, vapeur]) if (c) c.hidden = true;
     if (pluie) pluie.hidden = false;
@@ -53,7 +50,6 @@ export function demarrerLaScene() {
 
     arreterLesEffets = demarrerLesEffets(
       [
-        // La vitre reprend la ville et la pluie dans sa texture : les calques de repli se cachent, et reviennent si elle s'arrête.
         effet('vitre', vitre, creerEffetDeLaVitre, {
           quandPret: () => {
             if (pluie) pluie.hidden = true;

@@ -1,10 +1,7 @@
-// Cafés servis à tous (étape 7) : formatage du compteur et anti-répétition côté navigateur.
-// Même délai que le comptoir (public/cafes.php) : un café refusé par le serveur ne s'annonce pas comme servi.
+// Même délai que public/cafes.php : un café refusé par le serveur ne doit pas s'annoncer comme servi.
 export const DELAI_ENTRE_DEUX_CAFES_EN_MS = 20_000;
-// Événement de page émis par la tasse : la vapeur (effet WebGL) se ravive, sans que la tasse touche à son calque.
 export const EVENEMENT_CAFE_SERVI = 'cafe-servi';
 
-// Espace insécable entre les milliers : le compteur ne se coupe jamais en deux lignes.
 const ESPACE_INSECABLE = ' ';
 
 export function formaterLeCompteur(nombre) {
@@ -13,7 +10,6 @@ export function formaterLeCompteur(nombre) {
   return nombre <= 1 ? `${enChiffres} café servi` : `${enChiffres} cafés servis`;
 }
 
-// L'ardoise est étroite : jusqu'à 9 999 en entier, puis en milliers (« 12 k ») et en millions (« 3 M »).
 export function totalPourLArdoise(nombre) {
   if (!Number.isInteger(nombre) || nombre < 0) return '-';
   if (nombre < 10_000) return formaterLeCompteur(nombre).split(' ')[0];

@@ -11,7 +11,7 @@ function creerLesCouches(tirage, mouvementReduit, vitre) {
   });
 }
 
-// Dessine les gouttes de toutes les couches, sans effacer : la vitre WebGL peint ainsi la pluie dans sa texture.
+// Sans effacer : la vitre WebGL peint ainsi la pluie dans sa texture.
 export function peindreLaPluie(contexte, couches) {
   for (const { reglages, gouttes } of couches) {
     contexte.fillStyle = couleur(reglages.couleur);
@@ -21,13 +21,11 @@ export function peindreLaPluie(contexte, couches) {
   }
 }
 
-// Tout le canvas est effacé : des traînées débordent de la vitre, cachées aujourd'hui par le découpage seulement.
 function dessinerLaPluie(contexte, couches) {
   contexte.clearRect(0, 0, contexte.canvas.width, contexte.canvas.height);
   peindreLaPluie(contexte, couches);
 }
 
-// La pluie (deux couches) sans canvas ni boucle : à faire avancer et peindre par l'appelant.
 export function creerLaPluie(tirage, mouvementReduit, vitre = PAYSAGE.fenetre) {
   let couches = creerLesCouches(tirage, mouvementReduit, vitre);
   return {

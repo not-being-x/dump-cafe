@@ -1,8 +1,5 @@
 import { FENETRE } from '../disposition.js';
 
-// Gouttes sur la vitre (pluie niveau 3) : elles naissent, grossissent, se décrochent, glissent en zigzag,
-// fusionnent quand elles se touchent et laissent parfois une petite goutte derrière elles.
-// Vues de loin, elles restent petites (1 à 4 px de la scène) : plus grosses, elles se lisent comme des bulles.
 export const REGLAGES_DES_GOUTTES = {
   // 32 au plus : le shader les reçoit en uniformes, que WebGL 1 garantit en petit nombre.
   maximum: 32,
@@ -10,7 +7,6 @@ export const REGLAGES_DES_GOUTTES = {
   rayonDeNaissance: [0.5, 1.1],
   croissanceParSeconde: [0.01, 0.06],
   rayonDeDecrochage: 1.7,
-  // Plafond : une goutte qui grossit ou qui en absorbe une autre ne dépasse jamais cette taille.
   rayonMaximal: 2.2,
   vitesseDeGlissementEnPixelsParSeconde: [18, 40],
   amplitudeDuZigzag: 0.6,
@@ -32,7 +28,6 @@ export function reglagesDesGouttes(mouvementReduit, reglages = REGLAGES_DES_GOUT
 const ALLONGEMENT_MAXIMAL = 2.5;
 const VITESSE_DE_L_ALLONGEMENT_MAXIMAL = 40;
 
-// Une goutte qui coule s'étire vers le haut : 0 à l'arrêt, jusqu'à 2,5 fois son rayon de queue à pleine vitesse.
 export function allongementDeLaGoutte({ glisse, vitesse }) {
   if (!glisse) return 0;
   return ALLONGEMENT_MAXIMAL * Math.min(1, vitesse / VITESSE_DE_L_ALLONGEMENT_MAXIMAL);
@@ -58,7 +53,7 @@ export function creerVitre(tirage, { vitre = FENETRE, reglages = REGLAGES_DES_GO
   return { gouttes, naissancesEnAttente: 0 };
 }
 
-// Deux gouttes qui se touchent n'en font qu'une : la surface est conservée, la plus basse garde sa place.
+// La plus basse garde sa place ; la surface est conservée.
 function fusionner(gouttes, rayonMaximal) {
   for (let i = 0; i < gouttes.length; i += 1) {
     for (let j = i + 1; j < gouttes.length; j += 1) {
@@ -93,7 +88,6 @@ export function avancerVitre(etat, deltaEnSecondes, { tirage, vitre = FENETRE, r
     goutte.y += goutte.vitesse * deltaEnSecondes;
     goutte.x += Math.sin(goutte.phase) * reglages.amplitudeDuZigzag * deltaEnSecondes * 10;
     goutte.x = Math.min(vitre.x + vitre.largeur - goutte.rayon, Math.max(vitre.x + goutte.rayon, goutte.x));
-    // En glissant, la goutte s'amincit un peu et sème de petites gouttes.
     if (tirage() < reglages.probabiliteDeTraineeParSeconde * deltaEnSecondes && goutte.rayon > 1) {
       const rayonDeLaTrainee = 0.4 + tirage() * 0.3;
       traineesALaisser.push({ x: goutte.x, y: goutte.y - goutte.rayon * (1 + allongementDeLaGoutte(goutte)) - 1, rayon: rayonDeLaTrainee });
@@ -101,7 +95,6 @@ export function avancerVitre(etat, deltaEnSecondes, { tirage, vitre = FENETRE, r
     }
   }
 
-  // Une goutte sortie par le bas de la vitre disparaît.
   etat.gouttes = gouttes.filter((goutte) => goutte.y - goutte.rayon < vitre.y + vitre.hauteur);
 
   for (const trainee of traineesALaisser) {

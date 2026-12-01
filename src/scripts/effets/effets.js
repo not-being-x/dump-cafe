@@ -2,12 +2,8 @@ import { creerTirage } from '../../scene/tirage.js';
 import { libererContexteGL } from '../webgl/programme.js';
 import { demarrerBoucle } from '../scene/boucle.js';
 
-// Chef d'orchestre des effets WebGL (décision 0010) : une seule boucle, un temps commun, un éclair partagé.
-// Chaque effet se crée à part : s'il échoue (pas de WebGL, shader refusé), seul lui retombe sur son repli.
-// Il y retombe aussi en cours de route : erreur pendant une image, ou contexte WebGL perdu (veille du GPU, mobile).
+// Un effet qui échoue (création, image, contexte perdu) retombe seul sur son repli.
 // fabriques : [{ nom, creer(options) → { gl?, image({ temps, delta, eclair }) → { eclair? }, changerDeMouvement? }, reussite?(), repli() }]
-// options (facultatif) : transmises à chaque fabrique, avec le tirage et la préférence de mouvement (la composition).
-// Renvoie arreter() : la boucle, les écouteurs et chaque effet s'arrêtent ; les effets peuvent alors être relancés.
 export function demarrerLesEffets(fabriques, options = {}) {
   const tirage = creerTirage(Date.now());
   const preferenceDeMouvement = window.matchMedia('(prefers-reduced-motion: reduce)');

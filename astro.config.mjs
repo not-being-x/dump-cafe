@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// En développement, Astro sert public/ tel quel et n'exécute pas le PHP : les requêtes PHP sont relayées vers
-// le serveur PHP que lance `npm run dev` (scripts/dev.mjs).
+// Astro ne sert pas le PHP en développement : les requêtes .php vont au php -S lancé par scripts/dev.mjs.
 export const PORT_DU_PHP_EN_DEVELOPPEMENT = 8090;
 
 export default defineConfig({

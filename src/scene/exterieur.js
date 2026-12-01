@@ -1,7 +1,6 @@
 import { FENETRE } from './disposition.js';
 import { creerTirage, entierEntre } from './tirage.js';
 
-// Même graine, même ville, à chaque build.
 export const GRAINE_DU_PAYSAGE = 2026;
 
 function couleurDeFenetreAllumee(tirage) {
@@ -16,7 +15,6 @@ const TAILLE_FENETRE = 2;
 const PAS_HORIZONTAL = 4;
 const PAS_VERTICAL = 5;
 
-// Couleurs tirées par immeuble : une couleur répétée pèse plus lourd.
 const RANGEES = [
   { couleurs: ['ardoise'], largeurs: [10, 22], sommets: [30, 52], probabiliteDeTrou: 0, probabiliteAllumee: 0.12, avecDetails: false },
   {
@@ -31,7 +29,6 @@ const RANGEES = [
 
 const COULEUR_DE_L_ARETE = { 'bleu-acier': 'ardoise', mousse: 'ardoise', prune: 'encre', ardoise: 'encre' };
 
-// Arête sombre à droite (volume) et, parfois, un détail sur le toit : antenne, cheminée ou réservoir.
 // L'arête n'est posée que si le vrai bord droit de l'immeuble est visible (pas coupé par le cadre).
 function detailsDeLImmeuble(tirage, immeuble, vitre, bordDroitEstVisible) {
   const details = bordDroitEstVisible
@@ -110,7 +107,7 @@ export function genererExterieur(graine = GRAINE_DU_PAYSAGE, vitre = FENETRE) {
   return { ciel, rangees, rue };
 }
 
-// Du fond vers l'avant : chaque rangée avec ses fenêtres, pour que la rangée proche cache la lointaine.
+// Du fond vers l'avant : la rangée proche cache la lointaine.
 export function rectanglesDansLOrdre({ ciel, rangees, rue }) {
   return [...ciel, ...rangees.flatMap(({ immeubles, details, fenetresAllumees }) => [...immeubles, ...details, ...fenetresAllumees]), ...rue];
 }

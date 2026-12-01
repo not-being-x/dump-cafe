@@ -1,4 +1,3 @@
-// Musique de la radio (décision 0009) : chaque morceau a sa ligne dans docs/credits.md (vérifié par tests/musique.test.js).
 const CITY_NIGHTS = 'https://purrplecat.itch.io/city-nights';
 const CC_BY = { licence: 'CC BY 4.0', lienDeLicence: 'https://creativecommons.org/licenses/by/4.0/deed.fr' };
 const CC0 = { licence: 'CC0', lienDeLicence: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' };
@@ -42,7 +41,6 @@ export const MORCEAUX = [
   holizna('old-age', 'Old Age'),
 ];
 
-// Stations de la radio, dans l'ordre des clics.
 export const STATIONS = ['eteinte', 'pluie', 'lofi', 'pluie-lofi'];
 export const NOMS_DES_STATIONS = { eteinte: 'éteinte', pluie: 'pluie', lofi: 'lofi', 'pluie-lofi': 'pluie + lofi' };
 
@@ -67,7 +65,6 @@ function melanger(elements, tirage) {
   return copie;
 }
 
-// File de lecture : tous les morceaux une fois, dans un ordre aléatoire ; au bout, nouveau mélange.
 export function creerFileDeLecture(tirage, morceaux = MORCEAUX) {
   return { ordre: melanger(morceaux.map((_, rang) => rang), tirage), position: 0 };
 }
@@ -76,7 +73,6 @@ export function morceauEnCours(file, morceaux = MORCEAUX) {
   return morceaux[file.ordre[file.position]];
 }
 
-// Passe au morceau suivant ; en fin de file, remélange sans rejouer d'affilée le dernier morceau.
 export function morceauSuivant(file, tirage) {
   if (file.position + 1 < file.ordre.length) return { ...file, position: file.position + 1 };
   const dernier = file.ordre[file.position];
@@ -85,8 +81,6 @@ export function morceauSuivant(file, tirage) {
   return { ordre, position: 0 };
 }
 
-// Crédit visible du morceau en cours, sur deux lignes d'interface fine : l'œuvre (titre lié à la source,
-// artiste lié à son site quand sa notice le demande), puis la licence.
 export function lignesDeCredit(morceau) {
   return {
     titre: morceau.titre,

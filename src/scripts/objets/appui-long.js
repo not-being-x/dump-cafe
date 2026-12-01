@@ -1,8 +1,5 @@
 import { DELAI_DE_L_APPUI_LONG_EN_MS, aBouge, agitSansAttendre } from '../../scene/appui-long.js';
 
-// Branche l'appui long sur un objet : quandAppuiLong() après 500 ms sans bouger (doigt, stylet ou souris),
-// ou à la touche Menu / Maj + F10 au clavier. Le clic qui suit un appui long est avalé : il ne fait pas l'action principale.
-// Renvoie agitSansAttendre() : vrai si le dernier geste venait d'un doigt ou d'un stylet (pas de double-clic à attendre).
 export function brancherAppuiLong(bouton, quandAppuiLong) {
   let depart = null;
   let minuterie = 0;
@@ -14,8 +11,7 @@ export function brancherAppuiLong(bouton, quandAppuiLong) {
     minuterie = 0;
     depart = null;
   };
-  // Le clic qui suit un appui long n'arrive pas toujours (Chrome Android après le menu contextuel, souris relâchée
-  // hors de l'objet) : le drapeau tombe au geste suivant, pour ne jamais avaler un vrai clic.
+  // Le clic final n'arrive pas toujours (Android après le menu contextuel) : le drapeau tombe au geste suivant.
   const oublierLAppuiLong = () => {
     annuler();
     appuiLongFait = false;

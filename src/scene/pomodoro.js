@@ -1,6 +1,4 @@
-// Minuteur Pomodoro de l'horloge (étape 5, tranché par Romain le 01/12/2026) : 25 min de travail, 5 min de pause,
-// une pause longue de 15 min tous les 4 cycles, enchaînés seuls. Tout se calcule depuis une heure de fin (ms) :
-// le temps reste juste onglet caché ou après une mise en veille.
+// Tout se calcule depuis une heure de fin : le temps reste juste onglet caché ou après une mise en veille.
 
 export const DUREES_EN_SECONDES = { travail: 25 * 60, pause: 5 * 60, 'pause-longue': 15 * 60 };
 export const CYCLES_AVANT_LA_PAUSE_LONGUE = 4;
@@ -29,7 +27,6 @@ export function mettreEnPause(etat, maintenant) {
   return { ...etat, statut: 'en-pause', finA: null, resteEnMs: Math.max(0, etat.finA - maintenant) };
 }
 
-// Le clic sur l'horloge : démarrer, mettre en pause, reprendre.
 export function basculer(etat, maintenant) {
   return etat.statut === 'en-cours' ? mettreEnPause(etat, maintenant) : demarrer(etat, maintenant);
 }
@@ -39,12 +36,10 @@ export const remettreAZero = etatInitialDuMinuteur;
 const DUREE_D_UN_TOUR_COMPLET_EN_MS =
   CYCLES_AVANT_LA_PAUSE_LONGUE * dureeEnMs('travail') + (CYCLES_AVANT_LA_PAUSE_LONGUE - 1) * dureeEnMs('pause') + dureeEnMs('pause-longue');
 
-// Passe les phases terminées (une seule ou plusieurs après une longue absence) et dit combien l'ont été.
 export function avancerLeMinuteur(etat, maintenant) {
   if (etat.statut !== 'en-cours' || maintenant < etat.finA) return { etat, phasesTerminees: 0 };
   let courant = { ...etat };
   let phasesTerminees = 0;
-  // Après des heures d'absence, on saute les tours complets : le cycle d'arrivée est le même.
   const toursEntiers = Math.floor((maintenant - courant.finA) / DUREE_D_UN_TOUR_COMPLET_EN_MS);
   courant.finA += toursEntiers * DUREE_D_UN_TOUR_COMPLET_EN_MS;
   phasesTerminees += toursEntiers * 2 * CYCLES_AVANT_LA_PAUSE_LONGUE;
@@ -71,14 +66,12 @@ export function libelleDeLaPhase({ phase, cycle }) {
   return phase === 'pause' ? 'pause' : 'pause longue';
 }
 
-// L'aiguille fait un tour par phase, en 8 positions (0 : en haut, puis dans le sens des aiguilles d'une montre).
 export function positionDeLAiguille(etat, maintenant) {
   if (etat.statut === 'arret') return 0;
   const avancement = 1 - tempsRestantEnMs(etat, maintenant) / dureeEnMs(etat.phase);
   return Math.min(POSITIONS_DE_L_AIGUILLE - 1, Math.max(0, Math.floor(avancement * POSITIONS_DE_L_AIGUILLE)));
 }
 
-// Un état relu du stockage n'est gardé que s'il est cohérent ; sinon, l'horloge repart à l'arrêt.
 export function lireEtatSauvegarde(brut, maintenant) {
   const initial = etatInitialDuMinuteur();
   if (!brut || typeof brut !== 'object') return initial;

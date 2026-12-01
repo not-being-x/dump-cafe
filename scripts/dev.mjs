@@ -1,5 +1,3 @@
-// `npm run dev` : le serveur de développement d'Astro, plus un serveur PHP sur public/ pour le compteur de cafés
-// (Astro y relaie les requêtes .php). Sans PHP installé, Astro démarre seul : la tasse sert alors le café sans total.
 import { spawn, spawnSync } from 'node:child_process';
 import { PORT_DU_PHP_EN_DEVELOPPEMENT } from '../astro.config.mjs';
 

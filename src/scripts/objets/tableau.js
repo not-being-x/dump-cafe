@@ -16,7 +16,7 @@ const ADRESSE_ANILIST = '/anilist.php';
 const ACTUALISATION_ANILIST_EN_MS = 10 * 60 * 1000;
 const PREFIXE_DES_FICHES_ANILIST = 'https://anilist.co/';
 
-// Un élément de liste en craie : le texte passe toujours par textContent, jamais par du HTML.
+// Toujours textContent, jamais de HTML : le texte vient aussi du visiteur et d'AniList.
 /** @param {string} nom @param {{ classe?: string, texte?: string }} [options] */
 function element(nom, { classe, texte } = {}) {
   const noeud = document.createElement(nom);
@@ -114,7 +114,6 @@ export function brancherTableau(bouton, contenu) {
       const reponse = await fetch(ADRESSE_ANILIST, { headers: { Accept: 'application/json' } });
       if (!reponse.ok) throw new Error(`AniList : ${reponse.status}`);
       const { enCours } = await reponse.json();
-      // Cinq au plus sur le tableau : la craie a une surface fixe.
       const series = Array.isArray(enCours) ? enCours.slice(0, 5) : [];
       afficherLesSeries(series, series.length ? '' : 'rien en cours');
     } catch {
@@ -123,14 +122,11 @@ export function brancherTableau(bouton, contenu) {
     }
   };
 
-  // Pendant le zoom, seule la craie est utilisable : le calque des objets (tous les objets d'un coup) et le lien GitHub
-  // deviennent inertes ; on rend ensuite à chacun l'état qu'il avait.
   const calquesAEndormir = [...document.querySelectorAll('.calque--objets, .lien-github')].filter((noeud) => noeud instanceof HTMLElement);
   let etatsAvantLeZoom = [];
   let typeDuDernierPointeur = 'mouse';
 
-  // Après une fermeture par un geste hors du tableau, le clic qui suit tomberait sur l'objet maintenant sous le doigt
-  // (la scène dézoome) : on l'avale.
+  // La scène dézoome sous le doigt : le clic qui suit tomberait sur un autre objet.
   const avalerLeProchainClic = () => {
     const avaler = (evenement) => {
       evenement.preventDefault();
@@ -158,7 +154,7 @@ export function brancherTableau(bouton, contenu) {
   function montrerLaCraie() {
     if (racine.dataset.tableauOuvert !== 'true') return;
     contenu.hidden = false;
-    // Au doigt, le focus va au tableau, pas au champ : le clavier virtuel ne s'ouvre pas (et ne redimensionne pas l'écran).
+    // Au doigt, le focus va au tableau, pas au champ : le clavier virtuel redimensionnerait l'écran.
     const premierFocus = typeDuDernierPointeur === 'mouse' ? contenu.querySelector('input[name="q"]') : contenu;
     premierFocus?.focus({ preventScroll: true });
   }
@@ -166,7 +162,7 @@ export function brancherTableau(bouton, contenu) {
   function ouvrir() {
     if (racine.dataset.tableauOuvert === 'true') return;
     racine.dataset.tableauOuvert = 'true';
-    // La craie apparaît quand le zoom par paliers est arrivé (sa taille dépend du dernier facteur).
+    // Sa taille dépend du dernier palier du zoom.
     document.addEventListener(EVENEMENT_ZOOM_TERMINE, montrerLaCraie, { once: true });
     document.dispatchEvent(new CustomEvent(EVENEMENT_TABLEAU));
     bouton.setAttribute('aria-expanded', 'true');
@@ -203,7 +199,6 @@ export function brancherTableau(bouton, contenu) {
   bouton.addEventListener('pointerdown', (evenement) => {
     typeDuDernierPointeur = evenement.pointerType;
   });
-  // Au clavier (Entrée, Espace : detail 0), le focus ira dans la recherche, comme à la souris.
   bouton.addEventListener('click', (evenement) => {
     if (evenement.detail === 0) typeDuDernierPointeur = 'mouse';
     ouvrir();

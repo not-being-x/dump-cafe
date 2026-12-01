@@ -1,4 +1,4 @@
-// EQUPIX 15 : mêmes noms et mêmes valeurs que src/styles/_palette.scss (vérifié par tests/palette.test.js).
+// Copie exacte de src/styles/_palette.scss (vérifiée par tests/palette.test.js).
 export const PALETTE = {
   encre: '#101024',
   ardoise: '#2a2a3a',

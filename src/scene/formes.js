@@ -1,4 +1,3 @@
-// Ellipse pleine en rangées d'1 px : feuilles, pierres, toute forme ronde dessinée en rectangles.
 export function ellipseEnRangees({ cx, cy, rx, ry, couleur }) {
   return Array.from({ length: 2 * ry + 1 }, (_, rang) => {
     const dy = rang - ry;
@@ -7,7 +6,6 @@ export function ellipseEnRangees({ cx, cy, rx, ry, couleur }) {
   });
 }
 
-// Trapèze en rangées d'1 px, du haut (demiLargeurHaut) vers le bas (demiLargeurBas) : pot, abat-jour.
 export function trapezeEnRangees({ cx, y, hauteur, demiLargeurHaut, demiLargeurBas, couleur }) {
   return Array.from({ length: hauteur }, (_, rang) => {
     const proportion = hauteur === 1 ? 0 : rang / (hauteur - 1);
@@ -16,8 +14,6 @@ export function trapezeEnRangees({ cx, y, hauteur, demiLargeurHaut, demiLargeurB
   });
 }
 
-// Motifs de tramage sur une tuile de 2 × 2 : les pixels allumés de la couleur, le reste laisse voir ce qui est dessous.
-// Rendus par un <pattern> SVG : un seul rectangle par palier, quelle que soit sa surface.
 export const MOTIFS = {
   quart: [[0, 0]],
   damier: [[0, 0], [1, 1]],
@@ -26,9 +22,7 @@ export const MOTIFS = {
 
 const PALIERS_D_OMBRE = ['quart', 'damier', 'trois-quarts'];
 
-// Ombre en diagonale dans un cadre largeur × hauteur : elle commence à xEnHaut sur la première rangée et à xEnBas sur
-// la dernière (coin haut-droit le plus sombre si xEnHaut < xEnBas). Trois paliers tramés puis un aplat, par bandes
-// de `pas` rangées : la limite descend en escalier au lieu de colonnes verticales qui feraient une grille.
+// Coin haut-droit le plus sombre si xEnHaut < xEnBas ; la limite descend en escalier, par bandes de `pas` rangées.
 export function ombreEnDiagonale({ largeur, hauteur, xEnHaut, xEnBas, largeurDuPalier, couleur, pas = 2 }) {
   const rectangles = [];
   for (let y = 0; y < hauteur; y += pas) {

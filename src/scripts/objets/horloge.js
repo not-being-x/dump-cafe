@@ -15,11 +15,10 @@ import { brancherCommandes } from './commandes.js';
 import { ecrirePreference, lirePreference } from '../preferences.js';
 
 const CLE_DU_MINUTEUR = 'horloge:minuteur';
-// Un clic simple attend ce délai pour ne pas être confondu avec le premier clic d'un double-clic (comme la radio).
+// Un clic simple attend ce délai : il ne doit pas être le premier clic d'un double-clic.
 const DELAI_DU_DOUBLE_CLIC_EN_MS = 350;
-// Le temps de passer la souris de l'horloge au minuteur.
 const DELAI_AVANT_DE_CACHER_EN_MS = 500;
-// Mise à jour de l'affichage, pas une animation : le temps lui-même vient de l'heure de fin.
+// Affichage seulement : le temps vient de l'heure de fin.
 const INTERVALLE_D_AFFICHAGE_EN_MS = 250;
 
 export function brancherHorloge(bouton) {
@@ -59,7 +58,6 @@ export function brancherHorloge(bouton) {
     document.title = etat.statut === 'arret' ? titreDeLaPage : `${reste} · ${libelle} — ${titreDeLaPage}`;
   };
 
-  // Fin d'une ou de plusieurs phases (retour après une absence) : une seule clochette, puis la phase suivante.
   const avancer = () => {
     const { etat: suivant, phasesTerminees } = avancerLeMinuteur(etat, Date.now());
     if (phasesTerminees > 0) {
@@ -72,8 +70,7 @@ export function brancherHorloge(bouton) {
     afficher();
   };
 
-  // L'intervalle met l'affichage à jour ; une minuterie unique vise la fin de phase : onglet caché, Chrome
-  // ralentit les minuteries enchaînées jusqu'à une par minute, mais une minuterie isolée seulement à une seconde.
+  // Une minuterie isolée vise la fin de phase : onglet caché, Chrome ralentit les minuteries enchaînées à une par minute.
   const suivreLeTemps = () => {
     window.clearInterval(affichage);
     window.clearTimeout(finDePhase);
@@ -109,7 +106,7 @@ export function brancherHorloge(bouton) {
   const commandes = calque.querySelector('[data-commandes="horloge"]');
   const reglages = brancherCommandes(commandes, bouton, {
     zero: () => {
-      // Un vrai clic : le navigateur accorde l'audio ici (un appui long au doigt n'est pas un geste pour lui).
+      // Un vrai clic : un appui long au doigt n'est pas un geste pour le navigateur, qui refuserait l'audio.
       clochette.preparer();
       remettreLeMinuteurAZero();
       reglages.fermer();
@@ -118,9 +115,7 @@ export function brancherHorloge(bouton) {
   const appuiLong = brancherAppuiLong(bouton, () => reglages.ouvrir());
 
   bouton.addEventListener('click', (evenement) => {
-    // Le geste du visiteur : le contexte audio et la clochette se préparent ici, pour sonner plus tard.
     clochette.preparer();
-    // Au toucher, pas de double-clic à attendre (la remise à zéro est dans les commandes) : on agit tout de suite.
     if (appuiLong.agitSansAttendre()) {
       basculerLeMinuteur();
       return;
@@ -163,14 +158,13 @@ export function brancherHorloge(bouton) {
   });
   bouton.addEventListener('focus', afficher);
   bouton.addEventListener('blur', afficher);
-  // Au retour sur l'onglet, on rattrape tout de suite les phases écoulées (les minuteries ralentissent en arrière-plan).
+  // Les minuteries ralentissent en arrière-plan : au retour, on rattrape tout de suite.
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) avancer();
   });
 
   if (etat.statut === 'arret') etat = etatInitialDuMinuteur();
-  // Minuteur repris au rechargement : sans geste, le navigateur refuse l'audio. Le premier geste dans la page
-  // (n'importe où : relâcher un clic ou un toucher, ou une touche) prépare la clochette.
+  // Sans geste depuis le rechargement, le navigateur refuse l'audio : le premier geste prépare la clochette.
   if (etat.statut === 'en-cours') {
     const premierGeste = () => {
       document.removeEventListener('pointerup', premierGeste);

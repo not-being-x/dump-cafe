@@ -2,8 +2,7 @@ import { creerFileDeLecture, morceauEnCours, morceauSuivant, MORCEAUX } from '..
 import { creerTirage } from '../../scene/tirage.js';
 import { CONSTANTE_DE_RAMPE_EN_SECONDES } from './pluie.js';
 
-// Les morceaux sont lus en flux par un élément <audio> branché sur le graphe : décoder 3 minutes en AudioBuffer
-// coûterait environ 70 Mo de mémoire par morceau. Pas de boucle : à la fin d'un morceau, le suivant.
+// En flux par un <audio> : décoder 3 minutes en AudioBuffer coûterait environ 70 Mo par morceau.
 /**
  * @param {AudioContext} contexte
  * @param {{ quandLeMorceauChange?: (morceau: object) => void, quandToutEchoue?: () => void }} [rappels]
@@ -63,7 +62,6 @@ export function creerLecteurDeMusique(contexte, { quandLeMorceauChange = () => {
       sortie.gain.setTargetAtTime(gain, contexte.currentTime, CONSTANTE_DE_RAMPE_EN_SECONDES);
     },
     jouer() {
-      // Chaque demande de lecture repart de zéro : une coupure réseau passée ne condamne pas la station.
       if (!doitJouer) echecsDAffilee = 0;
       doitJouer = true;
       lire();

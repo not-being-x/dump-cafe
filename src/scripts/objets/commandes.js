@@ -1,5 +1,3 @@
-// Commandes secondaires d'un objet (étape 8), ouvertes par l'appui long : chaque bouton appelle son action ;
-// Échap, un geste ailleurs ou 6 s sans geste (clic, touche, focus) les ferment. Le focus revient à l'objet.
 const DELAI_DE_FERMETURE_EN_MS = 6000;
 
 export function brancherCommandes(conteneur, objet, actions) {

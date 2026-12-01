@@ -2,14 +2,12 @@ import { jouePluie, joueMusique, stationSuivante } from './musique.js';
 
 export const NIVEAUX_DE_VOLUME = 5;
 export const NIVEAU_PAR_DEFAUT = 3;
-// Gain maximal modéré : la pluie accompagne, elle ne couvre pas.
 const GAIN_MAXIMAL = 0.6;
 
 function volumeValide(volume) {
   return Number.isInteger(volume) && volume >= 1 && volume <= NIVEAUX_DE_VOLUME ? volume : NIVEAU_PAR_DEFAUT;
 }
 
-// La radio ne s'allume jamais seule : seul le volume est retenu d'une visite à l'autre, la station repart éteinte.
 export function etatInitialDeLaRadio(volumeRetenu) {
   return { station: 'eteinte', volume: volumeValide(volumeRetenu) };
 }
@@ -35,8 +33,6 @@ export function gainPourNiveau(niveau) {
   return GAIN_MAXIMAL * (niveau / NIVEAUX_DE_VOLUME) ** 2;
 }
 
-// La pluie garde le même volume avec ou sans lofi (choix de Romain : à moitié, on ne l'entendait plus) ;
-// la musique est un peu plus présente que la pluie.
 const PART_DE_LA_MUSIQUE = 1.2;
 
 export function gainDeLaPluie(etat) {
@@ -56,7 +52,7 @@ export function bruitBlanc(longueur, tirage) {
   return Float32Array.from({ length: longueur }, () => tirage() * 2 - 1);
 }
 
-// Bruit rose (filtre de Paul Kellet) : plus doux que le blanc, le grain de la pluie qui crépite.
+// Filtre de Paul Kellet.
 export function bruitRose(longueur, tirage) {
   let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
   const echantillons = Float32Array.from({ length: longueur }, () => {
@@ -74,7 +70,6 @@ export function bruitRose(longueur, tirage) {
   return normaliser(echantillons);
 }
 
-// Bruit brun (marche aléatoire amortie) : grave et lisse, la rumeur lointaine de la pluie sur la ville.
 export function bruitBrun(longueur, tirage) {
   let precedent = 0;
   const echantillons = Float32Array.from({ length: longueur }, () => {
@@ -84,8 +79,7 @@ export function bruitBrun(longueur, tirage) {
   return normaliser(echantillons);
 }
 
-// Un tampon joué en boucle « claque » à la reprise si sa fin ne rejoint pas son début : on fond les derniers
-// échantillons dans les premiers. Le tampon rendu est plus court de longueurDuFondu.
+// Un tampon en boucle claque à la reprise si sa fin ne rejoint pas son début : on fond la fin dans le début.
 export function bouclerSansCouture(echantillons, longueurDuFondu) {
   const longueur = echantillons.length - longueurDuFondu;
   const boucle = echantillons.slice(0, longueur);
@@ -96,8 +90,6 @@ export function bouclerSansCouture(echantillons, longueurDuFondu) {
   return boucle;
 }
 
-// Molette : les deltaY de la souris (positifs vers le bas) sont cumulés ; chaque cran fait un palier de volume.
-// cumulVersLeHaut > 0 monte le volume. Renvoie le nombre de paliers entiers et le reste à garder pour la suite.
 export const CRAN_DE_MOLETTE = 50;
 
 export function paliersDeMolette(cumulVersLeHaut, cran = CRAN_DE_MOLETTE) {
@@ -110,7 +102,6 @@ export function changerLeVolumeDe(etat, paliers) {
   return { ...etat, volume };
 }
 
-// Barres de l'indicateur de volume, en pixels d'interface : de plus en plus hautes, pleines jusqu'au volume.
 export function barresDeVolume(volume) {
   return Array.from({ length: NIVEAUX_DE_VOLUME }, (_, rang) => ({ hauteur: 3 + 2 * rang, pleine: rang < volume }));
 }

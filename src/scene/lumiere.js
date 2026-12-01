@@ -4,7 +4,6 @@ import { couleurEnZones } from './tramage.js';
 
 export { LAMPE, LUMIERE };
 
-// Socle, pied fin, abat-jour en escalier (bord bas orange), ampoule sous l'abat-jour.
 export function formesDeLaLampe(composition = PAYSAGE) {
   const { x, abatJourY, abatJourHauteur, ampouleY, socleY } = composition.lampe;
   const marches = Array.from({ length: abatJourHauteur }, (_, rang) => {
@@ -30,8 +29,6 @@ function estDansLeCadreDeLaFenetre(x, y, { fenetre }) {
   return x >= fenetre.x - e && x < fenetre.x + fenetre.largeur + e && y >= fenetre.y - e && y < fenetre.y + fenetre.hauteur + e;
 }
 
-// L'abat-jour renvoie la lumière vers le bas : un faisceau de l'ampoule jusqu'au plateau,
-// plus clair près de l'ampoule et sur son axe, qui s'atténue vers la table et vers ses bords.
 function niveauDuCone(x, y, { lampe, yDuPlateau }, reglages) {
   const debutY = lampe.ampouleY + 1;
   if (y < debutY) return 0;
@@ -43,13 +40,11 @@ function niveauDuCone(x, y, { lampe, yDuPlateau }, reglages) {
   return (1 - ecart) ** reglages.cone.douceur * attenuation;
 }
 
-// Une aura chaude autour de l'abat-jour, qui décroît avec la distance.
 function niveauDeLaLueur(x, y, { lampe }, reglages) {
   const distance = Math.hypot(x - lampe.x, (y - lampe.ampouleY) * reglages.lueur.ecrasementVertical);
   return Math.max(0, reglages.lueur.force * (1 - distance / reglages.lueur.rayon));
 }
 
-// Rectangle hors duquel la lampe n'éclaire rien : la lueur, et le cône à hauteur du plateau.
 function porteeDeLaLampe({ lampe, yDuPlateau, taille }, reglages) {
   const demiLargeurDuCone = reglages.cone.demiLargeurInitiale + (yDuPlateau - lampe.ampouleY) * reglages.cone.ouverture;
   const demiLargeur = Math.ceil(Math.max(reglages.lueur.rayon, demiLargeurDuCone));
@@ -61,14 +56,11 @@ function porteeDeLaLampe({ lampe, yDuPlateau, taille }, reglages) {
   };
 }
 
-// Niveau de lumière d'un pixel du mur, de 0 (pénombre) à 1 (au pied de l'ampoule).
 export function niveauDeLumiere(x, y, composition = PAYSAGE, reglages = LUMIERE) {
   if (y >= composition.yDuPlateau || estDansLeCadreDeLaFenetre(x, y, composition)) return 0;
   return Math.min(1, Math.max(niveauDuCone(x, y, composition, reglages), niveauDeLaLueur(x, y, composition, reglages)));
 }
 
-// Vieux-rose près de l'ampoule, prune (à peine plus chaud que le mur) dans le reste du faisceau,
-// chaque passage fondu en damier : pas de contour net, pas d'aplat uniforme.
 export function couleurDeLaLumiere(x, y, composition = PAYSAGE, reglages = LUMIERE) {
   const niveau = niveauDeLumiere(x, y, composition, reglages);
   if (niveau === 0) return null;
@@ -91,7 +83,6 @@ export function pixelsDeLaLumiere(composition = PAYSAGE, reglages = LUMIERE) {
   return pixels;
 }
 
-// Flaque sur le plateau, dans le prolongement du cône : ambre, orange, puis bois sur le plateau dans l'ombre.
 export function flaqueSurLePlateau(composition = PAYSAGE) {
   const { lampe } = composition;
   const plateau = composition.table[0];
@@ -112,7 +103,6 @@ export function flaqueSurLePlateau(composition = PAYSAGE) {
   return rectangles;
 }
 
-// L'écran du laptop éclaire aussi la table juste devant lui : une lueur bleutée tramée qui s'estompe vers l'avant.
 export function lueurDeLEcran(composition = PAYSAGE) {
   const dalle = composition.dalleDuLaptop;
   const centre = dalle.x + Math.floor(dalle.largeur / 2);

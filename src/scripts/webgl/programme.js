@@ -1,5 +1,4 @@
-// WebGL 1, sans bibliothèque (décision 0010) : un rectangle plein cadre, un shader de fragments, des uniformes.
-// Toute erreur (pas de WebGL, shader qui ne compile pas) remonte : l'appelant garde alors le rendu de repli.
+// Toute erreur remonte : l'appelant garde alors son rendu de repli.
 
 const SOMMETS_PLEIN_CADRE = `
 attribute vec2 aPosition;
@@ -17,7 +16,7 @@ precision mediump float;
 #endif
 `;
 
-// Rend le contexte au navigateur (effet abandonné) : le nombre de contextes WebGL ouverts est limité.
+// Le nombre de contextes WebGL ouverts est limité.
 export function libererContexteGL(gl) {
   gl?.getExtension('WEBGL_lose_context')?.loseContext();
 }
@@ -42,7 +41,6 @@ function compilerShader(gl, type, source) {
 
 const tampons = new WeakMap();
 
-// Rend au GPU un programme, son tampon et ses textures : un effet arrêté (rotation du téléphone) ne laisse rien derrière lui.
 export function libererProgramme(gl, programme, textures = []) {
   for (const texture of textures) gl.deleteTexture(texture);
   const tampon = tampons.get(programme);
@@ -96,7 +94,6 @@ export function regler(gl, programme, uniformes) {
   }
 }
 
-// Texture « pixel art » : pas de lissage, pas de mipmap ; mise à jour depuis un canvas 2D.
 export function creerTexture(gl, unite = 0) {
   const texture = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0 + unite);
@@ -119,7 +116,6 @@ export function dessinerPleinCadre(gl) {
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 
-// Couleur de la palette (#rrggbb) en vec3 entre 0 et 1, pour les uniformes.
 export function enVec3(hexadecimal) {
   const valeur = Number.parseInt(hexadecimal.slice(1), 16);
   return [((valeur >> 16) & 255) / 255, ((valeur >> 8) & 255) / 255, (valeur & 255) / 255];

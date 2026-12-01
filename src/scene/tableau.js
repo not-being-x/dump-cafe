@@ -1,12 +1,11 @@
 import { LIEN_GITHUB } from './liens.js';
 
-// Le tableau noir, page de démarrage (V2, décision 0015) : favoris, heure et date, progression AniList.
 export const FAVORIS_PAR_DEFAUT = [{ texte: 'github', adresse: LIEN_GITHUB }];
 export const NOMBRE_MAXIMAL_DE_FAVORIS = 12;
 const LONGUEUR_MAXIMALE_DU_TEXTE = 20;
 const LONGUEUR_MAXIMALE_DE_L_ADRESSE = 200;
 
-// Un favori sûr ou null : texte de 1 à 20 caractères, adresse http(s) seulement (jamais javascript: ni data:).
+// http(s) seulement : jamais javascript: ni data:.
 export function normaliserFavori(texte, adresse) {
   if (typeof texte !== 'string' || typeof adresse !== 'string') return null;
   const texteNettoye = texte.trim().replace(/\s+/g, ' ');
@@ -33,7 +32,6 @@ export function retirerFavori(favoris, rang) {
   return favoris.filter((_, i) => i !== rang);
 }
 
-// sens : -1 pour monter, +1 pour descendre ; rien ne bouge aux extrémités.
 export function deplacerFavori(favoris, rang, sens) {
   const cible = rang + sens;
   if (rang < 0 || rang >= favoris.length || cible < 0 || cible >= favoris.length) return favoris;
@@ -42,7 +40,6 @@ export function deplacerFavori(favoris, rang, sens) {
   return copie;
 }
 
-// Ce qui vient du stockage du navigateur est relu et filtré ; une liste absente ou abîmée redonne la liste par défaut.
 export function lireFavoris(brut) {
   if (!Array.isArray(brut)) return FAVORIS_PAR_DEFAUT;
   return brut
