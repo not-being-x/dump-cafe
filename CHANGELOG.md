@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.6.0] - 2026-12-01
+
+### Nouveautés
+
+- **laptop** : transformer l'écran du laptop en IDE (CodeMirror, JetBrains Mono) (7ed4b01)
+
 ## [1.5.0] - 2026-12-01
 
 ### Nouveautés
