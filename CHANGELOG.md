@@ -2,6 +2,16 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.7.0] - 2026-12-01
+
+### Nouveautés
+
+- **laptop** : ne garder que les défis interactifs et ajouter 16 modèles (0ff93a7)
+
+### Maintenance
+
+- installer les dépendances sans leurs scripts (e7e8b5c)
+
 ## [1.6.0] - 2026-12-01
 
 ### Nouveautés
