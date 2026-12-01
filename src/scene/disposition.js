@@ -145,10 +145,10 @@ export const OBJETS = [
       { x: 0, y: 0, largeur: 1, hauteur: 22, couleur: 'orange' },
       { x: 2, y: 2, largeur: 16, hauteur: 16, couleur: 'bois' },
       { x: 2, y: 2, largeur: 1, hauteur: 16, couleur: 'ambre' },
-      { x: 9, y: 5, largeur: 2, hauteur: 6, couleur: 'encre' },
-      { x: 9, y: 9, largeur: 5, hauteur: 2, couleur: 'encre' },
+      // Axe des aiguilles ; l'aiguille du minuteur (AIGUILLES_DE_L_HORLOGE) est posée par-dessus.
+      { x: 9, y: 9, largeur: 2, hauteur: 2, couleur: 'encre' },
     ],
-    etat: 'travaux',
+    etat: 'actif',
   },
   {
     id: 'tableau',
@@ -227,6 +227,26 @@ export const OBJETS = [
 export function insetDeLaVitre({ x, y, largeur, hauteur } = FENETRE) {
   return `inset(${y}px ${LARGEUR_SCENE - x - largeur}px ${HAUTEUR_SCENE - y - hauteur}px ${x}px)`;
 }
+
+// Aiguille du minuteur Pomodoro, relative au cadre de l'horloge : 8 positions depuis midi, dans le sens horaire,
+// autour de l'axe (9, 9, 2 × 2). Droites de 2 px d'épaisseur, diagonales en marches de 2 × 2.
+export const AIGUILLES_DE_L_HORLOGE = [
+  [{ x: 9, y: 4, largeur: 2, hauteur: 5 }],
+  [{ x: 11, y: 7, largeur: 2, hauteur: 2 }, { x: 13, y: 5, largeur: 2, hauteur: 2 }],
+  [{ x: 11, y: 9, largeur: 5, hauteur: 2 }],
+  [{ x: 11, y: 11, largeur: 2, hauteur: 2 }, { x: 13, y: 13, largeur: 2, hauteur: 2 }],
+  [{ x: 9, y: 11, largeur: 2, hauteur: 5 }],
+  [{ x: 7, y: 11, largeur: 2, hauteur: 2 }, { x: 5, y: 13, largeur: 2, hauteur: 2 }],
+  [{ x: 4, y: 9, largeur: 5, hauteur: 2 }],
+  [{ x: 7, y: 7, largeur: 2, hauteur: 2 }, { x: 5, y: 5, largeur: 2, hauteur: 2 }],
+];
+
+// Minuteur en interface fine, au-dessus de l'horloge, ancré à gauche (le texte change, la position reste entière) ;
+// il part 15 px avant l'horloge pour que « 25:00 · pause longue » (106 px d'interface plus les marges) tienne dans la scène.
+const HORLOGE = OBJETS.find((objet) => objet.id === 'horloge');
+if (!HORLOGE) throw new Error('l’horloge manque dans OBJETS');
+const X_DU_MINUTEUR = HORLOGE.x - 15;
+export const MINUTEUR_DE_L_HORLOGE = { x: X_DU_MINUTEUR, y: 12, largeurMaximaleInterface: 2 * (LARGEUR_SCENE - 2 - X_DU_MINUTEUR) };
 
 // Zone de la vapeur (effet WebGL, décision 0010) : centrée sur le corps de la tasse (9 px depuis x + 1), jusqu'à son bord.
 function zoneDeLaVapeur({ x, y }, largeur = 25, hauteur = 34) {

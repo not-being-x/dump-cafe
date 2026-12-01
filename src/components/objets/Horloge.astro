@@ -1,0 +1,56 @@
+---
+import Objet from './Objet.astro';
+import { AIGUILLES_DE_L_HORLOGE, MINUTEUR_DE_L_HORLOGE, OBJETS } from '../../scene/disposition.js';
+import { DUREES_EN_SECONDES, formaterLeTemps, libelleDeLaPhase } from '../../scene/pomodoro.js';
+
+const horloge = OBJETS.find((objet) => objet.id === 'horloge');
+if (!horloge) throw new Error('l’horloge manque dans OBJETS');
+const positionDeLHorloge = `left: ${horloge.x}px; top: ${horloge.y}px;`;
+const tempsInitial = formaterLeTemps(DUREES_EN_SECONDES.travail * 1000);
+---
+
+<Objet objet={horloge} interrupteur aidesDescriptives="minuteur-horloge aide-horloge" raccourcis="R" />
+<!-- L'aiguille du minuteur, dessinée par-dessus le cadran (pixels de la scène) : une seule position affichée. -->
+<svg
+  class="horloge__aiguilles"
+  style={positionDeLHorloge}
+  width={horloge.largeur}
+  height={horloge.hauteur}
+  viewBox={`0 0 ${horloge.largeur} ${horloge.hauteur}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+  data-position="0"
+>
+  {
+    AIGUILLES_DE_L_HORLOGE.map((aiguille, position) => (
+      <g class="horloge__aiguille" data-position={position}>
+        {aiguille.map((r) => (
+          <rect x={r.x} y={r.y} width={r.largeur} height={r.hauteur} />
+        ))}
+      </g>
+    ))
+  }
+</svg>
+<span id="aide-horloge" class="visuellement-cache">
+  Minuteur Pomodoro : 25 minutes de travail, 5 de pause, une pause longue de 15 minutes tous les 4 cycles. Clic : démarrer, mettre
+  en pause, reprendre. Double-clic ou touche R : remettre à zéro.
+</span>
+<span class="visuellement-cache" aria-live="polite" data-annonce-horloge></span>
+
+<p
+  class="interface-fine horloge__minuteur"
+  id="minuteur-horloge"
+  style={`left: ${MINUTEUR_DE_L_HORLOGE.x}px; top: ${MINUTEUR_DE_L_HORLOGE.y}px;`}
+  data-visible="false"
+  data-statut="arret"
+>
+  <span data-temps>{tempsInitial}</span>{' · '}<span data-phase>{libelleDeLaPhase({ phase: 'travail', cycle: 1 })}</span>
+</p>
+
+<script>
+  import { brancherHorloge } from '../../scripts/objets/horloge.js';
+
+  const bouton = document.querySelector('[data-objet="horloge"]');
+  if (bouton instanceof HTMLButtonElement) brancherHorloge(bouton);
+</script>

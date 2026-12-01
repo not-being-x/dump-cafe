@@ -2,6 +2,22 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Étape 5 : l'horloge Pomodoro
+
+**Fait**
+
+- Tranché par Romain : 25/5 min, pause longue de 15 min tous les 4 cycles, fixes ; clochette de porte de café en fin de phase ; la musique continue.
+- `src/scene/pomodoro.js` (pur, testé) : temps calculé depuis une heure de fin (juste onglet caché ou après une veille), enchaînement automatique, rattrapage des phases écoulées (une seule clochette au retour), aiguille en 8 positions, état sauvegardé relu et validé.
+- Horloge active : clic pour démarrer, mettre en pause ou reprendre (`aria-pressed`, annonce `aria-live`), double-clic ou R pour remettre à zéro ; aiguille du minuteur par-dessus le cadran ; minuteur `MM:SS · phase` en interface fine au-dessus de l'horloge ; temps restant dans le titre de l'onglet.
+- Audio : `src/scripts/audio/contexte.js` (un seul `AudioContext`, retenu par la radio ou l'horloge, suspendu quand plus personne ne joue) ; clochette générée en Web Audio (trois tintements, partiels inharmoniques) en attendant le fichier et en repli ; après un rechargement en cours de phase, le premier geste dans la page prépare l'audio.
+- Revue `gardien-de-la-scene` suivie : la clochette ne sonne qu'après un geste (sinon la fin de phase reste visuelle et annoncée) ; `preparer()` retient puis libère le contexte ; minuterie unique visant la fin de phase (onglet caché, Chrome ralentit les minuteries enchaînées) ; premier geste au relâcher ou au clavier (mobile) ; R annule un clic en attente ; la radio libère le contexte quand l'audio est refusé ; `aria-keyshortcuts` (R, N) ; position du minuteur déduite de l'horloge, 1 px de marge. Question ouverte : remettre à l'arrêt un minuteur oublié pendant une longue absence ?
+- Vérifié : tests, `validate` ; Chrome : démarrage, annonce, titre ; fin de phase forcée (travail 4/4 → pause longue, annonce, titre, aiguille remise à midi) ; la clochette tient le contexte pendant qu'elle sonne puis le rend.
+
+**Reste**
+
+- Romain : trouver le son de clochette (CC0 ou CC BY, Ogg, moins de 3 s et 100 Ko). Puis licence vérifiée, ligne dans `docs/credits.md`, fichier `public/audio/clochette.ogg` ; s'il est en CC BY, crédit visible au survol de l'horloge.
+- Release 0.4.0 (effets WebGL, laptop, Pomodoro).
+
 ## 30/11/2026 — Effets WebGL : vitre vivante, vapeur, lumière vivante
 
 **Fait**

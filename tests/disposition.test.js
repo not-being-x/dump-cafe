@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  AIGUILLES_DE_L_HORLOGE,
   APPUI_DE_FENETRE,
   BANDES_DU_PROLONGEMENT,
   COULEUR_DU_MUR,
@@ -14,6 +15,7 @@ import {
   INDICATEUR_DE_VOLUME,
   CREDITS_DE_LA_RADIO,
   NOTES_DE_LA_RADIO,
+  MINUTEUR_DE_L_HORLOGE,
   alignementDeLaBulle,
   degradeDuProlongement,
   insetDeLaVitre,
@@ -21,6 +23,7 @@ import {
 } from '../src/scene/disposition.js';
 import { readFileSync } from 'node:fs';
 import { PALETTE } from '../src/scene/palette.js';
+import { largeurDuTexte } from '../src/scene/texte.js';
 
 const estEntier = (r) => [r.x, r.y, r.largeur, r.hauteur].every(Number.isInteger);
 const estDans = (r, cadre) =>
@@ -203,9 +206,9 @@ describe('finitions : pas de contact pile, reflets, ombre du tableau', () => {
 describe('radio active', () => {
   const radio = OBJETS.find((o) => o.id === 'radio');
 
-  it('est le premier objet actif, les autres restent en travaux', () => {
+  it('est active avec l’horloge, les autres restent en travaux', () => {
     expect(radio.etat).toBe('actif');
-    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio']);
+    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio', 'horloge']);
   });
 
   it('a un voyant repérable par sa classe, éteint par défaut', () => {
@@ -228,4 +231,21 @@ describe('radio active', () => {
     expect(CREDITS_DE_LA_RADIO.y).toBeGreaterThan(radio.y + radio.hauteur);
   });
 
+});
+
+describe('horloge Pomodoro', () => {
+  const horloge = OBJETS.find((o) => o.id === 'horloge');
+  const cadran = { x: 2, y: 2, largeur: 16, hauteur: 16 };
+
+  it('a 8 positions d’aiguille, toutes dans le cadran', () => {
+    expect(AIGUILLES_DE_L_HORLOGE).toHaveLength(8);
+    for (const aiguille of AIGUILLES_DE_L_HORLOGE) for (const r of aiguille) expect(estDans(r, cadran)).toBe(true);
+  });
+
+  it('place le minuteur au-dessus de l’horloge, sous le plafond, et le texte le plus long tient dans la scène', () => {
+    expect(MINUTEUR_DE_L_HORLOGE.y).toBeGreaterThanOrEqual(10);
+    expect(MINUTEUR_DE_L_HORLOGE.y + 6).toBeLessThanOrEqual(horloge.y - 2);
+    expect(largeurDuTexte('25:00 · pause longue') + 6).toBeLessThan(MINUTEUR_DE_L_HORLOGE.largeurMaximaleInterface);
+    expect(MINUTEUR_DE_L_HORLOGE.x + MINUTEUR_DE_L_HORLOGE.largeurMaximaleInterface / 2).toBeLessThanOrEqual(LARGEUR_SCENE - 2);
+  });
 });

@@ -116,6 +116,14 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Tester l'horloge Pomodoro (étape 5)
+
+1. Survol ou focus : minuteur `25:00 · travail 1/4` au-dessus de l'horloge (interface fine).
+2. Clic : le minuteur démarre (titre de l'onglet `24:59 · travail 1/4 — dump-cafe`, aiguille qui avance d'un huitième toutes les 3 min 7 s) ; clic : en pause (temps en vieux-rose) ; clic : reprise. Double-clic ou R : remise à zéro.
+3. Fin de phase sans attendre, dans la console : `localStorage.setItem('dump-cafe:horloge:minuteur', JSON.stringify({ phase: 'travail', cycle: 4, statut: 'en-cours', finA: Date.now() + 4000, resteEnMs: 1500000 }))`, recharger, cliquer une fois dans la page : 4 s plus tard, la clochette sonne et la pause longue commence.
+4. Recharger en cours de phase : le minuteur reprend. Onglet caché pendant une fin de phase : au retour, la bonne phase et une seule clochette.
+5. Radio allumée en même temps : la musique continue ; radio éteinte, la clochette sonne quand même.
+
 ### Tester les effets WebGL (décision 0010)
 
 1. Vitre : des gouttes s'accrochent, grossissent, glissent en zigzag et fusionnent ; la ville y apparaît inversée, avec un reflet clair. Buée légère en bas de la vitre.

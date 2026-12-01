@@ -150,3 +150,28 @@
     color: $vieux-rose;
   }
 }
+
+// Minuteur de l'horloge (étape 5) : visible tant qu'il tourne ou est en pause, au survol et au focus sinon.
+// Ancré à gauche : le texte change, la position reste sur des pixels entiers.
+.horloge__minuteur {
+  padding: 0 3px;
+  background: $encre;
+  color: $creme;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  font-kerning: none;
+  line-height: 11px;
+  white-space: nowrap;
+
+  &[data-visible='false'] {
+    visibility: hidden;
+  }
+
+  [data-phase] {
+    color: $vieux-rose;
+  }
+
+  &[data-statut='en-pause'] [data-temps] {
+    color: $vieux-rose;
+  }
+}

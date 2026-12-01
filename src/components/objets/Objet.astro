@@ -2,8 +2,9 @@
 import Rectangles from '../Rectangles.astro';
 import { rectangleDeLaBulle } from '../../scene/disposition.js';
 
-// interrupteur : l'objet s'allume et s'éteint (aria-pressed) ; aidesDescriptives : id d'un texte d'aide (aria-describedby).
-const { objet, interrupteur = false, aidesDescriptives } = Astro.props;
+// interrupteur : l'objet s'allume et s'éteint (aria-pressed) ; aidesDescriptives : id d'un texte d'aide (aria-describedby) ;
+// raccourcis : touches propres à l'objet (aria-keyshortcuts).
+const { objet, interrupteur = false, aidesDescriptives, raccourcis } = Astro.props;
 const estEnTravaux = objet.etat === 'travaux';
 const position = `left: ${objet.x}px; top: ${objet.y}px; width: ${objet.largeur}px; height: ${objet.hauteur}px;`;
 
@@ -21,6 +22,7 @@ const positionDeLaBulle = `left: ${bulle.x - objet.x}px; top: ${bulle.y - objet.
   aria-label={estEnTravaux ? `${objet.libelle}, fermé pour travaux` : objet.libelle}
   aria-pressed={interrupteur ? 'false' : undefined}
   aria-describedby={aidesDescriptives}
+  aria-keyshortcuts={raccourcis}
   style={position}
 >
   <Rectangles rectangles={objet.formes} largeur={objet.largeur} hauteur={objet.hauteur} class="objet__forme" nom={objet.id} />

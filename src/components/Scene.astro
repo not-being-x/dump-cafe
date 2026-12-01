@@ -2,12 +2,13 @@
 import Decor from './Decor.astro';
 import Exterieur from './Exterieur.astro';
 import Objet from './objets/Objet.astro';
+import Horloge from './objets/Horloge.astro';
 import Radio from './objets/Radio.astro';
 import { OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
 
 // Repère de la scène : 320 × 180. Chaque calque y place ses éléments en pixels de la scène.
 // Un objet actif a son propre composant (objet, interface fine, comportement) ; les autres passent par Objet.
-const COMPOSANTS_DES_OBJETS = { radio: Radio };
+const COMPOSANTS_DES_OBJETS = { radio: Radio, horloge: Horloge };
 const decoupeDeLaVitre = `clip-path: ${insetDeLaVitre()};`;
 const prolongement = `background: ${degradeDuProlongement()};`;
 ---

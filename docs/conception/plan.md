@@ -11,7 +11,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 3 | Pluie | Pluie simple sur le canvas (niveau 1) : ~120 gouttes en biais, pause onglet caché, mouvement réduit | 0.2.0 | fait |
 | 4a | Radio : la pluie | La radio est la commande (clic, molette, flèches ; décision 0007), indicateur de volume et notes en interface fine ; vraie pluie enregistrée (InspectorJ, CC BY 4.0, mention au survol ; décision 0008), pluie générée en repli | — | fait |
 | 4b | Radio : le lofi | Stations au clic (pluie, lofi, pluie + lofi), 15 morceaux (Purrple Cat City Nights, Coffee Jazz Lofi, 3 HoliznaCC0) en Opus lus en flux, enchaînement aléatoire, morceau suivant (double-clic, N), crédits visibles du morceau en cours (décision 0009) | 0.3.0 | fait |
-| 5 | Horloge Pomodoro | Minuteur discret en style pixel, cycles travail/pause, état gardé (`localStorage` protégé) | 0.3.0 | à faire |
+| 5 | Horloge Pomodoro | L'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions, minuteur en interface fine, titre de l'onglet ; clochette de porte de café à chaque fin de phase ; état gardé (`localStorage` protégé) | 0.4.0 | fait (son de clochette définitif à ajouter) |
 | 6 | Tasse et objets en travaux | Vapeur animée (**faite** en WebGL, décision 0010) ; laptop et tableau noir « fermé pour travaux » au survol (déjà en place) | — | en partie faite |
 | 7 | Petits bonus | `rel="me"` Mastodon, compteur de cafés (selon décision) | 0.4.0 | à faire |
 | 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas ; mention d'attribution de la pluie accessible au toucher (sans survol) | 0.5.0 | à faire |

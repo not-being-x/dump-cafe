@@ -9,6 +9,7 @@ import {
   gainDeLaPluie,
   paliersDeMolette,
 } from '../../scene/radio.js';
+import { libererLeContexte, obtenirContexteAudio, retenirLeContexte } from '../audio/contexte.js';
 import { creerLecteurDeMusique } from '../audio/musique.js';
 import { CONSTANTE_DE_RAMPE_EN_SECONDES, creerSonDePluie } from '../audio/pluie.js';
 import { ecrirePreference, lirePreference } from '../preferences.js';
@@ -134,8 +135,8 @@ export function brancherRadio(bouton) {
   // l'audio que dans la pile du clic. Les sources démarrent muettes ; appliquerLeSon règle ensuite les gains.
   const preparerLAudio = (station) => {
     if (station === 'eteinte') return;
-    contexte ??= new AudioContext();
-    contexte.resume();
+    contexte = obtenirContexteAudio();
+    retenirLeContexte('radio');
     if (jouePluie(station)) pluie ??= creerSonDePluie(contexte);
     if (joueMusique(station)) {
       musique ??= creerLecteurDeMusique(contexte, { quandLeMorceauChange, quandToutEchoue });
@@ -157,7 +158,7 @@ export function brancherRadio(bouton) {
     pauseApresLaRampe = window.setTimeout(() => {
       if (generation !== generationDuSon) return;
       if (!joueMusique(etat.station)) musique?.mettreEnPause();
-      if (!estAllumee(etat)) contexte?.suspend();
+      if (!estAllumee(etat)) libererLeContexte('radio');
     }, DELAI_APRES_LA_RAMPE_EN_MS);
   }
 
@@ -182,6 +183,7 @@ export function brancherRadio(bouton) {
     afficherLInterface();
     // Si le navigateur refuse l'audio, la radio revient éteinte plutôt que d'afficher un voyant allumé sans son.
     appliquerLeSon().catch(() => {
+      libererLeContexte('radio');
       pluie = null;
       etat = { ...etat, station: 'eteinte' };
       afficherLEtat();

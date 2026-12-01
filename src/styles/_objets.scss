@@ -72,3 +72,20 @@
     fill: $ambre;
   }
 }
+
+// Horloge : une seule position d'aiguille affichée, celle du minuteur ; elle saute d'une position à l'autre.
+.horloge__aiguilles {
+  position: absolute;
+  pointer-events: none;
+}
+
+.horloge__aiguille {
+  display: none;
+  fill: $encre;
+}
+
+@for $position from 0 through 7 {
+  .horloge__aiguilles[data-position='#{$position}'] .horloge__aiguille[data-position='#{$position}'] {
+    display: inline;
+  }
+}
