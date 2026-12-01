@@ -155,6 +155,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Notes de version (section du CHANGELOG)
         run: |
@@ -166,7 +168,8 @@ jobs:
           ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md"
 
-      - uses: softprops/action-gh-release@v3
+      # Épinglée sur un commit (v3.0.5) : une action tierce qui publie avec contents: write ne change pas sans nous.
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
         with:
           name: ${{ github.ref_name }}
           body_path: ${{ runner.temp }}/notes.md
@@ -194,16 +197,23 @@ jobs:
         id: secrets
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           if [ -z "$HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_KEY" ] || [ -z "$DEPLOY_PATH" ]; then
             echo "::notice::Secrets HOST/USER/SSH_KEY/DEPLOY_PATH absents : pas de déploiement (la GitHub Release est créée)"
             echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$SITE_URL" ]; then
+            # Sans SITE_URL, ni vérification ni rollback : on ne met pas en ligne à l'aveugle.
+            echo "::error::Variable SITE_URL absente : déploiement refusé"
+            exit 1
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v7
         if: steps.secrets.outputs.enabled == 'true'
+        with:
+          persist-credentials: false
 
       - uses: actions/download-artifact@v8
         if: steps.secrets.outputs.enabled == 'true'
@@ -225,7 +235,7 @@ jobs:
 
       - name: Résumé
         if: steps.secrets.outputs.enabled == 'true'
-        run: echo "### Déployé ${GITHUB_REF_NAME} dans \`$DEPLOY_PATH/current\`" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "### Déployé ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
 
   verify:
     name: Verify
@@ -236,6 +246,8 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Test de fumée du site en ligne
         if: env.SITE_URL != ''
@@ -260,10 +272,14 @@ jobs:
     needs: [deploy, verify]
     if: failure() && needs.deploy.outputs.deployed == 'true'
     runs-on: ubuntu-latest
+    # Les secrets de déploiement vivent dans l'environnement production.
+    environment: production
     env:
       DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Clé et hôte SSH
         env:

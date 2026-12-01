@@ -9,4 +9,8 @@ RewriteRule ^cafes/?$ cafes.php [L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # HTTPS seulement pendant un an (le .dev l'impose déjà) ; sans preload ni sous-domaines, réversible.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # PHP pose X-Powered-By dans la table normale des en-têtes (pas « always ») : on la retire là.
+  Header unset X-Powered-By
 </IfModule>
