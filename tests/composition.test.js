@@ -5,6 +5,7 @@ import { flaqueSurLePlateau, formesDeLaLampe, niveauDeLumiere, pixelsDeLaLumiere
 import { genererExterieur, rectanglesDansLOrdre } from '../src/scene/exterieur.js';
 import { PALETTE } from '../src/scene/palette.js';
 import { largeurDuTexte } from '../src/scene/texte.js';
+import { rectangleDuRebordDuTableau } from '../src/scene/composition.js';
 
 const estEntier = (r) => [r.x, r.y, r.largeur, r.hauteur].every(Number.isInteger);
 const estDans = (r, cadre) => r.x >= cadre.x && r.y >= cadre.y && r.x + r.largeur <= cadre.x + cadre.largeur && r.y + r.hauteur <= cadre.y + cadre.hauteur;
@@ -136,5 +137,25 @@ describe.each(Object.values(COMPOSITIONS))('craie du tableau, composition $nom',
     expect(y).toBe(tableau.y + 2);
     expect(x + largeurCraie / 4).toBe(tableau.x + tableau.largeur - 2);
     expect(y + hauteurCraie / 4).toBe(tableau.y + tableau.hauteur - 2);
+  });
+});
+
+describe.each(Object.values(COMPOSITIONS))('rebord du tableau, composition $nom', (composition) => {
+  const tableau = composition.objets.find((o) => o.id === 'tableau');
+  const rebord = rectangleDuRebordDuTableau(tableau);
+
+  it('se pose sous le tableau, dans la scène, loin de la lampe et de la table', () => {
+    expect(rebord.y).toBeGreaterThanOrEqual(tableau.y + tableau.hauteur - 1);
+    expect(rebord.x).toBeGreaterThanOrEqual(0);
+    expect(rebord.x + rebord.largeur).toBeLessThanOrEqual(composition.taille.largeur);
+    const { x, abatJourY, abatJourHauteur } = composition.lampe;
+    const demiLargeur = 2 + abatJourHauteur;
+    const abatJour = { x: x - demiLargeur, y: abatJourY - 1, largeur: 2 * demiLargeur + 1, hauteur: abatJourHauteur + 1 };
+    const separesDe2px =
+      rebord.x + rebord.largeur + 2 <= abatJour.x ||
+      abatJour.x + abatJour.largeur + 2 <= rebord.x ||
+      rebord.y + rebord.hauteur + 2 <= abatJour.y;
+    expect(separesDe2px).toBe(true);
+    expect(rebord.y + rebord.hauteur).toBeLessThanOrEqual(composition.yDuPlateau - 2);
   });
 });

@@ -115,6 +115,12 @@ const SPRITES = {
       { x: 6, y: 8, largeur: 30, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
       { x: 6, y: 14, largeur: 22, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
       { x: 6, y: 20, largeur: 26, hauteur: 1, couleur: 'sauge', classe: 'tableau__griffonnage' },
+      ...[
+        { x: 8, y: 30, largeur: 13 },
+        { x: 11, y: 31, largeur: 7 },
+        { x: 26, y: 40, largeur: 9 },
+        { x: 12, y: 45, largeur: 5 },
+      ].map((trace) => ({ ...trace, hauteur: 1, couleur: 'sauge', motif: 'damier', classe: 'tableau__griffonnage' })),
     ],
     etat: 'actif',
   },
@@ -192,6 +198,28 @@ function rangeesDuMur(yDuPlateau) {
   ]);
 }
 
+function grainDuCadre({ x, y, largeur, hauteur }) {
+  return [
+    ...[14, 37, 61].map((dx) => ({ x: x + dx, y: y - 1, largeur: 3, hauteur: 1, couleur: 'prune' })),
+    ...[25, 50].map((dx) => ({ x: x + dx, y: y + hauteur, largeur: 2, hauteur: 1, couleur: 'prune' })),
+    ...[12, 33].map((dy) => ({ x: x + largeur + 1, y: y + dy, largeur: 1, hauteur: 2, couleur: 'prune' })),
+  ];
+}
+
+function rebordDuTableau({ x, y, largeur, hauteur }) {
+  const yDuRebord = y + hauteur + 1;
+  return [
+    { x: x - 3, y: yDuRebord, largeur: largeur + 6, hauteur: 2, couleur: 'bois' },
+    { x: x - 3, y: yDuRebord + 2, largeur: largeur + 6, hauteur: 1, couleur: 'prune' },
+    { x: x + 8, y: yDuRebord - 1, largeur: 4, hauteur: 1, couleur: 'creme' },
+    { x: x + 20, y: yDuRebord - 1, largeur: 6, hauteur: 1, couleur: 'encre' },
+  ];
+}
+
+export function rectangleDuRebordDuTableau({ x, y, largeur, hauteur }) {
+  return { x: x - 3, y: y + hauteur - 1, largeur: largeur + 6, hauteur: 5 };
+}
+
 function zoneDeLaVapeur({ x, y }, largeur = 25, hauteur = 34) {
   const centreDuCorps = x + 1 + 4.5;
   return { x: centreDuCorps - largeur / 2, y: y - hauteur, largeur, hauteur };
@@ -241,6 +269,8 @@ export function composer(parametres) {
 
     ...cadreAutourDe(cadreDuTableau, 2, 'vieux-rose'),
     { x: cadreDuTableau.x - 2, y: cadreDuTableau.y - 2, largeur: 2, hauteur: cadreDuTableau.hauteur + 4, couleur: 'bois' },
+    ...grainDuCadre(cadreDuTableau),
+    ...rebordDuTableau(cadreDuTableau),
 
     ...enBandesPleineLargeur(table),
   ];
