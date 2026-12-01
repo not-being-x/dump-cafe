@@ -46,6 +46,7 @@ Détail et justification : `docs/decisions/0002-versioning-ci-et-deploiement-alw
 
 - `npm run validate` lance en local ce que lance l'étape de validation de la CI, sauf l'audit des dépendances et la vérification des messages de commit : à exécuter avant de pousser.
 - Toute nouvelle vérification (lint, test) s'ajoute à `scripts/validate.sh` ou au job `test`, pas seulement en local.
+- En CI, `npm ci --ignore-scripts` : aucun script d'installation d'une dépendance ne tourne à côté des secrets. Une dépendance qui a vraiment besoin du sien se lance à part, explicitement. Nos scripts (`prebuild`, `predev`…) passent par `npm run`, qui n'est pas concerné.
 - Après un push : `gh run list`, `gh run view --log-failed`.
 - Versions alignées : Node via `.nvmrc`, PHP via `PHP_VERSION` du workflow = version PHP du site alwaysdata.
 - Déploiement : sur un tag, `rsync` du build dans `DEPLOY_PATH/releases/<version>`, bascule du lien `current` (racine du site), test de fumée, rollback automatique si le test échoue.

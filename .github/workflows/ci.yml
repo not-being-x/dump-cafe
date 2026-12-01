@@ -41,7 +41,7 @@ jobs:
           coverage: none
 
       - name: Dépendances
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Astro check, ESLint, syntaxe PHP
         run: npm run validate
@@ -94,7 +94,7 @@ jobs:
 
       - name: Build Astro
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
 
       - uses: actions/upload-artifact@v7
@@ -123,7 +123,7 @@ jobs:
 
       - name: Vitest
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm test
 
       - uses: actions/download-artifact@v8
