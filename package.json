@@ -1,6 +1,6 @@
 {
   "name": "dump-cafe",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Un café de nuit en pixel art pour travailler au calme sous la pluie : var-dump.dev",
   "type": "module",

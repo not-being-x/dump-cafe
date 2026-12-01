@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.5.0] - 2026-12-01
+
+### Nouveautés
+
+- **laptop** : exécuter PHP 8.5 dans le navigateur pour des défis interactifs (eedaf7e)
+
 ## [1.4.0] - 2026-12-01
 
 ### Nouveautés
