@@ -20,7 +20,7 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 ## Tranchées
 
-- [x] 01/12/2026 — Durées du Pomodoro et signal de fin : 25 min de travail, 5 min de pause, pause longue de 15 min tous les 4 cycles, fixes en V1, enchaînés seuls ; à la fin d'une phase, une **clochette de porte de café** (comme quelqu'un qui entre). Son cherché par Romain (CC0 ou CC BY, décision 0008) ; clochette générée en Web Audio en attendant et en repli.
+- [x] 01/12/2026 — Durées du Pomodoro et signal de fin : 25 min de travail, 5 min de pause, pause longue de 15 min tous les 4 cycles, fixes en V1, enchaînés seuls ; à la fin d'une phase, une **clochette de porte de café** (comme quelqu'un qui entre). Romain garde la clochette générée en Web Audio (pas de fichier, pas de crédit).
 - [x] 01/12/2026 — Musique pendant le Pomodoro : elle continue, le minuteur ne touche pas à la radio.
 - [x] 30/11/2026 — Musique : d'où, sous quelle licence ? CC0 ou CC BY avec crédit visible du morceau en cours (décision [0009](decisions/0009-musique-cc-by-avec-credit-visible.md)) ; 15 morceaux : Purrple Cat (City Nights), Marcelo Fernández (Coffee Jazz Lofi), HoliznaCC0 (Autumn, Families, Old Age). Free To Use écarté (licence maison incompatible).
 

@@ -77,7 +77,7 @@ tests/                       Vitest (logique pure)
 
 - **Effets WebGL** (30/11/2026, décision 0010) : le dessin reste en palette, les calques d'effets peuvent fondre. WebGL 1 sans bibliothèque (`src/scripts/webgl/programme.js`), une boucle commune `demarrerLesEffets()` (`src/scripts/effets/effets.js`) avec repli effet par effet ; logique pure dans `src/scene/effets/` (gouttes, ville vivante, lumière vivante). `calque--vitre` (ville vivante et pluie en texture, gouttes qui réfractent, buée, éclair rare et doux) remplace l'extérieur SVG et la pluie 2D ; `calque--lueurs` (`screen`) : lampe qui vacille et respire, écran qui scintille ; `calque--vapeur` : vapeur du café (`VAPEUR`). Mouvement réduit : ni éclair ni vacillement.
 
-- **Étape 5 (horloge Pomodoro) faite** : l'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; logique pure `src/scene/pomodoro.js` (heure de fin, rattrapage après une absence, état relu et validé) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions (`AIGUILLES_DE_L_HORLOGE`), minuteur en interface fine (`MINUTEUR_DE_L_HORLOGE`), titre de l'onglet ; clochette de porte de café à chaque fin de phase (`src/scripts/audio/clochette.js`, générée en attendant `public/audio/clochette.ogg`) ; un seul `AudioContext` partagé et retenu par qui joue (`src/scripts/audio/contexte.js`) ; la radio n'est pas touchée.
+- **Étape 5 (horloge Pomodoro) faite** : l'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; logique pure `src/scene/pomodoro.js` (heure de fin, rattrapage après une absence, état relu et validé) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions (`AIGUILLES_DE_L_HORLOGE`), minuteur en interface fine (`MINUTEUR_DE_L_HORLOGE`), titre de l'onglet ; clochette de porte de café à chaque fin de phase (`src/scripts/audio/clochette.js`, générée en Web Audio, retenue par Romain) ; un seul `AudioContext` partagé et retenu par qui joue (`src/scripts/audio/contexte.js`) ; la radio n'est pas touchée.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 
@@ -85,7 +85,7 @@ tests/                       Vitest (logique pure)
 2. Scène statique (**faite**)
 3. Pluie niveau 1 → 0.2.0 (**faite**, release à publier)
 4. Radio : 4a pluie (**faite**), 4b lofi (**faite**) → 0.3.0
-5. Horloge Pomodoro (**faite**, son de clochette à ajouter) → 0.4.0
+5. Horloge Pomodoro (**faite**) → 0.4.0
 6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0
 8. Mobile portrait → 0.5.0

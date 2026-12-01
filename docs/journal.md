@@ -15,7 +15,7 @@ L'avancement, du plus récent au plus ancien. Une entrée par étape terminée o
 
 **Reste**
 
-- Romain : trouver le son de clochette (CC0 ou CC BY, Ogg, moins de 3 s et 100 Ko). Puis licence vérifiée, ligne dans `docs/credits.md`, fichier `public/audio/clochette.ogg` ; s'il est en CC BY, crédit visible au survol de l'horloge.
+- Clochette : Romain garde la clochette générée, aucun fichier à ajouter.
 - Release 0.4.0 (effets WebGL, laptop, Pomodoro).
 
 ## 30/11/2026 — Effets WebGL : vitre vivante, vapeur, lumière vivante

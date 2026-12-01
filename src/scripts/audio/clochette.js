@@ -1,8 +1,7 @@
 import { libererLeContexte, obtenirContexteAudio, retenirLeContexte } from './contexte.js';
 
-// Clochette de porte de café, à la fin d'une phase du Pomodoro (choix de Romain, 01/12/2026). Le fichier viendra
-// d'un son CC0 ou CC BY (décision 0008) ; en attendant, et en repli, une clochette générée en Web Audio.
-export const FICHIER_DE_CLOCHETTE = '/audio/clochette.ogg';
+// Clochette de porte de café, à la fin d'une phase du Pomodoro : générée en Web Audio, sans fichier
+// (retenue telle quelle par Romain le 01/12/2026).
 
 const VOLUME_DE_LA_CLOCHETTE = 0.35;
 const DUREE_DU_SON_EN_MS = 2500;
@@ -18,13 +17,7 @@ const TINTEMENTS = [
   { decalageEnSecondes: 0.31, force: 0.3 },
 ];
 
-async function chargerLeFichier(contexte) {
-  const reponse = await fetch(FICHIER_DE_CLOCHETTE);
-  if (!reponse.ok) throw new Error(`Clochette introuvable : ${reponse.status}`);
-  return contexte.decodeAudioData(await reponse.arrayBuffer());
-}
-
-function tinterLaClochetteGeneree(contexte, sortie) {
+function tinterLaClochette(contexte, sortie) {
   const debut = contexte.currentTime + 0.02;
   for (const { decalageEnSecondes, force } of TINTEMENTS) {
     for (const { frequence, amplitude, extinctionEnSecondes } of PARTIELS) {
@@ -43,42 +36,27 @@ function tinterLaClochetteGeneree(contexte, sortie) {
 }
 
 export function creerClochette() {
-  let tampon = null;
-  let chargement = null;
   // Rien ne sonne avant un geste du visiteur : une fin de phase sans geste reste visuelle et annoncée.
   let aEteAutorisee = false;
 
   // Dans le geste du visiteur : déverrouille l'audio (Safari l'exige dans la pile du geste), puis rend le contexte
-  // s'il ne joue rien d'autre ; charge le fichier une fois.
+  // s'il ne joue rien d'autre.
   const preparer = () => {
     aEteAutorisee = true;
-    const contexte = obtenirContexteAudio();
-    retenirLeContexte('horloge')
+    // Nom à part : la libération de ce déverrouillage ne doit pas défaire la retenue d'une clochette qui sonne.
+    retenirLeContexte('horloge:deverrouillage')
       .catch(() => {})
-      .finally(() => libererLeContexte('horloge'));
-    chargement ??= chargerLeFichier(contexte)
-      .then((decode) => {
-        tampon = decode;
-      })
-      .catch(() => {});
+      .finally(() => libererLeContexte('horloge:deverrouillage'));
   };
 
   const sonner = async () => {
     if (!aEteAutorisee) return;
     const contexte = obtenirContexteAudio();
     await retenirLeContexte('horloge').catch(() => {});
-    await chargement;
     const sortie = contexte.createGain();
     sortie.gain.value = VOLUME_DE_LA_CLOCHETTE;
     sortie.connect(contexte.destination);
-    if (tampon) {
-      const source = contexte.createBufferSource();
-      source.buffer = tampon;
-      source.connect(sortie);
-      source.start();
-    } else {
-      tinterLaClochetteGeneree(contexte, sortie);
-    }
+    tinterLaClochette(contexte, sortie);
     window.setTimeout(() => libererLeContexte('horloge'), DUREE_DU_SON_EN_MS);
   };
 
