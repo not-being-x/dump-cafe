@@ -2,6 +2,7 @@ Options -Indexes
 
 RewriteEngine On
 RewriteRule ^coffee/?$ coffee.php [L]
+RewriteRule ^cafes/?$ cafes.php [L]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

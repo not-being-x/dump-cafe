@@ -2,6 +2,23 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Étape 7 : petits bonus
+
+**Fait**
+
+- Tranché par Romain : pas de Mastodon, un lien vers son GitHub ; compteur de cafés servis à tous (décision [0011](decisions/0011-compteur-de-cafes-en-fichier-plat.md)).
+- GitHub : d'abord un autocollant sur le laptop ; retour de Romain : pas reconnaissable, et le laptop est déjà cliquable. Remplacé par l'**Octocat en pixel art** (`menthe`, 16 × 16) dans un cadre en haut à gauche du mur (`LOGO_GITHUB`, `motifEnRectangles`), lien `rel="me"` repérable comme un objet, bulle « github » ; `<link rel="me">` dans le `<head>`.
+- `public/cafes.php` : `GET` le total, `POST` un café ; fichier plat `DEPLOY_PATH/donnees/cafes.json` (temporaire en local) sous `flock` ; un café par visiteur toutes les 20 s (`429`), refus hors du site (`403`), `405` sinon ; empreinte salée du jour, jamais d'IP en clair. Route `/cafes` dans `.htaccess`.
+- Tasse active : clic, Entrée ou Espace ; le café monte au bord un instant ; événement `cafe-servi` qui ravive la vapeur (`densiteDeLaVapeur`, pas en mouvement réduit) ; total toujours visible sur l'**ardoise du comptoir** (retour de Romain : le compteur au survol ne se voyait pas), posée entre le laptop et la tasse, écrit à la craie en interface fine (« 12 k » au-delà de 9 999) ; sans serveur, le café est servi sans total.
+- Test de fumée (CI et en ligne) : lecture du compteur et refus d'un café hors du site, sans jamais en servir.
+- Revues suivies : `auditeur-securite` (liste des visiteurs plafonnée, `429` sans écriture, IPv6 ramenée à son /64, HMAC avec sel renouvelé chaque jour, fichiers en 0600, dossier temporaire seulement sous `php -S` sinon `503`, erreurs sans détail, écriture vérifiée) ; `gardien-de-la-scene` (même délai de 20 s côté navigateur et serveur, « Le café est encore chaud. » sinon, compteur placé depuis la tasse, vide sans total, lien annoncé « nouvel onglet »).
+- Vérifié : tests, `validate`, build ; `php -S` + `curl` (200, 429, 403, 405) ; Chrome sur le build servi par PHP : café servi, compteur, annonce, bulle « github », lien.
+
+**Reste**
+
+- À la mise en ligne : `DEPLOY_PATH/donnees` accessible en écriture par PHP.
+- Release 0.5.0.
+
 ## 01/12/2026 — Étape 5 : l'horloge Pomodoro
 
 **Fait**

@@ -48,3 +48,10 @@ export function ombreEnDiagonale({ largeur, hauteur, xEnHaut, xEnBas, largeurDuP
   }
   return rectangles;
 }
+
+// Un petit dessin en lignes de texte (« # » plein, autre caractère vide) devient des rectangles, un par suite de « # ».
+export function motifEnRectangles(lignes, couleur, { x = 0, y = 0 } = {}) {
+  return lignes.flatMap((ligne, rangee) =>
+    [...ligne.matchAll(/#+/g)].map((suite) => ({ x: x + (suite.index ?? 0), y: y + rangee, largeur: suite[0].length, hauteur: 1, couleur })),
+  );
+}

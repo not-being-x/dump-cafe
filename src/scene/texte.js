@@ -2,7 +2,8 @@
 // Sert à vérifier qu'un texte d'interface tient dans la scène ; un caractère absent compte pour le plus large.
 const LARGEURS_PAR_CARACTERE = {
   3: "!'.:Ii|·’",
-  4: ' (),;[]`',
+  // L'espace insécable (\u00a0) a la même avance que l'espace.
+  4: ' \u00a0(),;[]`',
   5: '"-/1<=>EFLTZ\\^efltz{}éèêÉ',
   6: '$&023456789?ABCDGHJKOPQRSU_abcdghjkopqrsu~àç',
   7: '#%*+@MNVWXYmnvwxy«»',

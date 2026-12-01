@@ -41,20 +41,20 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : pomodoro.js (minuteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
-src/scene/effets/            logique pure des effets : gouttes.js, ville.js, lumiere-vivante.js
+src/scene/effets/            logique pure des effets : gouttes.js, ville.js, lumiere-vivante.js, vapeur.js (café servi)
 src/scripts/scene/           mise à l'échelle, boucle d'animation
 src/scripts/webgl/           programme.js (WebGL 1 sans bibliothèque)
 src/scripts/effets/          effets.js (boucle commune, repli), vitre.js, lueurs.js, vapeur.js
-src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js)
+src/scripts/objets/          un module de comportement par objet (radio.js, horloge.js, tasse.js)
 src/scripts/audio/           graphes Web Audio (contexte.js partagé, pluie.js, musique.js, clochette.js)
 src/scripts/preferences.js   localStorage protégé (try/catch)
 src/styles/                  main.scss, _palette.scss (seules couleurs autorisées)
 src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
-public/                      coffee.php, .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
+public/                      coffee.php, cafes.php (compteur), .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
 tests/                       Vitest (logique pure)
 ```
 
@@ -79,6 +79,8 @@ tests/                       Vitest (logique pure)
 
 - **Étape 5 (horloge Pomodoro) faite** : l'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; logique pure `src/scene/pomodoro.js` (heure de fin, rattrapage après une absence, état relu et validé) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions (`AIGUILLES_DE_L_HORLOGE`), minuteur en interface fine (`MINUTEUR_DE_L_HORLOGE`), titre de l'onglet ; clochette de porte de café à chaque fin de phase (`src/scripts/audio/clochette.js`, générée en Web Audio, retenue par Romain) ; un seul `AudioContext` partagé et retenu par qui joue (`src/scripts/audio/contexte.js`) ; la radio n'est pas touchée.
 
+- **Étape 7 (petits bonus) faite** : logo GitHub (Octocat en pixel art, `menthe` dans un cadre, `LOGO_GITHUB`) en haut à gauche du mur, lien `rel="me"` (`src/components/LogoGithub.astro`) et `<link rel="me">` ; tasse active : un clic sert un café (`src/scripts/objets/tasse.js`), total commun gardé par `public/cafes.php` (route `/cafes`, fichier plat `DEPLOY_PATH/donnees/cafes.json` hors des versions, `flock`, un café par 20 s, refus hors du site, HMAC salé sans IP en clair, décision 0011), affiché en permanence sur l'**ardoise du comptoir** posée entre le laptop et la tasse (`ARDOISE_DU_COMPTOIR`, craie en interface fine, `totalPourLArdoise`) ; événement `cafe-servi` qui ravive la vapeur (`densiteDeLaVapeur`).
+
 ## Étapes (détail : `docs/conception/plan.md`)
 
 1. Socle → 0.1.0 (**fait**)
@@ -87,15 +89,15 @@ tests/                       Vitest (logique pure)
 4. Radio : 4a pluie (**faite**), 4b lofi (**faite**) → 0.3.0
 5. Horloge Pomodoro (**faite**) → 0.4.0
 6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
-7. Petits bonus (`rel="me"`, compteur de cafés) → 0.4.0
-8. Mobile portrait → 0.5.0
+7. Petits bonus (**faits** : logo GitHub, cafés servis sur l'ardoise) → 0.5.0
+8. Mobile portrait → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0
 
 Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V3 Daily PHP (pas décidée).
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 
-Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : l'URL Mastodon et le compteur de cafés (étape 7). Une réponse s'enregistre avec le skill `trancher`.
+Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : le minuteur oublié pendant une longue absence (étape 5), Safari (Opus, Vorbis, WebGL) avant la mise en ligne. Une réponse s'enregistre avec le skill `trancher`.
 
 ## Versions et CI
 

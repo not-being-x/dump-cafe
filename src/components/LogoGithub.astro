@@ -1,0 +1,15 @@
+---
+import Rectangles from './Rectangles.astro';
+import { BULLE_DU_LOGO_GITHUB, LIEN_GITHUB, LOGO_GITHUB } from '../scene/disposition.js';
+
+const logo = LOGO_GITHUB;
+const position = `left: ${logo.x}px; top: ${logo.y}px; width: ${logo.largeur}px; height: ${logo.hauteur}px;`;
+const bulle = BULLE_DU_LOGO_GITHUB;
+const positionDeLaBulle = `left: ${bulle.x - logo.x}px; top: ${bulle.y - logo.y}px; width: ${bulle.largeur}px; height: ${bulle.hauteur}px;`;
+---
+
+<!-- Logo GitHub encadré sur le mur (étape 7) : un lien vers le profil de Romain, repérable comme un objet. -->
+<a class="logo-github" href={LIEN_GITHUB} rel="me noopener" target="_blank" aria-label="GitHub de Romain (nouvel onglet)" style={position}>
+  <Rectangles rectangles={logo.formes} largeur={logo.largeur} hauteur={logo.hauteur} class="objet__forme" nom="logo-github" />
+  <span class="objet__bulle logo-github__bulle" style={positionDeLaBulle} aria-hidden="true">github</span>
+</a>

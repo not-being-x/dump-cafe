@@ -1,4 +1,6 @@
 import { HAUTEUR_SCENE, LARGEUR_SCENE, VAPEUR } from '../../scene/disposition.js';
+import { EVENEMENT_CAFE_SERVI } from '../../scene/cafes.js';
+import { densiteDeLaVapeur } from '../../scene/effets/vapeur.js';
 import { PALETTE } from '../../scene/palette.js';
 import { compilerProgramme, creerContexteGL, dessinerPleinCadre, enVec3, regler } from '../webgl/programme.js';
 
@@ -54,20 +56,22 @@ void main() {
 }
 `;
 
-// Mouvement réduit : la vapeur ralentit et s'éclaircit (décision 0010).
+// Mouvement réduit : la vapeur ralentit et s'éclaircit (décision 0010), et un café servi ne la ravive pas.
 const VITESSE_REDUITE = 0.3;
-const DENSITE_REDUITE = 0.5;
 
 export function creerEffetDeLaVapeur(canvas, { mouvementReduit }) {
   const gl = creerContexteGL(canvas, { transparent: true });
   const programme = compilerProgramme(gl, FRAGMENTS);
-  let vitesse = 1;
-  const suivreLeMouvement = (reduit) => {
-    vitesse = reduit ? VITESSE_REDUITE : 1;
-    regler(gl, programme, { uDensite: reduit ? DENSITE_REDUITE : 1 });
-  };
-  suivreLeMouvement(mouvementReduit);
+  let reduit = mouvementReduit;
   let tempsDeLaVapeur = 0;
+  let tempsDuDernierCafe = -Infinity;
+  let tempsCourant = 0;
+  const suivreLeMouvement = (nouveau) => {
+    reduit = nouveau;
+  };
+  document.addEventListener(EVENEMENT_CAFE_SERVI, () => {
+    tempsDuDernierCafe = tempsCourant;
+  });
 
   regler(gl, programme, {
     uTaille: [LARGEUR_SCENE, HAUTEUR_SCENE],
@@ -78,11 +82,12 @@ export function creerEffetDeLaVapeur(canvas, { mouvementReduit }) {
 
   return {
     gl,
-    image({ delta }) {
-      tempsDeLaVapeur += delta * vitesse;
+    image({ temps, delta }) {
+      tempsCourant = temps;
+      tempsDeLaVapeur += delta * (reduit ? VITESSE_REDUITE : 1);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      regler(gl, programme, { uTemps: tempsDeLaVapeur });
+      regler(gl, programme, { uTemps: tempsDeLaVapeur, uDensite: densiteDeLaVapeur(temps - tempsDuDernierCafe, reduit) });
       dessinerPleinCadre(gl);
     },
     changerDeMouvement: suivreLeMouvement,

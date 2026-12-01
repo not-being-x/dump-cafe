@@ -1,5 +1,6 @@
 ---
 import Scene from '../components/Scene.astro';
+import { LIEN_GITHUB } from '../scene/disposition.js';
 import '../styles/main.scss';
 ---
 
@@ -10,7 +11,7 @@ import '../styles/main.scss';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Un café de nuit en pixel art pour travailler au calme sous la pluie." />
     <title>dump-cafe</title>
-    <!-- À ajouter : <link rel="me" href="…"> vers le profil Mastodon (question ouverte) -->
+    <link rel="me" href={LIEN_GITHUB} />
   </head>
   <body>
     <Scene />

@@ -1,4 +1,4 @@
-import { ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
+import { ellipseEnRangees, motifEnRectangles, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
 import { couleur as valeurDeCouleur } from './palette.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -218,8 +218,10 @@ export const OBJETS = [
       { x: 10, y: 7, largeur: 3, hauteur: 1, couleur: 'creme' },
       { x: 0, y: 11, largeur: 14, hauteur: 1, couleur: 'vieux-rose' },
       { x: 11, y: 11, largeur: 3, hauteur: 1, couleur: 'bois' },
+      // Café qui monte jusqu'au bord quand on en sert un (classe affichée un instant par tasse.js).
+      { x: 2, y: 0, largeur: 7, hauteur: 1, couleur: 'bois', classe: 'tasse__cafe-servi' },
     ],
-    etat: 'travaux',
+    etat: 'actif',
   },
 ];
 
@@ -257,6 +259,7 @@ const TASSE = OBJETS.find((objet) => objet.id === 'tasse');
 if (!TASSE) throw new Error('la tasse manque dans OBJETS');
 export const VAPEUR = zoneDeLaVapeur(TASSE);
 
+
 // Interface fine de la radio (pixels deux fois plus fins que la scène), en coordonnées de la scène :
 // l'indicateur de volume entre la radio et l'horloge, le départ des notes au-dessus de la radio,
 // et le coin haut droit de la mention d'attribution de la pluie (ancrée à droite, sous l'étagère).
@@ -268,6 +271,7 @@ export const CREDITS_DE_LA_RADIO = { x: 178, y: 49, largeurMaximaleInterface: 2 
 
 // Bulle « fermé pour travaux » : texte de 103 px en Silkscreen 8 px, plus 2 px de marge de chaque côté.
 export const BULLE = { largeur: 107, hauteur: 10, ecart: 2 };
+
 
 // Collée au bord gauche de l'objet, ou au bord droit si elle sortirait de la scène : toujours en pixels entiers.
 export function alignementDeLaBulle({ x }) {
@@ -293,3 +297,66 @@ export function degradeDuProlongement(bandes = BANDES_DU_PROLONGEMENT) {
   });
   return `linear-gradient(to bottom, ${arrets.join(', ')})`;
 }
+
+// Logo GitHub (étape 7, choix de Romain) : l'Octocat en pixel art dans un petit cadre, en haut à gauche du mur.
+// C'est un lien vers son profil (rel="me"), pas un objet. Le chat est en creux : on voit le mur sombre du cadre à travers.
+export const LIEN_GITHUB = 'https://github.com/not-being-x';
+const OCTOCAT = [
+  '......####......',
+  '...##########...',
+  '..############..',
+  '.###.######.###.',
+  '.###..####..###.',
+  '###..........###',
+  '###..........###',
+  '###..........###',
+  '###..........###',
+  '####........####',
+  '.####......####.',
+  '.#..##....#####.',
+  '..#.......####..',
+  '...###....###...',
+  '.....#....##....',
+  '......#...#.....',
+];
+export const LOGO_GITHUB = {
+  x: 12,
+  y: 22,
+  largeur: 20,
+  hauteur: 20,
+  formes: [
+    { x: 0, y: 0, largeur: 20, hauteur: 20, couleur: 'bois' },
+    { x: 1, y: 1, largeur: 18, hauteur: 18, couleur: 'encre' },
+    // Le bord droit du cadre, côté fenêtre, accroche la lumière froide de la vitre.
+    { x: 19, y: 1, largeur: 1, hauteur: 18, couleur: 'ambre' },
+    ...motifEnRectangles(OCTOCAT, 'menthe', { x: 2, y: 2 }),
+  ],
+};
+// Bulle « github » sous le logo (au-dessus, elle mordrait sur le plafond) : « github » en Silkscreen 8 px (32) plus les marges.
+export const BULLE_DU_LOGO_GITHUB = { x: LOGO_GITHUB.x, y: LOGO_GITHUB.y + LOGO_GITHUB.hauteur + BULLE.ecart, largeur: 36, hauteur: BULLE.hauteur };
+
+// Ardoise du comptoir, posée sur la table à gauche de la tasse : elle affiche toujours le total des cafés servis.
+// Le texte est en interface fine (craie), placé sur l'aplat de l'ardoise.
+const LARGEUR_DE_L_ARDOISE = 20;
+const HAUTEUR_DE_L_ARDOISE = 14;
+export const ARDOISE_DU_COMPTOIR = {
+  x: TASSE.x - 4 - LARGEUR_DE_L_ARDOISE,
+  y: Y_DU_PLATEAU - HAUTEUR_DE_L_ARDOISE,
+  largeur: LARGEUR_DE_L_ARDOISE,
+  hauteur: HAUTEUR_DE_L_ARDOISE,
+  formes: [
+    { x: 0, y: 0, largeur: LARGEUR_DE_L_ARDOISE, hauteur: HAUTEUR_DE_L_ARDOISE - 1, couleur: 'bois' },
+    { x: 1, y: 1, largeur: LARGEUR_DE_L_ARDOISE - 2, hauteur: HAUTEUR_DE_L_ARDOISE - 3, couleur: 'encre' },
+    // Pieds du chevalet, et bord droit réchauffé côté lampe.
+    { x: 2, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
+    { x: LARGEUR_DE_L_ARDOISE - 4, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
+    { x: LARGEUR_DE_L_ARDOISE - 1, y: 1, largeur: 1, hauteur: HAUTEUR_DE_L_ARDOISE - 3, couleur: 'orange' },
+  ],
+};
+// Zone d'écriture (intérieur de l'ardoise), en coordonnées de la scène : deux lignes de craie en interface fine.
+export const CRAIE_DE_L_ARDOISE = {
+  x: ARDOISE_DU_COMPTOIR.x + 1,
+  y: ARDOISE_DU_COMPTOIR.y + 1,
+  largeurInterface: 2 * (LARGEUR_DE_L_ARDOISE - 2),
+  hauteurInterface: 2 * (HAUTEUR_DE_L_ARDOISE - 3),
+};

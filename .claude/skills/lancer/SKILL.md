@@ -116,6 +116,13 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Tester les petits bonus (étape 7)
+
+1. `npm run build`, puis `php -S 127.0.0.1:8080 -t dist` (le compteur a besoin de PHP ; `npm run dev` sert le café sans total).
+2. Clic sur la tasse : le café monte au bord, la vapeur se ravive, le total monte sur l'ardoise, annonce « Café servi. … ». Un deuxième clic avant 20 s ne compte pas et annonce « Le café est encore chaud. » (même délai côté navigateur et serveur).
+3. `curl -s 127.0.0.1:8080/cafes.php` (total) ; `curl -s -X POST -H 'Sec-Fetch-Site: cross-site' -w ' %{http_code}' 127.0.0.1:8080/cafes.php` (403) ; données dans `$(php -r 'echo sys_get_temp_dir();')/dump-cafe/`.
+4. Survol ou Tab jusqu'au logo GitHub (Octocat, en haut à gauche du mur) : contour ambre, bulle « github », le lien ouvre `github.com/not-being-x` ; `<link rel="me">` dans le `<head>`.
+
 ### Tester l'horloge Pomodoro (étape 5)
 
 1. Survol ou focus : minuteur `25:00 · travail 1/4` au-dessus de l'horloge (interface fine).

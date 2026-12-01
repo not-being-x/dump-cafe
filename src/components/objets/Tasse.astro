@@ -1,0 +1,39 @@
+---
+import Objet from './Objet.astro';
+import Rectangles from '../Rectangles.astro';
+import { ARDOISE_DU_COMPTOIR, CRAIE_DE_L_ARDOISE, OBJETS } from '../../scene/disposition.js';
+
+const tasse = OBJETS.find((objet) => objet.id === 'tasse');
+if (!tasse) throw new Error('la tasse manque dans OBJETS');
+const ardoise = ARDOISE_DU_COMPTOIR;
+---
+
+<Objet objet={tasse} aidesDescriptives="compteur-tasse aide-tasse" />
+<span id="aide-tasse" class="visuellement-cache">Clic : servir un café. Le total est commun à tous les visiteurs.</span>
+<span class="visuellement-cache" aria-live="polite" data-annonce-tasse></span>
+
+<!-- Ardoise du comptoir : toujours visible, le total des cafés servis écrit à la craie (interface fine). -->
+<Rectangles
+  rectangles={ardoise.formes}
+  largeur={ardoise.largeur}
+  hauteur={ardoise.hauteur}
+  class="ardoise"
+  nom="ardoise"
+  style={`left: ${ardoise.x}px; top: ${ardoise.y}px;`}
+/>
+<p
+  class="interface-fine ardoise__craie"
+  id="compteur-tasse"
+  style={`left: ${CRAIE_DE_L_ARDOISE.x}px; top: ${CRAIE_DE_L_ARDOISE.y}px; width: ${CRAIE_DE_L_ARDOISE.largeurInterface}px; height: ${CRAIE_DE_L_ARDOISE.hauteurInterface}px;`}
+>
+  <span class="ardoise__titre">cafés</span>
+  <span class="ardoise__total" data-total>-</span>
+  <span class="visuellement-cache" data-total-complet></span>
+</p>
+
+<script>
+  import { brancherTasse } from '../../scripts/objets/tasse.js';
+
+  const bouton = document.querySelector('[data-objet="tasse"]');
+  if (bouton instanceof HTMLButtonElement) brancherTasse(bouton);
+</script>

@@ -10,8 +10,6 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 | Question | Bloque |
 | --- | --- |
-| URL du profil Mastodon pour `rel="me"` ? | É7 |
-| Compteur de cafés : que compte-t-il (clics sur la tasse, visites) et où le stocker (fichier plat hors racine web, ou pas de stockage) ? | É7 |
 | Nom du dossier du site sur alwaysdata (`DEPLOY_PATH`, ex. `~/www/dump-cafe`) et version PHP du site | É9 (déploiement) |
 | Quand passer à l'offre Plus pour brancher var-dump.dev ? | É9 |
 | Pomodoro resté en marche pendant une longue absence (des heures, des jours) : il se rattrape et sonne au retour ; le remettre plutôt à l'arrêt au-delà d'un tour complet (2 h 10) ? | É5 (finition) |
@@ -20,6 +18,8 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 ## Tranchées
 
+- [x] 01/12/2026 — `rel="me"` : pas de Mastodon ; lien vers le GitHub de Romain (`https://github.com/not-being-x`), en logo pixel art en haut à gauche du mur (un autocollant sur le laptop, essayé d'abord, ne se voyait pas assez) et en `<link rel="me">`.
+- [x] 01/12/2026 — Compteur de cafés : un clic sur la tasse sert un café, total commun à tous les visiteurs, toujours visible sur une ardoise du comptoir, fichier plat hors de la racine web et hors des versions (décision [0011](decisions/0011-compteur-de-cafes-en-fichier-plat.md)).
 - [x] 01/12/2026 — Durées du Pomodoro et signal de fin : 25 min de travail, 5 min de pause, pause longue de 15 min tous les 4 cycles, fixes en V1, enchaînés seuls ; à la fin d'une phase, une **clochette de porte de café** (comme quelqu'un qui entre). Romain garde la clochette générée en Web Audio (pas de fichier, pas de crédit).
 - [x] 01/12/2026 — Musique pendant le Pomodoro : elle continue, le minuteur ne touche pas à la radio.
 - [x] 30/11/2026 — Musique : d'où, sous quelle licence ? CC0 ou CC BY avec crédit visible du morceau en cours (décision [0009](decisions/0009-musique-cc-by-avec-credit-visible.md)) ; 15 morceaux : Purrple Cat (City Nights), Marcelo Fernández (Coffee Jazz Lofi), HoliznaCC0 (Autumn, Families, Old Age). Free To Use écarté (licence maison incompatible).

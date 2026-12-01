@@ -175,3 +175,23 @@
     color: $vieux-rose;
   }
 }
+
+// Craie de l'ardoise du comptoir (étape 7) : toujours visible, deux lignes calées à gauche (pas de centrage
+// qui tomberait sur un demi-pixel d'interface).
+.ardoise__craie {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 3px;
+  box-sizing: border-box;
+  color: $creme;
+  font-family: 'Silkscreen', monospace;
+  font-size: 8px;
+  font-kerning: none;
+  line-height: 10px;
+  white-space: nowrap;
+}
+
+.ardoise__titre {
+  color: $sauge;
+}

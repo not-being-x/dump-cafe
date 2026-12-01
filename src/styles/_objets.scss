@@ -89,3 +89,53 @@
     display: inline;
   }
 }
+
+// Logo GitHub encadré sur le mur : un lien, repérable comme un objet.
+.logo-github {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 1px;
+    animation: scintiller 1s steps(1) infinite;
+  }
+
+  &:focus:not(:focus-visible, :hover) {
+    outline: none;
+  }
+
+  .logo-github__bulle {
+    display: none;
+  }
+
+  &:hover .logo-github__bulle,
+  &:focus-visible .logo-github__bulle {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-github:hover,
+  .logo-github:focus-visible {
+    animation: none;
+  }
+}
+
+// Tasse : le café monte jusqu'au bord un instant quand on en sert un.
+.tasse__cafe-servi {
+  display: none;
+
+  .objet[data-servi='true'] & {
+    display: inline;
+  }
+}
+
+// Ardoise du comptoir, posée sur la table : un élément du décor dessiné avec la tasse, sans interaction propre.
+.ardoise {
+  position: absolute;
+  pointer-events: none;
+}
