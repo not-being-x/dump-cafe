@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { FENETRE } from '../src/scene/disposition.js';
 import { REGLAGES_DES_GOUTTES, allongementDeLaGoutte, avancerVitre, creerVitre, reglagesDesGouttes } from '../src/scene/effets/gouttes.js';
-import { AMPLITUDE_DU_VACILLEMENT, respirationDuHalo, scintillementDeLEcran, vacillementDeLaLampe } from '../src/scene/effets/lumiere-vivante.js';
+import {
+  AMPLITUDE_DE_LA_PAGE,
+  AMPLITUDE_DU_SCINTILLEMENT_DE_L_ECRAN,
+  AMPLITUDE_DU_VACILLEMENT,
+  changementDePage,
+  FORCE_DE_L_AURA_DE_LA_LAMPE,
+  LUEUR_DE_L_ECRAN,
+  respirationDuHalo,
+  scintillementDeLEcran,
+  vacillementDeLaLampe,
+} from '../src/scene/effets/lumiere-vivante.js';
 import {
   REGLAGES_DE_LA_VILLE,
   avancerVille,
@@ -164,5 +174,25 @@ describe('lumière vivante', () => {
   it('varie vraiment dans le temps', () => {
     const valeurs = new Set(Array.from({ length: 30 }, (_, i) => vacillementDeLaLampe(i * 0.3).toFixed(4)));
     expect(valeurs.size).toBeGreaterThan(20);
+  });
+});
+
+describe('lueur de l’écran', () => {
+  it('change parfois de page : une montée douce, bornée, puis le retour à 1', () => {
+    const valeurs = Array.from({ length: 6000 }, (_, rang) => changementDePage(rang * 0.05));
+    expect(Math.min(...valeurs)).toBe(1);
+    expect(Math.max(...valeurs)).toBeGreaterThan(1);
+    expect(Math.max(...valeurs)).toBeLessThanOrEqual(1 + AMPLITUDE_DE_LA_PAGE);
+    expect(changementDePage(123.4)).toBe(changementDePage(123.4));
+  });
+
+  it('reste constante en mouvement réduit', () => {
+    for (let t = 0; t < 300; t += 0.37) expect(changementDePage(t, true)).toBe(1);
+  });
+
+  it('reste moins vive que l’aura de la lampe, même au plus fort', () => {
+    const auPlusFort = (LUEUR_DE_L_ECRAN.halo + LUEUR_DE_L_ECRAN.flaque + LUEUR_DE_L_ECRAN.reflet)
+      * (1 + AMPLITUDE_DU_SCINTILLEMENT_DE_L_ECRAN) * (1 + AMPLITUDE_DE_LA_PAGE);
+    expect(auPlusFort).toBeLessThan(FORCE_DE_L_AURA_DE_LA_LAMPE);
   });
 });

@@ -1,6 +1,11 @@
 export const AMPLITUDE_DU_VACILLEMENT = 0.04;
 const AMPLITUDE_DE_LA_RESPIRATION = 0.03;
-const AMPLITUDE_DU_SCINTILLEMENT_DE_L_ECRAN = 0.03;
+export const AMPLITUDE_DU_SCINTILLEMENT_DE_L_ECRAN = 0.03;
+export const AMPLITUDE_DE_LA_PAGE = 0.12;
+export const FORCE_DE_L_AURA_DE_LA_LAMPE = 0.32;
+export const LUEUR_DE_L_ECRAN = { rayon: 10, halo: 0.12, flaque: 0.1, reflet: 0.05 };
+const DUREE_ENTRE_DEUX_PAGES_EN_SECONDES = 30;
+const DUREE_DU_CHANGEMENT_DE_PAGE_EN_SECONDES = 2;
 
 function bruitLisse(t) {
   const entier = Math.floor(t);
@@ -27,4 +32,14 @@ export function respirationDuHalo(t, mouvementReduit = false) {
 export function scintillementDeLEcran(t, mouvementReduit = false) {
   if (mouvementReduit) return 1;
   return 1 + AMPLITUDE_DU_SCINTILLEMENT_DE_L_ECRAN * (bruitLisse(t * 8) * 2 - 1);
+}
+
+export function changementDePage(t, mouvementReduit = false) {
+  if (mouvementReduit) return 1;
+  const creneau = Math.floor(t / DUREE_ENTRE_DEUX_PAGES_EN_SECONDES);
+  const tirage = Math.sin(creneau * 78.233) * 43758.5453;
+  const debut = (tirage - Math.floor(tirage)) * (DUREE_ENTRE_DEUX_PAGES_EN_SECONDES - DUREE_DU_CHANGEMENT_DE_PAGE_EN_SECONDES);
+  const avancee = (t - creneau * DUREE_ENTRE_DEUX_PAGES_EN_SECONDES - debut) / DUREE_DU_CHANGEMENT_DE_PAGE_EN_SECONDES;
+  if (avancee <= 0 || avancee >= 1) return 1;
+  return 1 + AMPLITUDE_DE_LA_PAGE * Math.sin(avancee * Math.PI);
 }
