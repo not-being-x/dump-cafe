@@ -142,7 +142,7 @@ jobs:
         run: |
           php -S 127.0.0.1:8080 -t dist > "$RUNNER_TEMP/server.log" 2>&1 &
           for _ in $(seq 1 20); do curl -so /dev/null "$BASE_URL" && break; sleep 1; done
-          # php -S ignore le .htaccess : /coffee, /cafes et /anilist n'existent qu'en ligne, on teste les fichiers PHP directement
+          # php -S ignore le .htaccess : on teste les fichiers PHP directement
           COFFEE_PATH=/coffee.php CAFES_PATH=/cafes.php ANILIST_PATH=/anilist.php bash .github/scripts/smoke-test.sh \
             || { cat "$RUNNER_TEMP/server.log"; exit 1; }
 
@@ -272,7 +272,6 @@ jobs:
     needs: [deploy, verify]
     if: failure() && needs.deploy.outputs.deployed == 'true'
     runs-on: ubuntu-latest
-    # Les secrets de déploiement vivent dans l'environnement production.
     environment: production
     env:
       DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}

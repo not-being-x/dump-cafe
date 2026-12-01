@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Prépare l'alias SSH « deploy » vers alwaysdata à partir des secrets de l'environnement production.
 set -euo pipefail
 
-# Sans empreinte du serveur vérifiée, on ne se connecte pas : jamais de ssh-keyscan à l'aveugle.
+# Jamais de ssh-keyscan à l'aveugle : sans empreinte vérifiée du serveur, on ne se connecte pas.
 : "${HOST:?}" "${SSH_USER:?}" "${SSH_KEY:?}" "${SSH_KNOWN_HOSTS:?SSH_KNOWN_HOSTS manquant}"
 PORT="${PORT:-22}"
 

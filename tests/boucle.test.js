@@ -15,7 +15,6 @@ describe('borneDelta', () => {
   });
 });
 
-// Faux navigateur : on fait avancer les images à la main, à l'instant voulu.
 function simulerLeNavigateur() {
   const ecouteurs = {};
   let prochaineImage = null;

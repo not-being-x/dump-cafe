@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-// Commun aux petits PHP du café (compteur de cafés, AniList) : inclus par un chemin fixe, jamais servi
-// (.htaccess refuse les fichiers « _* »). Rien ne s'exécute ici : des fonctions et une exception.
-
 ini_set('display_errors', '0');
 
 final class ComptoirIndisponible extends RuntimeException
@@ -18,8 +15,7 @@ function repondre(int $statut, array $corps): never
     exit;
 }
 
-// En ligne, la racine du site est DEPLOY_PATH/current → releases/<version> : les données vivent dans DEPLOY_PATH/donnees,
-// à côté des versions, pour survivre aux déploiements. Le dossier temporaire ne sert qu'au serveur de test (php -S).
+// Hors des versions déployées, pour survivre aux déploiements ; le dossier temporaire ne sert qu'à php -S.
 function dossierDesDonnees(): string
 {
     $racine = realpath(__DIR__) ?: __DIR__;

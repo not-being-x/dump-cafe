@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 # Usage : BASE_URL=… [COFFEE_PATH=/coffee] [CAFES_PATH=/cafes] [ANILIST_PATH=/anilist] [EXPECTED_VERSION=…] smoke-test.sh
-# Vérifie que la scène est servie, que /coffee est une théière, que le compteur de cafés répond (sans en servir)
-# et, si demandé, la version en ligne.
 set -euo pipefail
 
 : "${BASE_URL:?BASE_URL manquant}"
@@ -21,7 +19,7 @@ if [ "$code_cafe" != "418" ]; then
   exit 1
 fi
 
-# Lecture seule : aucun café n'est servi par le test, le compteur en ligne reste juste.
+# Lecture seule : le test ne sert aucun café, le compteur en ligne reste juste.
 if ! curl -fsS "$BASE_URL$CAFES_PATH" | grep -Eq '^\{"cafes":[0-9]+\}$'; then
   echo "::error::$CAFES_PATH ne renvoie pas le total des cafés"
   exit 1
@@ -32,7 +30,7 @@ if [ "$code_hors_du_site" != "403" ]; then
   exit 1
 fi
 
-# AniList : une liste (vide tant que le pseudo n'est pas réglé) ; 503 toléré si AniList ne répond pas et sans cache.
+# 503 toléré : AniList peut ne pas répondre et n'avoir encore rien en cache.
 reponse_anilist=$(mktemp)
 code_anilist=$(curl -s --max-time 15 -o "$reponse_anilist" -w '%{http_code}' "$BASE_URL$ANILIST_PATH")
 if [ "$code_anilist" = "200" ] && ! grep -q '"enCours":\[' "$reponse_anilist"; then

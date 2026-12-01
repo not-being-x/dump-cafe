@@ -2,13 +2,9 @@
 
 declare(strict_types=1);
 
-// « En ce moment je regarde » sur le tableau noir (V2, décision 0015) : les séries AniList en cours de Romain, lues
-// par le serveur avec un cache de 10 minutes. Les visiteurs ne contactent jamais AniList ; aucune de leurs données
-// n'est envoyée. Aucune entrée du visiteur n'est utilisée.
-
 require __DIR__ . '/_commun.php';
 
-// Le seul réglage : le pseudo AniList public de Romain. Vide, le tableau affiche « rien en cours ».
+// Pseudo AniList public de Romain ; vide, le tableau affiche « rien en cours ».
 const PSEUDO_ANILIST = '';
 
 const ADRESSE_DE_L_API = 'https://graphql.anilist.co';
@@ -40,7 +36,7 @@ if (PSEUDO_ANILIST === '') {
     repondre(200, ['enCours' => []]);
 }
 
-// Ne garde que ce que le tableau affiche, nettoyé et borné ; un lien n'est gardé que s'il mène à AniList.
+// Un lien n'est gardé que s'il mène à AniList.
 function seriesEnCours(array $reponse): array
 {
     $series = [];
@@ -93,11 +89,11 @@ function lireLeCache($fichier): ?array
     if (!is_array($cache) || !is_int($cache['temps'] ?? null)) {
         return null;
     }
-    // enCours peut manquer (aucune réponse d'AniList encore) : la date de la dernière tentative compte quand même.
+    // enCours peut manquer (AniList n'a jamais répondu) : la date de la dernière tentative compte quand même.
     return ['temps' => $cache['temps'], 'enCours' => is_array($cache['enCours'] ?? null) ? $cache['enCours'] : null, 'derniereTentative' => is_int($cache['derniereTentative'] ?? null) ? $cache['derniereTentative'] : 0];
 }
 
-// Écrit d'abord le nouveau contenu, puis coupe le reste : un échec n'abîme jamais le cache sans le dire.
+// Écrire avant de couper : un échec n'abîme jamais le cache sans le dire.
 function ecrireLeCache($fichier, array $cache): void
 {
     $contenu = json_encode($cache, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
@@ -118,8 +114,7 @@ try {
     $estFrais = $cache !== null && $cache['enCours'] !== null && $maintenant - $cache['temps'] < SECONDES_DE_CACHE;
     $peutReessayer = $maintenant - (int) ($cache['derniereTentative'] ?? 0) >= SECONDES_ENTRE_DEUX_TENTATIVES;
 
-    // Un seul visiteur rafraîchit (verrou exclusif sans attente) ; les autres servent le cache, même périmé.
-    // Après un échec, on n'appelle plus AniList pendant une minute : personne n'attend en file pendant une panne.
+    // Un seul visiteur rafraîchit, sans attente, au plus une fois par minute après un échec : personne n'attend en file.
     if (!$estFrais && $peutReessayer && flock($fichier, LOCK_EX | LOCK_NB)) {
         $cache = lireLeCache($fichier) ?? $cache;
         try {

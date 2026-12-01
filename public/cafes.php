@@ -2,14 +2,11 @@
 
 declare(strict_types=1);
 
-// Cafés servis à tous les visiteurs (étape 7, décision 0011) : GET lit le total, POST sert un café.
-// Fichier plat hors de la racine web et hors des versions déployées ; l'IP n'est jamais gardée en clair.
-
 require __DIR__ . '/_commun.php';
 
 const SECONDES_ENTRE_DEUX_CAFES = 20;
 const SECONDES_DE_MEMOIRE_DES_VISITEURS = 60;
-// Au-delà, le comptoir est saturé : on refuse sans écrire (le fichier ne grossit pas sous une rafale).
+// Au-delà, on refuse sans écrire : le fichier ne grossit pas sous une rafale.
 const VISITEURS_RETENUS_AU_PLUS = 1000;
 
 header('Content-Type: application/json; charset=utf-8');
@@ -25,7 +22,7 @@ function lireLEtat($fichier): array
     return ['cafes' => $cafes, 'visiteurs' => array_filter($visiteurs, 'is_int')];
 }
 
-// Écrit d'abord le nouveau contenu, puis coupe le reste : un échec n'efface jamais le total sans le dire.
+// Écrire avant de couper : un échec n'efface jamais le total sans le dire.
 function ecrireLEtat($fichier, array $etat): void
 {
     $contenu = json_encode($etat, JSON_THROW_ON_ERROR);
@@ -57,7 +54,7 @@ function adresseDuVisiteur(): string
     return strlen($binaire) === 16 ? substr($binaire, 0, 8) : $binaire;
 }
 
-// Empreinte du visiteur : HMAC de son adresse par un sel aléatoire renouvelé chaque jour, jamais l'IP en clair.
+// HMAC de l'adresse par un sel renouvelé chaque jour : l'IP n'est jamais gardée en clair.
 function empreinteDuVisiteur(string $dossier): string
 {
     $fichierDuSel = $dossier . '/sel';
@@ -109,6 +106,6 @@ try {
     ecrireLEtat($fichier, $etat);
     repondre(200, ['cafes' => $etat['cafes']]);
 } catch (Throwable) {
-    // Aucun détail (chemin, message) ne sort : le café se sert sans total côté navigateur.
+    // Aucun détail (chemin, message) ne sort.
     repondre(503, ['erreur' => 'comptoir indisponible']);
 }

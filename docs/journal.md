@@ -2,6 +2,23 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Ménage des commentaires
+
+**Fait**
+
+- Demande de Romain : retirer les commentaires inutiles, aucun dans le HTML ni le SCSS sauf s'il est indispensable. Trois passes, un commit chacune.
+- Restent seulement les « pourquoi » que le code ne peut pas dire : contraintes de navigateur (audio dans le geste, minuteries en arrière-plan, `visibility` qui ne s'interpole pas), pièges (zoom en paliers entiers, limite d'uniformes de WebGL 1, double-clic), sécurité et licences (IP jamais en clair, `textContent`, crédits). Partis : paraphrases, en-têtes de modules, historique (« étape », « choix de… »), renvois aux décisions.
+
+| Passe | Avant | Après |
+| --- | --- | --- |
+| SCSS | 45 | 5 |
+| Composants `.astro` et HTML | 23 | 2 |
+| JavaScript | 307 | 84 |
+| PHP, `.htaccess`, CI, scripts, tests | 55 | 36 |
+
+- Vérifié à chaque passe : build identique à la référence, hors commentaires HTML, commentaires et blancs des shaders, et fichiers PHP copiés tels quels ; `validate`, tests, test de fumée ; effets WebGL compilés dans Chrome.
+- Règle `nommage-et-commentaires.md` complétée.
+
 ## 01/12/2026 — V2 : le tableau noir, page de démarrage
 
 **Fait**

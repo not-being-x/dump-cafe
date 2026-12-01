@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { demarrerLesEffets } from '../src/scripts/effets/effets.js';
 
-// Faux navigateur minimal : une préférence de mouvement et des images qu'on avance à la main.
 function simulerLeNavigateur({ mouvementReduit = false } = {}) {
   let prochaineImage = null;
   vi.stubGlobal('window', { matchMedia: () => ({ matches: mouvementReduit, addEventListener: () => {}, removeEventListener: () => {} }) });
