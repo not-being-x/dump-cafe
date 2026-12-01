@@ -2,6 +2,21 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Daily PHP interactif : PHP 8.5 en WebAssembly
+
+**Fait**
+
+- Choix de Romain : hébergement chez nous ; familles « crée une fonction », « corrige le bug », bac à sable ; un défi par jour en alternance ; LGPL de libbcmath acceptée (décision 0017).
+- Essai technique d'abord, avant de toucher au projet : `php-wasm` 0.2.0 fournit PHP 8.5.2 (`|>` compris) ; il tourne dans un Web Worker, une fois `document` et `window` définis vides ; chaque exécution repart d'un état neuf ; une boucle infinie est arrêtée en terminant le worker ; démarrage en 0,4 à 0,7 s une fois téléchargé.
+- 8 modèles « fonction » et 6 « bug » ; attendus calculés par le vrai PHP avec le même lanceur que le navigateur ; défi #1 inchangé.
+- Vérifié sur le build servi par `php -S` : fonction ratée puis réussie, bug réparé, boucle infinie coupée à 3 s, bac à sable.
+
+**Problèmes rencontrés**
+
+- `PhpWeb` touche `document` dans un worker, et le build pour worker n'est pas dans le paquet : contournement par deux variables vides.
+- Un message envoyé au worker pendant son chargement était perdu : l'écouteur est maintenant posé avant tout `await`.
+- Vite construit les workers en `iife`, sans `await` au niveau du module : le démarrage est dans une fonction.
+
 ## 01/12/2026 — Le laptop : code qui défile (1.3.0) et Daily PHP (V3)
 
 **Fait**

@@ -9,7 +9,9 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath scripts/git-hooks || true",
+    "predev": "node scripts/copier-php-wasm.mjs",
     "dev": "node scripts/dev.mjs",
+    "prebuild": "node scripts/copier-php-wasm.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -23,7 +25,8 @@
     "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "php-wasm": "0.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

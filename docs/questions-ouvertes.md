@@ -15,6 +15,7 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 ## Tranchées
 
+- [x] 01/12/2026 — Daily PHP interactif : PHP 8.5 en WebAssembly (`php-wasm`, Apache-2.0), servi par var-dump.dev ; familles « crée une fonction », « corrige le bug », bac à sable ; un défi par jour en alternance ; LGPL-2.1 de libbcmath acceptée (décision [0017](decisions/0017-php-en-webassembly.md)).
 - [x] 01/12/2026 — Daily PHP (V3) : oui, sur le laptop. Première famille « que va afficher ce code ? », réponses calculées d'avance par PHP 8.5, zoom sur l'écran, police Departure Mono sur l'écran seulement (décision [0016](decisions/0016-daily-php-que-va-afficher.md)). « Crée une fonction » avec PHP en WebAssembly plus tard.
 - [x] 01/12/2026 — V2, le tableau noir : zoom sur le tableau, craie lisible ; favoris par défaut de Romain (GitHub pour l'instant), modifiables par chaque visiteur dans son navigateur ; séries AniList **de Romain**, par le serveur avec cache ; recherche DuckDuckGo (décision [0015](decisions/0015-tableau-noir-page-de-demarrage.md)).
 - [x] 01/12/2026 — Hébergement : offre **Plus** d'alwaysdata prise, site en ligne sur https://var-dump.dev (1.0.0). `DEPLOY_PATH` = `/home/vardump/dump-cafe`, **hors de `www/`** (servi par le site par défaut `vardump.alwaysdata.net`, qui aurait exposé les données du compteur) ; racine du site `dump-cafe/current` ; PHP 8.5 (la version de la CI).

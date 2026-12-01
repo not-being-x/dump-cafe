@@ -89,6 +89,8 @@ src/data/defis.json          défis du jour générés d'avance (npm run defis),
 
 - **Laptop** : le code s'écrit et défile sur l'écran (`src/scene/code-du-laptop.js`, figé en mouvement réduit, 1.3.0) ; **V3 Daily PHP** (décision 0016) : un clic zoome sur l'écran (`ZOOMS.laptop`, multiple de 8, 336 × 224 pixels d'écran, police **Departure Mono** 11 px sur l'écran seulement) ; « que va afficher ce code ? » en 3 essais, date locale, série et historique en `localStorage` protégé, copie du résultat sans la réponse (`src/scene/daily-php.js`, `src/scripts/objets/daily-php.js`) ; défis générés d'avance par `npm run defis` (`scripts/defis.mjs`, modèles dans `defis/modeles.mjs`, exécutés par `php -n`) dans `src/data/defis.json`, commité, chargé au premier clic ; la CI vérifie qu'ils sont à jour et qu'il en reste 60 jours au moins.
 
+- **Daily PHP interactif** (décision 0017) : PHP 8.5 en WebAssembly (`php-wasm` 0.2.0 épinglé, copié au build par `scripts/copier-php-wasm.mjs` dans `public/php-wasm/`, ignoré par git, licences dans `licences/php-wasm/`), exécuté dans un Web Worker (`src/scripts/php/`, délai de 3 s, moteur chargé au premier « exécuter ») ; familles en alternance affiche, fonction, affiche, bug ; lanceur de tests commun au générateur et au navigateur (`src/scene/tests-php.js`) ; éditeur sur l'écran (Tab, Ctrl+Entrée), bac à sable après « que va afficher ? ».
+
 - **Dessins enrichis** (01/12/2026) : objets écrits en grilles de caractères (`dessinDepuisGrille`, un caractère par pixel, légende de couleurs de la palette) ; radio, horloge, tasse redessinées ; tableau (craie effacée, rebord), étagère (consoles, livres), lampe (abat-jour arrondi, pied articulé) détaillés ; lueur de l'écran plus présente dans le shader des lueurs (halo, flaque sur le plateau, reflet sur la vitre, `changementDePage`), réglée par `LUEUR_DE_L_ECRAN` et toujours moins vive que la lampe.
 
 ## Étapes (détail : `docs/conception/plan.md`)
@@ -103,7 +105,7 @@ src/data/defis.json          défis du jour générés d'avance (npm run defis),
 8. Mobile portrait (**fait**) → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0 (**faite** le 01/12/2026 : https://var-dump.dev)
 
-Après : V2 (tableau noir) **faite** → 1.1.0 ; dessins enrichis → 1.2.0 ; code qui défile → 1.3.0 ; V3 Daily PHP « que va afficher ? » → 1.4.0 ; plus tard « crée une fonction » (PHP en WebAssembly) et sprites définitifs.
+Après : V2 (tableau noir) **faite** → 1.1.0 ; dessins enrichis → 1.2.0 ; code qui défile → 1.3.0 ; V3 Daily PHP « que va afficher ? » → 1.4.0 ; Daily PHP interactif (WebAssembly) → 1.5.0 ; sprites définitifs plus tard.
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 

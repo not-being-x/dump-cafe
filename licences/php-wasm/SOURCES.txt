@@ -1,0 +1,4 @@
+Sources correspondantes du moteur PHP servi dans ce dossier (LGPL-2.1 de libbcmath et licences jointes) :
+
+- PHP 8.5.2 : https://github.com/php/php-src/tree/php-8.5.2
+- php-wasm 0.2.0 (chargeur, glue et compilation en WebAssembly) : https://github.com/seanmorris/php-wasm/tree/v0.2.0

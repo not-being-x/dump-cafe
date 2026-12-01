@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  redresserLesGuillemets,
+  abandonner,
+  enregistrerExecution,
+  lireBrouillon,
+  valeurLisible,
   dateLocale,
   defiDuJour,
   essaisRestants,
@@ -85,14 +90,14 @@ describe('Daily PHP', () => {
     expect(lireHistorique(null)).toEqual({});
     expect(lireHistorique('n’importe quoi')).toEqual({});
     expect(lireHistorique({ 'pas-une-date': {}, '2026-12-02': { essais: [1, 'x'], reussi: 'oui' } })).toEqual({
-      '2026-12-02': { date: '2026-12-02', essais: ['x'], reussi: false },
+      '2026-12-02': { date: '2026-12-02', famille: 'affiche', essais: ['x'], executions: 0, reussi: false, abandon: false },
     });
   });
 });
 
 describe('défis générés', () => {
   it('ont une sortie courte sur une ligne et du code qui tient sur l’écran du laptop', () => {
-    for (const d of donnees.defis) {
+    for (const d of donnees.defis.filter((defi) => defi.famille === 'affiche')) {
       expect(d.sortie.length).toBeGreaterThan(0);
       expect(d.sortie.length).toBeLessThanOrEqual(40);
       expect(d.sortie).not.toContain('\n');
@@ -108,7 +113,50 @@ describe('défis générés', () => {
       if (rang > 0) {
         expect(new Date(d.date).getTime() - new Date(donnees.defis[rang - 1].date).getTime()).toBe(86_400_000);
         expect(d.modele).not.toBe(donnees.defis[rang - 1].modele);
+        expect(['affiche', 'fonction', 'bug']).toContain(d.famille);
       }
     });
+  });
+});
+
+describe('Daily PHP interactif', () => {
+  const defiInteractif = { numero: 2, date: '2026-12-02' };
+
+  it('compte les exécutions jusqu’à ce que tous les tests passent', () => {
+    let partie = nouvellePartie('2026-12-02', 'fonction');
+    partie = enregistrerExecution(partie, { reussis: 2, total: 5 });
+    partie = enregistrerExecution(partie, { reussis: 5, total: 5 });
+    expect(partie).toMatchObject({ executions: 2, reussi: true });
+    expect(partieEstFinie(partie)).toBe(true);
+    expect(enregistrerExecution(partie, { reussis: 5, total: 5 })).toBe(partie);
+    expect(texteDePartage(defiInteractif, partie, 3)).toBe('Daily PHP #2 · fonction · 2 exécutions ☕ · série 3\nhttps://var-dump.dev');
+  });
+
+  it('ne compte pas de proposition texte et finit sur un abandon, sans réussite', () => {
+    let partie = nouvellePartie('2026-12-02', 'bug');
+    expect(jouer(partie, '42', { sortie: '42' })).toBe(partie);
+    expect(partieEstFinie(partie)).toBe(false);
+    partie = abandonner(partie);
+    expect(partie).toMatchObject({ abandon: true, reussi: false });
+    expect(partieEstFinie(partie)).toBe(true);
+    expect(texteDePartage(defiInteractif, partie, 0)).toContain('bug · solution vue');
+  });
+
+  it('affiche les valeurs attendues sans échappement unicode', () => {
+    expect(valeurLisible('"caf\\u00e9"')).toBe('"café"');
+    expect(valeurLisible('[1,2]')).toBe('[1,2]');
+    expect(valeurLisible('pas du json')).toBe('pas du json');
+  });
+
+  it('ne relit le brouillon que pour le jour même, borné à 4000 caractères', () => {
+    expect(lireBrouillon({ date: '2026-12-02', code: 'x'.repeat(9000) }, '2026-12-02')).toHaveLength(4000);
+    expect(lireBrouillon({ date: '2026-12-01', code: 'vieux' }, '2026-12-02')).toBeNull();
+    expect(lireBrouillon('n’importe quoi', '2026-12-02')).toBeNull();
+  });
+});
+
+describe('saisie sur téléphone', () => {
+  it('redresse les guillemets courbes de la ponctuation intelligente', () => {
+    expect(redresserLesGuillemets('echo ‘café’ . “x”;')).toBe('echo \'café\' . "x";');
   });
 });

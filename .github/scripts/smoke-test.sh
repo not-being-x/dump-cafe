@@ -42,10 +42,16 @@ if [ "$code_anilist" != "200" ] && [ "$code_anilist" != "503" ]; then
   exit 1
 fi
 
+moteur_php=$(curl -s --max-time 15 -o /dev/null -w '%{http_code} %{content_type}' "$BASE_URL/php-wasm/PhpWeb.mjs")
+case "$moteur_php" in
+  200\ *javascript*) ;;
+  *) echo "::error::/php-wasm/PhpWeb.mjs répond « $moteur_php »"; exit 1 ;;
+esac
+
 version=$(curl -fsS "$BASE_URL/version.txt" | tr -d '[:space:]')
 if [ -n "${EXPECTED_VERSION:-}" ] && [ "$version" != "$EXPECTED_VERSION" ]; then
   echo "::error::Le site est en version '$version', attendu $EXPECTED_VERSION"
   exit 1
 fi
 
-echo "✓ Scène servie, $COFFEE_PATH en 418, $CAFES_PATH et $ANILIST_PATH répondent, version ${version:-inconnue}"
+echo "✓ Scène servie, $COFFEE_PATH en 418, $CAFES_PATH et $ANILIST_PATH répondent, moteur PHP servi, version ${version:-inconnue}"

@@ -5,6 +5,20 @@ RewriteRule ^coffee/?$ coffee.php [L]
 RewriteRule ^cafes/?$ cafes.php [L]
 RewriteRule ^anilist/?$ anilist.php [L]
 
+AddType application/wasm .wasm
+AddType text/javascript .mjs
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/wasm text/javascript application/javascript application/json
+</IfModule>
+
+# Le binaire PHP porte son empreinte dans son nom : il peut rester en cache indéfiniment.
+<IfModule mod_headers.c>
+  <FilesMatch "\.wasm$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
 <FilesMatch "^_.*\.php$">
   Require all denied
 </FilesMatch>

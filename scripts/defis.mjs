@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { MODELES } from '../defis/modeles.mjs';
+import { MODELES_AFFICHE, MODELES_BUG, MODELES_FONCTION } from '../defis/modeles.mjs';
+import { lireLesResultats, programmeDeTest, resultatsBruts } from '../src/scene/tests-php.js';
 import { creerTirage, entierEntre } from '../src/scene/tirage.js';
 
 const FICHIER = new URL('../src/data/defis.json', import.meta.url);
@@ -10,6 +11,8 @@ const NOMBRE_DE_JOURS = 400;
 const MARGE_MINIMALE_EN_JOURS = 60;
 const LONGUEUR_MAXIMALE_DE_LA_SORTIE = 40;
 const ESSAIS_PAR_JOUR = 20;
+const FAMILLES_EN_ALTERNANCE = ['affiche', 'fonction', 'affiche', 'bug'];
+const MODELES_PAR_FAMILLE = { affiche: MODELES_AFFICHE, fonction: MODELES_FONCTION, bug: MODELES_BUG };
 export const COLONNES_DE_L_ECRAN = 48;
 export const LIGNES_DE_CODE_MAXIMALES = 11;
 
@@ -33,7 +36,7 @@ function executer(code) {
       '-d', 'display_errors=stderr',
       '-d', 'error_reporting=-1',
       '-d', 'allow_url_fopen=0',
-      '-d', 'disable_functions=exec,shell_exec,system,passthru,proc_open,popen,fsockopen,stream_socket_client',
+      '-d', 'disable_functions=exec,shell_exec,system,passthru,proc_open,popen,pcntl_exec,fsockopen,stream_socket_client,dl,mail,putenv',
       '-r', code,
     ], {
       encoding: 'utf8',
@@ -47,17 +50,43 @@ function executer(code) {
   }
 }
 
+function tientSurLEcran(texte) {
+  const lignes = texte.split('\n');
+  return lignes.length <= LIGNES_DE_CODE_MAXIMALES && lignes.every((ligne) => ligne.length <= COLONNES_DE_L_ECRAN);
+}
+
+function defiAffiche(modele, tirage) {
+  const { code, explication } = modele.gabarit(tirage);
+  if (!tientSurLEcran(code)) return null;
+  const sortie = executer(code);
+  if (sortie === null || sortie === '' || sortie.includes('\n') || sortie.length > LONGUEUR_MAXIMALE_DE_LA_SORTIE) return null;
+  return { code, sortie, explication };
+}
+
+function defiInteractif(modele, tirage, famille) {
+  const entrees = modele.entrees(tirage);
+  const sansAttendus = { fonction: modele.fonction, tests: entrees.map((entree) => ({ entree, attendu: '' })) };
+  const sortie = executer(programmeDeTest(modele.solution, sansAttendus));
+  const resultats = sortie === null ? null : resultatsBruts(sortie);
+  if (!resultats) throw new Error(`la solution de ${modele.id} ne s’exécute pas`);
+  if (resultats.some((resultat) => !resultat.ok)) throw new Error(`la solution de ${modele.id} lève une erreur`);
+  const tests = entrees.map((entree, rang) => ({ entree, attendu: resultats[rang].valeur }));
+  const defi = { enonce: modele.enonce, fonction: modele.fonction, depart: modele.depart, solution: modele.solution, tests };
+  const departReussi = lireLesResultats(executer(programmeDeTest(modele.depart, defi)) ?? '', defi).reussis === tests.length;
+  if (departReussi) throw new Error(`le code de départ de ${modele.id} passe déjà tous les tests (${famille})`);
+  if (!tientSurLEcran(modele.enonce) || !tientSurLEcran(modele.depart)) throw new Error(`${modele.id} ne tient pas sur l’écran`);
+  return defi;
+}
+
 function defiDuJour(date, numero, modelePrecedent) {
   const tirage = creerTirage(graineDeLaDate(date));
+  const famille = FAMILLES_EN_ALTERNANCE[(numero - 1) % FAMILLES_EN_ALTERNANCE.length];
+  const modeles = MODELES_PAR_FAMILLE[famille];
   for (let essai = 0; essai < ESSAIS_PAR_JOUR; essai++) {
-    const modele = MODELES[entierEntre(tirage, 0, MODELES.length - 1)];
+    const modele = modeles[entierEntre(tirage, 0, modeles.length - 1)];
     if (modele.id === modelePrecedent) continue;
-    const { code, explication } = modele.gabarit(tirage);
-    const lignes = code.split('\n');
-    if (lignes.length > LIGNES_DE_CODE_MAXIMALES || lignes.some((ligne) => ligne.length > COLONNES_DE_L_ECRAN)) continue;
-    const sortie = executer(code);
-    if (sortie === null || sortie === '' || sortie.includes('\n') || sortie.length > LONGUEUR_MAXIMALE_DE_LA_SORTIE) continue;
-    return { numero, date, modele: modele.id, theme: modele.theme, code, sortie, explication };
+    const contenu = famille === 'affiche' ? defiAffiche(modele, tirage) : defiInteractif(modele, tirage, famille);
+    if (contenu) return { numero, date, famille, modele: modele.id, theme: modele.theme ?? famille, ...contenu };
   }
   throw new Error(`aucun défi valable pour le ${date}`);
 }

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+public/php-wasm/
 .astro/
 
 .env

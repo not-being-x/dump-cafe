@@ -1,13 +1,14 @@
 import { EVENEMENT_ZOOM, EVENEMENT_ZOOM_TERMINE } from '../scene/echelle.js';
 
 /**
- * @param {{ id: string, bouton: HTMLButtonElement, contenu: HTMLElement, champAuClavier: string, quandOuvert?: () => void, quandFerme?: () => void }} reglages
+ * @param {{ id: string, bouton: HTMLButtonElement, contenu: HTMLElement, champAuClavier: string, quandOuvert?: () => (void | Promise<void>), quandFerme?: () => void }} reglages
  */
 export function brancherZoomModal({ id, bouton, contenu, champAuClavier, quandOuvert = () => {}, quandFerme = () => {} }) {
   const racine = document.documentElement;
   const calquesAEndormir = [...document.querySelectorAll('.calque--objets, .lien-github')].filter((noeud) => noeud instanceof HTMLElement);
   let etatsAvantLeZoom = [];
   let typeDuDernierPointeur = 'mouse';
+  let preparation = Promise.resolve();
   const estOuvert = () => racine.dataset.zoomSur === id;
 
   // La scène dézoome sous le doigt : le clic qui suit tomberait sur un autre objet.
@@ -28,14 +29,15 @@ export function brancherZoomModal({ id, bouton, contenu, champAuClavier, quandOu
 
   // Dans un champ de recherche rempli, Échap l'efface d'abord (comportement du navigateur) ; sinon il ferme.
   const surTouche = (evenement) => {
-    if (evenement.key !== 'Escape') return;
+    if (evenement.key !== 'Escape' || evenement.isComposing) return;
     const cible = evenement.target;
     if (cible instanceof HTMLInputElement && cible.type === 'search' && cible.value !== '') return;
     evenement.preventDefault();
     fermer();
   };
 
-  function montrerLeContenu() {
+  async function montrerLeContenu() {
+    await preparation.catch(() => {});
     if (!estOuvert()) return;
     contenu.hidden = false;
     // Au doigt, le focus va au contenu, pas au champ : le clavier virtuel redimensionnerait l'écran.
@@ -52,7 +54,7 @@ export function brancherZoomModal({ id, bouton, contenu, champAuClavier, quandOu
     bouton.setAttribute('aria-expanded', 'true');
     etatsAvantLeZoom = calquesAEndormir.map((noeud) => noeud.inert);
     for (const noeud of calquesAEndormir) noeud.inert = true;
-    quandOuvert();
+    preparation = Promise.resolve(quandOuvert());
     document.addEventListener('pointerdown', fermerSiAilleurs, true);
     document.addEventListener('keydown', surTouche);
   }
