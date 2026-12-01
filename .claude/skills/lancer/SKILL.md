@@ -118,10 +118,10 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 
 ### Tester les petits bonus (étape 7)
 
-1. `npm run build`, puis `php -S 127.0.0.1:8080 -t dist` (le compteur a besoin de PHP ; `npm run dev` sert le café sans total).
+1. `npm run dev` suffit : il lance aussi `php -S` sur `public/` (port 8090), vers lequel Astro relaie les requêtes `.php` (`scripts/dev.mjs`, `astro.config.mjs`). Sans PHP installé, la tasse sert le café sans total (« - » sur l'ardoise). Pour la version construite : `npm run build`, puis `php -S 127.0.0.1:8080 -t dist`.
 2. Clic sur la tasse : le café monte au bord, la vapeur se ravive, le total monte sur l'ardoise, annonce « Café servi. … ». Un deuxième clic avant 20 s ne compte pas et annonce « Le café est encore chaud. » (même délai côté navigateur et serveur).
 3. `curl -s 127.0.0.1:8080/cafes.php` (total) ; `curl -s -X POST -H 'Sec-Fetch-Site: cross-site' -w ' %{http_code}' 127.0.0.1:8080/cafes.php` (403) ; données dans `$(php -r 'echo sys_get_temp_dir();')/dump-cafe/`.
-4. Survol ou Tab jusqu'au logo GitHub (Octocat, en haut à gauche du mur) : contour ambre, bulle « github », le lien ouvre `github.com/not-being-x` ; `<link rel="me">` dans le `<head>`.
+4. Petit logo GitHub en haut à gauche de l'écran : `vieux-rose`, `ambre` au survol et au focus, ouvre `github.com/not-being-x` dans un nouvel onglet ; `<link rel="me">` dans le `<head>`.
 
 ### Tester l'horloge Pomodoro (étape 5)
 

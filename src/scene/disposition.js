@@ -1,4 +1,4 @@
-import { ellipseEnRangees, motifEnRectangles, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
+import { ellipseEnRangees, ombreEnDiagonale, trapezeEnRangees } from './formes.js';
 import { couleur as valeurDeCouleur } from './palette.js';
 import { rangeesTramees, regrouperLesRangees } from './tramage.js';
 
@@ -21,7 +21,6 @@ function cadreAutourDe({ x, y, largeur, hauteur }, epaisseur, couleur) {
 }
 
 const CADRE_DU_TABLEAU = { x: 226, y: 58, largeur: 80, hauteur: 52 };
-
 
 // Le mur de base est dans la pénombre : seules la lampe et la fenêtre l'éclaircissent (décision 0006).
 export const COULEUR_DU_MUR = 'ardoise';
@@ -259,7 +258,6 @@ const TASSE = OBJETS.find((objet) => objet.id === 'tasse');
 if (!TASSE) throw new Error('la tasse manque dans OBJETS');
 export const VAPEUR = zoneDeLaVapeur(TASSE);
 
-
 // Interface fine de la radio (pixels deux fois plus fins que la scène), en coordonnées de la scène :
 // l'indicateur de volume entre la radio et l'horloge, le départ des notes au-dessus de la radio,
 // et le coin haut droit de la mention d'attribution de la pluie (ancrée à droite, sous l'étagère).
@@ -271,7 +269,6 @@ export const CREDITS_DE_LA_RADIO = { x: 178, y: 49, largeurMaximaleInterface: 2 
 
 // Bulle « fermé pour travaux » : texte de 103 px en Silkscreen 8 px, plus 2 px de marge de chaque côté.
 export const BULLE = { largeur: 107, hauteur: 10, ecart: 2 };
-
 
 // Collée au bord gauche de l'objet, ou au bord droit si elle sortirait de la scène : toujours en pixels entiers.
 export function alignementDeLaBulle({ x }) {
@@ -297,43 +294,6 @@ export function degradeDuProlongement(bandes = BANDES_DU_PROLONGEMENT) {
   });
   return `linear-gradient(to bottom, ${arrets.join(', ')})`;
 }
-
-// Logo GitHub (étape 7, choix de Romain) : l'Octocat en pixel art dans un petit cadre, en haut à gauche du mur.
-// C'est un lien vers son profil (rel="me"), pas un objet. Le chat est en creux : on voit le mur sombre du cadre à travers.
-export const LIEN_GITHUB = 'https://github.com/not-being-x';
-const OCTOCAT = [
-  '......####......',
-  '...##########...',
-  '..############..',
-  '.###.######.###.',
-  '.###..####..###.',
-  '###..........###',
-  '###..........###',
-  '###..........###',
-  '###..........###',
-  '####........####',
-  '.####......####.',
-  '.#..##....#####.',
-  '..#.......####..',
-  '...###....###...',
-  '.....#....##....',
-  '......#...#.....',
-];
-export const LOGO_GITHUB = {
-  x: 12,
-  y: 22,
-  largeur: 20,
-  hauteur: 20,
-  formes: [
-    { x: 0, y: 0, largeur: 20, hauteur: 20, couleur: 'bois' },
-    { x: 1, y: 1, largeur: 18, hauteur: 18, couleur: 'encre' },
-    // Le bord droit du cadre, côté fenêtre, accroche la lumière froide de la vitre.
-    { x: 19, y: 1, largeur: 1, hauteur: 18, couleur: 'ambre' },
-    ...motifEnRectangles(OCTOCAT, 'menthe', { x: 2, y: 2 }),
-  ],
-};
-// Bulle « github » sous le logo (au-dessus, elle mordrait sur le plafond) : « github » en Silkscreen 8 px (32) plus les marges.
-export const BULLE_DU_LOGO_GITHUB = { x: LOGO_GITHUB.x, y: LOGO_GITHUB.y + LOGO_GITHUB.hauteur + BULLE.ecart, largeur: 36, hauteur: BULLE.hauteur };
 
 // Ardoise du comptoir, posée sur la table à gauche de la tasse : elle affiche toujours le total des cafés servis.
 // Le texte est en interface fine (craie), placé sur l'aplat de l'ardoise.

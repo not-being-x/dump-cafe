@@ -3,7 +3,6 @@ import Decor from './Decor.astro';
 import Exterieur from './Exterieur.astro';
 import Objet from './objets/Objet.astro';
 import Horloge from './objets/Horloge.astro';
-import LogoGithub from './LogoGithub.astro';
 import Radio from './objets/Radio.astro';
 import Tasse from './objets/Tasse.astro';
 import { OBJETS, degradeDuProlongement, insetDeLaVitre } from '../scene/disposition.js';
@@ -30,7 +29,6 @@ const prolongement = `background: ${degradeDuProlongement()};`;
   <!-- Lueurs vivantes (lampe, écran, éclair) en WebGL, fondues en screen par-dessus le décor : sans WebGL, le halo tramé suffit. -->
   <canvas class="calque calque--lueurs" width="320" height="180" aria-hidden="true" hidden></canvas>
   <div class="calque calque--objets">
-    <LogoGithub />
     {
       OBJETS.map((objet) => {
         const Composant = COMPOSANTS_DES_OBJETS[objet.id];

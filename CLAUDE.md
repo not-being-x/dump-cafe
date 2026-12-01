@@ -16,7 +16,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 
 ## Principes (importants)
 
-- **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée.
+- **La scène est le site.** Une seule page ; chaque fonctionnalité est un objet cliquable du décor (radio → son, horloge → Pomodoro, tableau noir → liens, laptop → défis). Jamais de section HTML ajoutée. Seule exception : le petit lien GitHub en haut à gauche de l'écran (décision 0013).
 - **Repère 320 × 180** : tout se place en pixels de la scène ; le conteneur est agrandi d'un facteur **entier** (`src/scripts/scene/echelle.js`, `--echelle`), `image-rendering: pixelated` (décision 0003) ; autour, le décor se prolonge jusqu'aux bords de l'écran (mur, table), placé par des décalages entiers (décision 0004).
 - Calques : mur → lumière (halo, canvas dessiné une fois) → extérieur → pluie (canvas, deux couches), ou vitre WebGL à leur place → décor fixe → lueurs WebGL → objets interactifs → vapeur WebGL.
 - Lumière et ombre **par tramage** de la palette, jamais par transparence : zones pleines et frange en damier loin des bords (lumière de la lampe), lignes horizontales près des bords (plafond, bas de la table).
@@ -34,7 +34,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 - **Astro 7** en sortie statique, **SCSS**, **JS vanilla** ; `<canvas>` et **Web Audio API**.
 - **PHP 8.5** pour le dynamique léger, dans `public/` (`coffee.php` → `/coffee` en 418 via `.htaccess`).
 - Node 24 (`.nvmrc`). Outils : `astro check` (TypeScript 6, vérifie aussi le JS), ESLint, Vitest (`tests/`).
-- En local, sur macOS, sans Docker : `npm run dev` (Astro) et `php -S` sur `dist/` pour le PHP (skill `lancer`).
+- En local, sur macOS, sans Docker : `npm run dev` (Astro, plus `php -S` sur `public/` vers lequel Astro relaie les `.php`, `scripts/dev.mjs`) ; `php -S` sur `dist/` pour tester le build (skill `lancer`).
 
 ## Structure
 
@@ -79,7 +79,7 @@ tests/                       Vitest (logique pure)
 
 - **Étape 5 (horloge Pomodoro) faite** : l'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; logique pure `src/scene/pomodoro.js` (heure de fin, rattrapage après une absence, état relu et validé) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions (`AIGUILLES_DE_L_HORLOGE`), minuteur en interface fine (`MINUTEUR_DE_L_HORLOGE`), titre de l'onglet ; clochette de porte de café à chaque fin de phase (`src/scripts/audio/clochette.js`, générée en Web Audio, retenue par Romain) ; un seul `AudioContext` partagé et retenu par qui joue (`src/scripts/audio/contexte.js`) ; la radio n'est pas touchée.
 
-- **Étape 7 (petits bonus) faite** : logo GitHub (Octocat en pixel art, `menthe` dans un cadre, `LOGO_GITHUB`) en haut à gauche du mur, lien `rel="me"` (`src/components/LogoGithub.astro`) et `<link rel="me">` ; tasse active : un clic sert un café (`src/scripts/objets/tasse.js`), total commun gardé par `public/cafes.php` (route `/cafes`, fichier plat `DEPLOY_PATH/donnees/cafes.json` hors des versions, `flock`, un café par 20 s, refus hors du site, HMAC salé sans IP en clair, décision 0011), affiché en permanence sur l'**ardoise du comptoir** posée entre le laptop et la tasse (`ARDOISE_DU_COMPTOIR`, craie en interface fine, `totalPourLArdoise`) ; événement `cafe-servi` qui ravive la vapeur (`densiteDeLaVapeur`).
+- **Étape 7 (petits bonus) faite** : petit logo GitHub (Octicons, MIT) en haut à gauche de l'écran, hors de la scène (`src/components/LienGithub.astro`, `LIEN_GITHUB` dans `src/scene/liens.js`, décision 0013), lien `rel="me"` et `<link rel="me">` ; tasse active : un clic sert un café (`src/scripts/objets/tasse.js`), total commun gardé par `public/cafes.php` (route `/cafes`, fichier plat `DEPLOY_PATH/donnees/cafes.json` hors des versions, `flock`, un café par 20 s, refus hors du site, HMAC salé sans IP en clair, décision 0011), affiché en permanence sur l'**ardoise du comptoir** posée entre le laptop et la tasse (`ARDOISE_DU_COMPTOIR`, craie en interface fine, `totalPourLArdoise`) ; événement `cafe-servi` qui ravive la vapeur (`densiteDeLaVapeur`).
 
 ## Étapes (détail : `docs/conception/plan.md`)
 
@@ -89,7 +89,7 @@ tests/                       Vitest (logique pure)
 4. Radio : 4a pluie (**faite**), 4b lofi (**faite**) → 0.3.0
 5. Horloge Pomodoro (**faite**) → 0.4.0
 6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
-7. Petits bonus (**faits** : logo GitHub, cafés servis sur l'ardoise) → 0.5.0
+7. Petits bonus (**faits** : lien GitHub, cafés servis sur l'ardoise) → 0.5.0
 8. Mobile portrait → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0
 

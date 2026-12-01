@@ -9,7 +9,7 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath scripts/git-hooks || true",
-    "dev": "astro dev",
+    "dev": "node scripts/dev.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

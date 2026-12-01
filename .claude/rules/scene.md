@@ -11,7 +11,7 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
 
 ## Principes
 
-- Une seule page, la scène plein écran. Pas de pages classiques, pas de sections, pas de menu HTML ajouté par-dessus.
+- Une seule page, la scène plein écran. Pas de pages classiques, pas de sections, pas de menu HTML ajouté par-dessus. Seule exception : le petit lien GitHub en haut à gauche de l'écran (décision 0013).
 - Le café remplit tout l'écran : la scène reste au facteur entier, placée par des décalages entiers (`cadrerLaScene()`, `--decalage-x`, `--decalage-y`), et le décor se prolonge autour (`.prolongement`, `BANDES_DU_PROLONGEMENT`) : le mur, puis la table sur toute la largeur. Ne jamais recentrer la scène en CSS (`grid`, `translate(-50%)`) : les bandes ne tomberaient plus sur les mêmes pixels.
 - Un élément qui touche un bord de la scène doit se prolonger en bandes horizontales (comme la table) ; sinon il s'arrête avant le bord.
 - Les objets restent hors de la vitre, avec une exception assumée : le laptop passe franchement devant le bas de la fenêtre (au moins 3 px, accord de Romain le 30/11/2026).

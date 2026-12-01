@@ -2,10 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AIGUILLES_DE_L_HORLOGE,
   ARDOISE_DU_COMPTOIR,
-  BULLE_DU_LOGO_GITHUB,
   CRAIE_DE_L_ARDOISE,
-  LIEN_GITHUB,
-  LOGO_GITHUB,
   APPUI_DE_FENETRE,
   BANDES_DU_PROLONGEMENT,
   COULEUR_DU_MUR,
@@ -258,25 +255,6 @@ describe('horloge Pomodoro', () => {
 describe('petits bonus', () => {
   const laptop = OBJETS.find((o) => o.id === 'laptop');
   const tasse = OBJETS.find((o) => o.id === 'tasse');
-  const plante = { x: 0, y: 75, largeur: 40, hauteur: 63 };
-
-  it('accroche le logo GitHub sur le mur à gauche de la fenêtre, loin de la plante, et pointe vers un profil GitHub', () => {
-    expect(estDans(LOGO_GITHUB, SCENE)).toBe(true);
-    expect(LOGO_GITHUB.x + LOGO_GITHUB.largeur).toBeLessThanOrEqual(FENETRE.x - EPAISSEUR_DU_CADRE - 2);
-    expect(seChevauchent(LOGO_GITHUB, plante)).toBe(false);
-    expect(LOGO_GITHUB.y).toBeGreaterThanOrEqual(10);
-    for (const f of LOGO_GITHUB.formes) {
-      expect(estEntier(f)).toBe(true);
-      expect(estDans({ ...f, x: f.x + LOGO_GITHUB.x, y: f.y + LOGO_GITHUB.y }, LOGO_GITHUB)).toBe(true);
-      expect(Object.keys(PALETTE)).toContain(f.couleur);
-    }
-    expect(LIEN_GITHUB).toMatch(/^https:\/\/github\.com\/[\w-]+$/);
-  });
-
-  it('place la bulle « github » dans la scène, assez large pour son texte', () => {
-    expect(estDans(BULLE_DU_LOGO_GITHUB, SCENE)).toBe(true);
-    expect(largeurDuTexte('github') + 4).toBeLessThanOrEqual(BULLE_DU_LOGO_GITHUB.largeur);
-  });
 
   it('pose l’ardoise sur le plateau entre le laptop et la tasse, sans contact pile', () => {
     expect(ARDOISE_DU_COMPTOIR.y + ARDOISE_DU_COMPTOIR.hauteur).toBe(TABLE[0].y);

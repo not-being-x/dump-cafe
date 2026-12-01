@@ -13,7 +13,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 4b | Radio : le lofi | Stations au clic (pluie, lofi, pluie + lofi), 15 morceaux (Purrple Cat City Nights, Coffee Jazz Lofi, 3 HoliznaCC0) en Opus lus en flux, enchaînement aléatoire, morceau suivant (double-clic, N), crédits visibles du morceau en cours (décision 0009) | 0.3.0 | fait |
 | 5 | Horloge Pomodoro | L'horloge est la commande (clic : démarrer, pause, reprendre ; double-clic ou R : remise à zéro) ; 25/5 min, pause longue de 15 min tous les 4 cycles, enchaînés ; aiguille en 8 positions, minuteur en interface fine, titre de l'onglet ; clochette de porte de café à chaque fin de phase ; état gardé (`localStorage` protégé) | 0.4.0 | fait |
 | 6 | Tasse et objets en travaux | Vapeur animée (**faite** en WebGL, décision 0010) ; laptop et tableau noir « fermé pour travaux » au survol (déjà en place) | — | en partie faite |
-| 7 | Petits bonus | Logo GitHub en pixel art sur le mur (`rel="me"`) ; tasse active : cafés servis à tous, total sur une ardoise du comptoir, compteur en PHP dans un fichier plat hors des versions (décision 0011), vapeur ravivée | 0.5.0 | fait |
+| 7 | Petits bonus | Petit lien GitHub en haut à gauche de l’écran (`rel="me"`, décision 0013) ; tasse active : cafés servis à tous, total sur une ardoise du comptoir, compteur en PHP dans un fichier plat hors des versions (décision 0011), vapeur ravivée | 0.5.0 | fait |
 | 8 | Mobile portrait | Composition 180 × 320 avec les mêmes sprites, barre de contrôle en bas ; mention d'attribution de la pluie accessible au toucher (sans survol) | 0.6.0 | à faire |
 | 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement, sprites définitifs | 1.0.0 | à faire |
 

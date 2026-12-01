@@ -10,7 +10,7 @@ Commence par lire `VISION.md`, `.claude/rules/scene.md`, `.claude/rules/animatio
 
 Vérifie, dans cet ordre :
 
-1. **La scène est le site** : nouvelle page, section HTML, menu ou bouton flottant ajouté hors d'un objet du décor.
+1. **La scène est le site** : nouvelle page, section HTML, menu ou bouton flottant ajouté hors d'un objet du décor (seule exception admise : le lien GitHub en haut à gauche de l'écran, décision 0013).
 2. **Repère** : positions et tailles en pixels de la scène (320 × 180) ; pas de `%`, `vw`, `rem` ni de pixels écran pour placer un élément de la scène ; pas de `scale` non entier ; `image-rendering: pixelated` présent sur ce qui est agrandi.
 3. **Objets** : un composant + un module par objet ; survol visible ; `<button>` ou équivalent clavier avec `aria-label` ; objet inactif en « fermé pour travaux » ; aucun objet qui modifie le DOM d'un autre.
 4. **Animations** : `requestAnimationFrame` avec pas de temps ; arrêt sur `visibilitychange` ; `prefers-reduced-motion` respecté ; canvas en 320 × 180 ; pas de `setInterval` pour animer.

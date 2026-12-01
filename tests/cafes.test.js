@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { DELAI_ENTRE_DEUX_CAFES_EN_MS, formaterLeCompteur, peutServir, totalPourLArdoise } from '../src/scene/cafes.js';
-import { motifEnRectangles } from '../src/scene/formes.js';
 import { DENSITE_EN_MOUVEMENT_REDUIT, RAVIVEMENT_MAXIMAL, densiteDeLaVapeur } from '../src/scene/effets/vapeur.js';
 
 describe('compteur de cafés', () => {
@@ -42,15 +41,5 @@ describe('vapeur ravivée par un café', () => {
     expect(densiteDeLaVapeur(2)).toBeLessThan(densiteDeLaVapeur(0.5));
     expect(densiteDeLaVapeur(4)).toBe(1);
     expect(densiteDeLaVapeur(0.3, true)).toBe(DENSITE_EN_MOUVEMENT_REDUIT);
-  });
-});
-
-describe('motif en rectangles', () => {
-  it('fait un rectangle par suite de « # », ligne par ligne, décalé', () => {
-    expect(motifEnRectangles(['##.#', '....', '.###'], 'menthe', { x: 10, y: 5 })).toEqual([
-      { x: 10, y: 5, largeur: 2, hauteur: 1, couleur: 'menthe' },
-      { x: 13, y: 5, largeur: 1, hauteur: 1, couleur: 'menthe' },
-      { x: 11, y: 7, largeur: 3, hauteur: 1, couleur: 'menthe' },
-    ]);
   });
 });

@@ -79,3 +79,28 @@ body {
 .calque[hidden] {
   display: none;
 }
+
+// Lien GitHub en haut à gauche de l'écran, hors de la scène (décision 0013) : un petit logo discret, plus vif au survol.
+.lien-github {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: block;
+  color: $vieux-rose;
+  line-height: 0;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $ambre;
+  }
+
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 3px;
+  }
+}

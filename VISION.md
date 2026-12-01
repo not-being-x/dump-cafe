@@ -34,7 +34,7 @@ Un défi PHP court par jour (format Wordle), ouvert depuis le laptop :
 ### Petits bonus
 - Route `/coffee` qui renvoie un vrai **HTTP 418 I'm a teapot**.
 - Compteur de cafés : un clic sur la tasse sert un café, total commun à tous les visiteurs, écrit sur une ardoise du comptoir (tranché le 01/12/2026).
-- Lien `rel="me"` vers le profil GitHub, logo en pixel art en haut à gauche du mur (tranché le 01/12/2026, à la place de Mastodon).
+- Lien `rel="me"` vers le profil GitHub : petit logo en haut à gauche de l'écran (tranché le 01/12/2026, à la place de Mastodon).
 
 ## Stack
 

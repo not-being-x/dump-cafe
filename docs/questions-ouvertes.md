@@ -18,7 +18,7 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 ## Tranchées
 
-- [x] 01/12/2026 — `rel="me"` : pas de Mastodon ; lien vers le GitHub de Romain (`https://github.com/not-being-x`), en logo pixel art en haut à gauche du mur (un autocollant sur le laptop, essayé d'abord, ne se voyait pas assez) et en `<link rel="me">`.
+- [x] 01/12/2026 — `rel="me"` : pas de Mastodon ; lien vers le GitHub de Romain (`https://github.com/not-being-x`), en petit logo en haut à gauche de l'écran, hors de la scène (décision [0013](decisions/0013-lien-github-hors-de-la-scene.md)), après plusieurs essais dans la scène, et en `<link rel="me">`.
 - [x] 01/12/2026 — Compteur de cafés : un clic sur la tasse sert un café, total commun à tous les visiteurs, toujours visible sur une ardoise du comptoir, fichier plat hors de la racine web et hors des versions (décision [0011](decisions/0011-compteur-de-cafes-en-fichier-plat.md)).
 - [x] 01/12/2026 — Durées du Pomodoro et signal de fin : 25 min de travail, 5 min de pause, pause longue de 15 min tous les 4 cycles, fixes en V1, enchaînés seuls ; à la fin d'une phase, une **clochette de porte de café** (comme quelqu'un qui entre). Romain garde la clochette générée en Web Audio (pas de fichier, pas de crédit).
 - [x] 01/12/2026 — Musique pendant le Pomodoro : elle continue, le minuteur ne touche pas à la radio.
