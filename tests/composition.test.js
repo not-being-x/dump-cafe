@@ -160,10 +160,8 @@ describe.each(Object.values(COMPOSITIONS))('rebord du tableau, composition $nom'
   });
 });
 
-describe.each([
-  [COMPOSITIONS.paysage, { x: 222, y: 44 }],
-  [COMPOSITIONS.portrait, { x: 4, y: 140 }],
-])('livres de l’étagère, composition %#', (composition, etagere) => {
+describe.each(Object.values(COMPOSITIONS))('livres de l’étagère, composition $nom', (composition) => {
+  const { etagere } = composition;
   const livres = livresSurLEtagere(etagere);
   const horloge = composition.objets.find((o) => o.id === 'horloge');
   const minuteur = composition.minuteur;
@@ -177,5 +175,16 @@ describe.each([
       const aCoteDuMinuteur = livre.x + livre.largeur <= minuteur.x - 2 || livre.x >= minuteur.x + minuteur.largeurMaximaleInterface / 2;
       expect(sousLeMinuteur || aCoteDuMinuteur).toBe(true);
     }
+  });
+});
+
+describe.each(Object.values(COMPOSITIONS))('lampe, composition $nom', (composition) => {
+  it('dessine tout l’abat-jour et toute la tige, du haut de l’ampoule au socle', () => {
+    const { lampe } = composition;
+    const formes = formesDeLaLampe(composition);
+    const tige = formes.filter((f) => f.couleur === 'encre' && f.largeur === 1);
+    expect(tige).toHaveLength(lampe.socleY - (lampe.ampouleY + 2));
+    const rangeesDeLAbatJour = new Set(formes.filter((f) => f.couleur === 'bois' && f.y >= lampe.abatJourY && f.hauteur === 1).map((f) => f.y));
+    expect(rangeesDeLAbatJour.size).toBe(lampe.abatJourHauteur);
   });
 });

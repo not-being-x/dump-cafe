@@ -241,13 +241,21 @@ function rebordDuTableau({ x, y, largeur, hauteur }) {
   return [
     { x: x - 3, y: yDuRebord, largeur: largeur + 6, hauteur: 2, couleur: 'bois' },
     { x: x - 3, y: yDuRebord + 2, largeur: largeur + 6, hauteur: 1, couleur: 'prune' },
-    { x: x + 8, y: yDuRebord - 1, largeur: 4, hauteur: 1, couleur: 'creme' },
+    { x: x + 8, y: yDuRebord - 1, largeur: 4, hauteur: 1, couleur: 'menthe' },
     { x: x + 20, y: yDuRebord - 1, largeur: 6, hauteur: 1, couleur: 'encre' },
   ];
 }
 
-export function rectangleDuRebordDuTableau({ x, y, largeur, hauteur }) {
-  return { x: x - 3, y: y + hauteur - 1, largeur: largeur + 6, hauteur: 5 };
+export function rectangleDuRebordDuTableau(tableau) {
+  const formes = rebordDuTableau(tableau);
+  const x = Math.min(...formes.map((f) => f.x));
+  const y = Math.min(...formes.map((f) => f.y));
+  return {
+    x,
+    y,
+    largeur: Math.max(...formes.map((f) => f.x + f.largeur)) - x,
+    hauteur: Math.max(...formes.map((f) => f.y + f.hauteur)) - y,
+  };
 }
 
 function zoneDeLaVapeur({ x, y }, largeur = 25, hauteur = 34) {
@@ -312,6 +320,7 @@ export function composer(parametres) {
   return {
     nom,
     taille,
+    etagere,
     fenetre,
     appui,
     yDuPlateau,
@@ -344,9 +353,12 @@ export function composer(parametres) {
 export const FORMES_DE_L_ARDOISE = [
   { x: 0, y: 0, largeur: LARGEUR_DE_L_ARDOISE, hauteur: HAUTEUR_DE_L_ARDOISE - 1, couleur: 'bois' },
   { x: 1, y: 1, largeur: LARGEUR_DE_L_ARDOISE - 2, hauteur: HAUTEUR_DE_L_ARDOISE - 3, couleur: 'encre' },
-  { x: 2, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
-  { x: LARGEUR_DE_L_ARDOISE - 4, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
+  { x: 1, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
+  { x: LARGEUR_DE_L_ARDOISE - 3, y: HAUTEUR_DE_L_ARDOISE - 1, largeur: 2, hauteur: 1, couleur: 'bois' },
   { x: LARGEUR_DE_L_ARDOISE - 1, y: 1, largeur: 1, hauteur: HAUTEUR_DE_L_ARDOISE - 3, couleur: 'orange' },
+  { x: 4, y: 0, largeur: 3, hauteur: 1, couleur: 'prune' },
+  { x: LARGEUR_DE_L_ARDOISE - 8, y: 0, largeur: 2, hauteur: 1, couleur: 'prune' },
+  { x: 7, y: HAUTEUR_DE_L_ARDOISE - 2, largeur: 3, hauteur: 1, couleur: 'prune' },
 ];
 
 export const PAYSAGE = composer({

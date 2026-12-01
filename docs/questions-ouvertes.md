@@ -32,3 +32,8 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 - [x] 30/11/2026 — Déploiement : par la CI sur un tag, sauté tant que les secrets SSH manquent (décision 0002).
 - [x] 30/11/2026 — Claude ne commite ni ne pousse : il donne les commandes et un message d'une ligne.
 - [x] 30/11/2026 — Quelle palette ? [EQUPIX 15](https://lospec.com/palette-list/equpix15) (15 couleurs, par Night), dans `src/styles/_palette.scss`.
+
+## Sens de l'éclairage des sprites en portrait (01/12/2026)
+
+- Constat (relecture `gardien-de-la-scene`) : la radio et l'horloge ont leur bord chaud à gauche, côté lampe en paysage. En portrait, la lampe est à droite et en bas : le reflet est à contresens. Cela vient du choix « mêmes sprites dans les deux compositions » (décision 0014).
+- À trancher par Romain : retourner ces sprites en portrait, ou accepter tel quel.

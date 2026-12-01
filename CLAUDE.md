@@ -41,7 +41,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
-src/scene/                   données et logique pure : tableau.js (favoris, heure, progression), composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
+src/scene/                   données et logique pure : tableau.js (favoris, heure, progression), composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (dessinDepuisGrille, ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
 src/components/objets/       Objet.astro (générique), puis un composant par objet qui en a besoin
@@ -84,6 +84,8 @@ tests/                       Vitest (logique pure)
 - **Étape 8 (mobile) faite** : deux compositions des mêmes sprites (`composer()`, `src/scene/composition.js`) : paysage 320 × 180 et portrait 180 × 320 (fenêtre en haut, étagère à gauche, tableau à droite au-dessus de la lampe, table en bas) ; `choisirComposition()` prend le plus grand facteur entier, `cadrerLaScene()` pose `[data-composition]` et émet `composition-changee` ; décor et ville rendus par composition, objets et interface fine une seule fois placés par `placer()` ; canvas et effets relancés à la rotation sans couper la musique ni le minuteur ; au toucher, tap immédiat et appui long pour les commandes (radio : volume, morceau suivant, crédits ; horloge : remise à zéro), bulle des objets en travaux au tap (décision 0014).
 
 - **V2 (tableau noir) faite** : un clic zoome sur le tableau (`cadrageDuTableau`, facteur multiple de 4, craie à `--echelle-craie`, `data-tableau-ouvert`, reste de la scène `inert`, dialogue modal, Échap) ; heure et date, recherche DuckDuckGo (nouvel onglet), favoris (`src/scene/tableau.js`, `localStorage` protégé, http(s) seulement), séries AniList de Romain par `public/anilist.php` (cache 10 min, pseudo `PSEUDO_ANILIST` à renseigner), code PHP commun dans `public/_commun.php` (décision 0015).
+
+- **Dessins enrichis** (01/12/2026) : objets écrits en grilles de caractères (`dessinDepuisGrille`, un caractère par pixel, légende de couleurs de la palette) ; radio, horloge, tasse redessinées ; tableau (craie effacée, rebord), étagère (consoles, livres), lampe (abat-jour arrondi, pied articulé) détaillés ; lueur de l'écran plus présente dans le shader des lueurs (halo, flaque sur le plateau, reflet sur la vitre, `changementDePage`), réglée par `LUEUR_DE_L_ECRAN` et toujours moins vive que la lampe.
 
 ## Étapes (détail : `docs/conception/plan.md`)
 

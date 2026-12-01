@@ -2,6 +2,24 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Dessins enrichis et lueur de l'écran
+
+**Fait**
+
+- Choix de Romain : enrichir les dessins par le code plutôt que passer tout de suite à des sprites Aseprite.
+- `dessinDepuisGrille` (`src/scene/formes.js`) : un objet s'écrit en grille de caractères (un caractère par pixel, une légende de couleurs de la palette), regroupée en rectangles pour `Rectangles.astro`.
+- Radio, horloge et tasse redessinées en grilles, même taille et même place.
+- Tableau : traces de craie effacée en pointillés, grain du cadre, rebord porte-craie avec craie et éponge.
+- Étagère : sous-face, ombre tramée, consoles en équerre, pile de trois livres couchés (sous le minuteur en portrait).
+- Lampe : abat-jour arrondi, pied articulé, interrupteur. Faisceau, flaque et lueur WebGL vérifiés identiques avant et après.
+- Lueur de l'écran (shader des lueurs) : halo plus large, flaque bleutée sur le plateau, reflet sur la vitre, « page qui change » de temps en temps (`changementDePage`, constante en mouvement réduit). Réglages dans `LUEUR_DE_L_ECRAN` ; un test la garde moins vive que l'aura de la lampe.
+- Ardoise du comptoir : pieds écartés, grain du bois.
+
+**Reste**
+
+- Pas de logo sur le laptop : vu de face, sa coque n'est pas visible.
+- Sprites Aseprite plus tard, si Romain veut dessiner lui-même.
+
 ## 01/12/2026 — Ménage des commentaires
 
 **Fait**
