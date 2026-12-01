@@ -2,6 +2,19 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [0.4.0] - 2026-12-01
+
+### Nouveautés
+
+- **pomodoro** : faire de l'horloge un minuteur Pomodoro avec une clochette de fin (097ed29)
+- **effets** : faire vivre la scène en WebGL (gouttes sur la vitre, ville vivante, vapeur du café, lampe qui vacille) (d54103a)
+- **effets** : faire vivre la scène en WebGL (gouttes sur la vitre, ville vivante, vapeur du café, lampe qui vacille) (c02df77)
+
+### Corrections
+
+- **pomodoro** : garder la clochette générée et ne plus couper son contexte audio au déverrouillage (e329596)
+- **laptop** : voir le laptop de face, à hauteur de table comme les autres objets (27e422e)
+
 ## [0.3.0] - 2026-11-30
 
 ### Nouveautés
