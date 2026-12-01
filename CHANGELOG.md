@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.4.0] - 2026-12-01
+
+### Nouveautés
+
+- **laptop** : ouvrir le Daily PHP sur l'écran du laptop (6572761)
+
 ## [1.3.0] - 2026-12-01
 
 ### Nouveautés
