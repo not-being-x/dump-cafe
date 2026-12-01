@@ -2,6 +2,25 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Le laptop : code qui défile (1.3.0) et Daily PHP (V3)
+
+**Fait**
+
+- Le code s'écrit trait par trait sur l'écran du laptop et remonte quand l'écran est plein (`src/scene/code-du-laptop.js`), figé en mouvement réduit, en pause onglet caché et pendant le zoom.
+- Daily PHP (décision 0016), choix de Romain :
+  - « que va afficher ce code ? » d'abord ;
+  - zoom sur l'écran du laptop ;
+  - police Departure Mono, licence vérifiée par `verificateur-licences`, fichiers téléchargés avec l'accord de Romain.
+- 14 modèles en PHP 8.5 moderne : `match`, pipe `|>`, enum, classe readonly, spread, `??`, comparaisons souples, `printf`, etc. 400 défis générés à partir du 01/12/2026, exécutés par `php -n`.
+- Zoom généralisé : `cadrageSurUnObjet`, `ZOOMS`, `data-zoom-sur`, `--echelle-fine`, zoom modal commun `brancherZoomModal`, partagé avec le tableau. Le tableau a été revérifié dans Chrome.
+- Vérifié sur le build servi par `php -S`, en bureau : zoom au facteur 24, focus sur le champ, un mauvais essai puis le bon, série, historique, Échap.
+
+**Problèmes rencontrés**
+
+- Silkscreen illisible pour le code (casse) : remplacée sur l'écran par Departure Mono.
+- Le modèle « spread » plantait (argument positionnel après un dépliage) : corrigé ; la génération écarte tout code en erreur ou trop large pour l'écran.
+- Le serveur de dev de Romain est resté bloqué sur une erreur de chargement pendant l'ajout des fichiers : à relancer.
+
 ## 01/12/2026 — Dessins enrichis et lueur de l'écran
 
 **Fait**

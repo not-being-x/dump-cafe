@@ -25,7 +25,9 @@ Niveaux d'enrichissement de la pluie, dans l'ordre : pluie simple → deux couch
 Via le tableau noir : horloge, barre de recherche, liens favoris, widget "currently watching" alimenté par l'API GraphQL publique d'AniList.
 Tranché le 01/12/2026 (décision 0015) : un clic zoome sur le tableau, écrit à la craie ; recherche DuckDuckGo ; favoris de Romain modifiables par chaque visiteur ; les séries en cours de Romain, lues par le serveur.
 
-### V3 — Daily PHP (optionnel, pas encore décidé)
+### V3 — Daily PHP
+Tranché le 01/12/2026 (décision 0016) : on commence par « que va afficher ce code ? », réponses calculées d'avance par PHP 8.5, rien n'est exécuté dans le navigateur ; zoom sur l'écran du laptop. PHP en WebAssembly viendra avec « crée une fonction ».
+
 Un défi PHP court par jour (format Wordle), ouvert depuis le laptop :
 - PHP exécuté **dans le navigateur** via WebAssembly (jamais côté serveur), dans un Web Worker avec timeout.
 - Défis générés à partir de **modèles paramétrés** + graine basée sur la date ; la réponse attendue est calculée en exécutant une solution de référence.

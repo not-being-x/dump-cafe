@@ -6,6 +6,7 @@ import Horloge from './objets/Horloge.astro';
 import Laptop from './objets/Laptop.astro';
 import Radio from './objets/Radio.astro';
 import Tableau from './objets/Tableau.astro';
+import LaptopEcran from './LaptopEcran.astro';
 import TableauCraie from './TableauCraie.astro';
 import Tasse from './objets/Tasse.astro';
 import { PAYSAGE } from '../scene/composition.js';
@@ -43,8 +44,9 @@ const { largeur, hauteur } = PAYSAGE.taille;
       })
     }
   </div>
-  <div class="calque calque--tableau">
+  <div class="calque calque--zoom">
     <TableauCraie />
+    <LaptopEcran />
   </div>
   <canvas class="calque calque--vapeur" width={largeur} height={hauteur} aria-hidden="true" hidden></canvas>
 </main>

@@ -15,6 +15,7 @@
     "check": "astro check",
     "lint": "eslint .",
     "test": "vitest run",
+    "defis": "node scripts/defis.mjs",
     "validate": "bash scripts/validate.sh",
     "changelog": "node scripts/changelog.mjs",
     "release:patch": "node scripts/release.mjs patch",

@@ -123,11 +123,15 @@
   }
 }
 
-[data-tableau-ouvert='true'] .tableau__griffonnage {
+[data-zoom-sur='tableau'] .tableau__griffonnage {
   display: none;
 }
 
 .laptop__ecran {
   position: absolute;
   pointer-events: none;
+}
+
+[data-zoom-sur='laptop'] .laptop__ecran :is([data-code], [data-curseur]) {
+  display: none;
 }

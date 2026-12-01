@@ -9,7 +9,7 @@ import {
   retirerFavori,
 } from '../../scene/tableau.js';
 import { ecrirePreference, lirePreference } from '../preferences.js';
-import { EVENEMENT_TABLEAU, EVENEMENT_ZOOM_TERMINE } from '../scene/echelle.js';
+import { brancherZoomModal } from './zoom-modal.js';
 
 const CLE_DES_FAVORIS = 'tableau:favoris';
 const ADRESSE_ANILIST = '/anilist.php';
@@ -40,7 +40,6 @@ function lienExterne(texte, adresse) {
 }
 
 export function brancherTableau(bouton, contenu) {
-  const racine = document.documentElement;
   const heure = contenu.querySelector('[data-heure]');
   const date = contenu.querySelector('[data-date]');
   const listeDesFavoris = contenu.querySelector('[data-favoris]');
@@ -122,88 +121,23 @@ export function brancherTableau(bouton, contenu) {
     }
   };
 
-  const calquesAEndormir = [...document.querySelectorAll('.calque--objets, .lien-github')].filter((noeud) => noeud instanceof HTMLElement);
-  let etatsAvantLeZoom = [];
-  let typeDuDernierPointeur = 'mouse';
-
-  // La scène dézoome sous le doigt : le clic qui suit tomberait sur un autre objet.
-  const avalerLeProchainClic = () => {
-    const avaler = (evenement) => {
-      evenement.preventDefault();
-      evenement.stopPropagation();
-    };
-    document.addEventListener('click', avaler, { capture: true, once: true });
-    window.setTimeout(() => document.removeEventListener('click', avaler, { capture: true }), 600);
-  };
-
-  const fermerSiAilleurs = (evenement) => {
-    if (contenu.contains(evenement.target)) return;
-    avalerLeProchainClic();
-    fermer();
-  };
-
-  // Échap efface d'abord une recherche en cours (comportement du champ) ; sinon il ferme le tableau.
-  const surTouche = (evenement) => {
-    if (evenement.key !== 'Escape') return;
-    const cible = evenement.target;
-    if (cible instanceof HTMLInputElement && cible.value !== '') return;
-    evenement.preventDefault();
-    fermer();
-  };
-
-  function montrerLaCraie() {
-    if (racine.dataset.tableauOuvert !== 'true') return;
-    contenu.hidden = false;
-    // Au doigt, le focus va au tableau, pas au champ : le clavier virtuel redimensionnerait l'écran.
-    const premierFocus = typeDuDernierPointeur === 'mouse' ? contenu.querySelector('input[name="q"]') : contenu;
-    premierFocus?.focus({ preventScroll: true });
-  }
-
-  function ouvrir() {
-    if (racine.dataset.tableauOuvert === 'true') return;
-    racine.dataset.tableauOuvert = 'true';
-    // Sa taille dépend du dernier palier du zoom.
-    document.addEventListener(EVENEMENT_ZOOM_TERMINE, montrerLaCraie, { once: true });
-    document.dispatchEvent(new CustomEvent(EVENEMENT_TABLEAU));
-    bouton.setAttribute('aria-expanded', 'true');
-    etatsAvantLeZoom = calquesAEndormir.map((noeud) => noeud.inert);
-    for (const noeud of calquesAEndormir) noeud.inert = true;
-    afficherLHeure();
-    horloge = window.setInterval(afficherLHeure, 15 * 1000);
-    afficherLesFavoris();
-    lireAnilist();
-    document.addEventListener('pointerdown', fermerSiAilleurs, true);
-    document.addEventListener('keydown', surTouche);
-  }
-
-  function fermer() {
-    if (racine.dataset.tableauOuvert !== 'true') return;
-    delete racine.dataset.tableauOuvert;
-    document.removeEventListener(EVENEMENT_ZOOM_TERMINE, montrerLaCraie);
-    contenu.hidden = true;
-    document.dispatchEvent(new CustomEvent(EVENEMENT_TABLEAU));
-    bouton.setAttribute('aria-expanded', 'false');
-    calquesAEndormir.forEach((noeud, rang) => {
-      noeud.inert = etatsAvantLeZoom[rang] ?? false;
-    });
-    window.clearInterval(horloge);
-    enModification = false;
-    document.removeEventListener('pointerdown', fermerSiAilleurs, true);
-    document.removeEventListener('keydown', surTouche);
-    bouton.focus({ preventScroll: true });
-  }
-
-  bouton.setAttribute('aria-expanded', 'false');
-  bouton.setAttribute('aria-haspopup', 'dialog');
-  bouton.setAttribute('aria-controls', contenu.id);
-  bouton.addEventListener('pointerdown', (evenement) => {
-    typeDuDernierPointeur = evenement.pointerType;
+  brancherZoomModal({
+    id: 'tableau',
+    bouton,
+    contenu,
+    champAuClavier: 'input[name="q"]',
+    quandOuvert() {
+      afficherLHeure();
+      horloge = window.setInterval(afficherLHeure, 15 * 1000);
+      afficherLesFavoris();
+      lireAnilist();
+    },
+    quandFerme() {
+      window.clearInterval(horloge);
+      enModification = false;
+    },
   });
-  bouton.addEventListener('click', (evenement) => {
-    if (evenement.detail === 0) typeDuDernierPointeur = 'mouse';
-    ouvrir();
-  });
-  contenu.querySelector('[data-fermer]')?.addEventListener('click', fermer);
+
   boutonModifier.addEventListener('click', () => {
     enModification = !enModification;
     afficherLesFavoris();

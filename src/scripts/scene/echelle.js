@@ -1,7 +1,7 @@
-import { COMPOSITIONS, PAYSAGE } from '../../scene/composition.js';
+import { COMPOSITIONS, PAYSAGE, PIXELS_D_ECRAN_PAR_PIXEL } from '../../scene/composition.js';
 
 export const EVENEMENT_COMPOSITION_CHANGEE = 'composition-changee';
-export const EVENEMENT_TABLEAU = 'tableau-ouvert-ou-ferme';
+export const EVENEMENT_ZOOM = 'zoom-ouvert-ou-ferme';
 export const EVENEMENT_ZOOM_TERMINE = 'zoom-termine';
 
 export function calculerEchelle(largeurFenetre, hauteurFenetre, taille = PAYSAGE.taille) {
@@ -28,23 +28,33 @@ export function calculerCadrage(largeurFenetre, hauteurFenetre, taille = PAYSAGE
   };
 }
 
-// Multiple de 4 : la craie (un quart de pixel de la scène) reste entière ; au-dessous de 4, le cadre peut déborder.
-export const PIXELS_DE_CRAIE_PAR_PIXEL = 4;
-const MARGE_DU_CADRE_DU_TABLEAU = 2;
+// Le zoom est un multiple de ces pixels fins (craie, écran) : ils restent entiers ; en dessous, le cadre peut déborder.
+export const ZOOMS = {
+  tableau: { pixelsFinsParPixel: 4, marge: 2, zone: (composition) => objetDeLaComposition(composition, 'tableau') },
+  laptop: { pixelsFinsParPixel: PIXELS_D_ECRAN_PAR_PIXEL, marge: 2, zone: (composition) => composition.dalleDuLaptop },
+};
 
-export function cadrageDuTableau(largeurFenetre, hauteurFenetre, composition) {
-  const tableau = composition.objets.find((objet) => objet.id === 'tableau');
-  if (!tableau) throw new Error(`le tableau manque dans la composition ${composition.nom}`);
-  const largeur = tableau.largeur + 2 * MARGE_DU_CADRE_DU_TABLEAU;
-  const hauteur = tableau.hauteur + 2 * MARGE_DU_CADRE_DU_TABLEAU;
-  const facteurQuiTient = Math.min(largeurFenetre / largeur, hauteurFenetre / hauteur);
-  const echelle = Math.max(1, Math.floor(facteurQuiTient / PIXELS_DE_CRAIE_PAR_PIXEL)) * PIXELS_DE_CRAIE_PAR_PIXEL;
+function objetDeLaComposition(composition, id) {
+  const objet = composition.objets.find((o) => o.id === id);
+  if (!objet) throw new Error(`« ${id} » manque dans la composition ${composition.nom}`);
+  return objet;
+}
+
+export function zoneDuZoom(id, composition) {
+  return ZOOMS[id].zone(composition);
+}
+
+export function cadrageSurUnObjet(id, largeurFenetre, hauteurFenetre, composition) {
+  const { pixelsFinsParPixel, marge } = ZOOMS[id];
+  const zone = zoneDuZoom(id, composition);
+  const facteurQuiTient = Math.min(largeurFenetre / (zone.largeur + 2 * marge), hauteurFenetre / (zone.hauteur + 2 * marge));
+  const echelle = Math.max(1, Math.floor(facteurQuiTient / pixelsFinsParPixel)) * pixelsFinsParPixel;
   return {
     echelle,
     echelleInterface: Math.max(1, Math.floor(echelle / 2)),
-    echelleCraie: echelle / PIXELS_DE_CRAIE_PAR_PIXEL,
-    decalageX: Math.floor(largeurFenetre / 2 - (tableau.x + tableau.largeur / 2) * echelle),
-    decalageY: Math.floor(hauteurFenetre / 2 - (tableau.y + tableau.hauteur / 2) * echelle),
+    echelleFine: echelle / pixelsFinsParPixel,
+    decalageX: Math.floor(largeurFenetre / 2 - (zone.x + zone.largeur / 2) * echelle),
+    decalageY: Math.floor(hauteurFenetre / 2 - (zone.y + zone.hauteur / 2) * echelle),
   };
 }
 
@@ -88,15 +98,15 @@ export function cadrerLaScene(racine = document.documentElement) {
     const largeur = Math.floor(racine.clientWidth || window.innerWidth);
     const hauteur = Math.floor(racine.clientHeight || window.innerHeight);
     const composition = choisirComposition(largeur, hauteur);
-    const tableauOuvert = racine.dataset.tableauOuvert === 'true';
-    const cadrage = tableauOuvert ? cadrageDuTableau(largeur, hauteur, composition) : calculerCadrage(largeur, hauteur, composition.taille);
-    return { composition, cadrage };
+    const zoomSur = racine.dataset.zoomSur;
+    const cadrage = zoomSur && zoomSur in ZOOMS ? cadrageSurUnObjet(zoomSur, largeur, hauteur, composition) : calculerCadrage(largeur, hauteur, composition.taille);
+    return { composition, cadrage, zoomSur };
   };
 
   const mettreAJour = () => {
     window.clearTimeout(zoomEnCours);
     const { composition, cadrage } = cadrageVoulu();
-    racine.style.setProperty('--echelle-craie', String(cadrage.echelleCraie ?? 1));
+    racine.style.setProperty('--echelle-fine', String(cadrage.echelleFine ?? 1));
     racine.dataset.composition = composition.nom;
     appliquer(cadrage);
     if (compositionEnCours && compositionEnCours !== composition) {
@@ -105,18 +115,22 @@ export function cadrerLaScene(racine = document.documentElement) {
     compositionEnCours = composition;
   };
 
-  const zoomerVersLeTableauOuLaScene = () => {
-    const { composition, cadrage } = cadrageVoulu();
+  let dernierZoom = null;
+
+  const zoomerVersLObjetOuLaScene = () => {
+    const { composition, cadrage, zoomSur } = cadrageVoulu();
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tableau = composition.objets.find((objet) => objet.id === 'tableau');
-    if (reduit || !cadrageEnCours || !tableau || composition !== compositionEnCours) {
+    const idDuZoom = zoomSur ?? dernierZoom;
+    dernierZoom = zoomSur ?? null;
+    if (reduit || !cadrageEnCours || !idDuZoom || !(idDuZoom in ZOOMS) || composition !== compositionEnCours) {
       mettreAJour();
       document.dispatchEvent(new CustomEvent(EVENEMENT_ZOOM_TERMINE));
       return;
     }
     window.clearTimeout(zoomEnCours);
-    racine.style.setProperty('--echelle-craie', String(cadrage.echelleCraie ?? 1));
-    const centre = { x: tableau.x + tableau.largeur / 2, y: tableau.y + tableau.hauteur / 2 };
+    racine.style.setProperty('--echelle-fine', String(cadrage.echelleFine ?? 1));
+    const zone = zoneDuZoom(idDuZoom, composition);
+    const centre = { x: zone.x + zone.largeur / 2, y: zone.y + zone.hauteur / 2 };
     const etapes = etapesDuZoom(cadrageEnCours, cadrage, centre);
     const suivante = () => {
       const etape = etapes.shift();
@@ -131,6 +145,6 @@ export function cadrerLaScene(racine = document.documentElement) {
   mettreAJour();
   window.addEventListener('resize', mettreAJour);
   window.addEventListener('orientationchange', mettreAJour);
-  document.addEventListener(EVENEMENT_TABLEAU, zoomerVersLeTableauOuLaScene);
+  document.addEventListener(EVENEMENT_ZOOM, zoomerVersLObjetOuLaScene);
   return compositionEnCours;
 }

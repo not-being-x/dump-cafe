@@ -208,9 +208,9 @@ describe('finitions : pas de contact pile, reflets, ombre du tableau', () => {
 describe('radio active', () => {
   const radio = OBJETS.find((o) => o.id === 'radio');
 
-  it('est active avec l’horloge, les autres restent en travaux', () => {
+  it('est active, comme tous les autres objets', () => {
     expect(radio.etat).toBe('actif');
-    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio', 'horloge', 'tableau', 'tasse']);
+    expect(OBJETS.filter((o) => o.etat === 'actif').map((o) => o.id)).toEqual(['radio', 'horloge', 'tableau', 'laptop', 'tasse']);
   });
 
   it('a un voyant repérable par sa classe, éteint par défaut', () => {

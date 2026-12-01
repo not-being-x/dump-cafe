@@ -8,10 +8,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('../assets/polices/departure-mono.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   --echelle: 1;
   --echelle-interface: 1;
-  --echelle-craie: 1;
+  --echelle-fine: 1;
   --decalage-x: 0px;
   --decalage-y: 0px;
 }
@@ -104,7 +110,7 @@ body {
 .calque--vapeur,
 .calque--lueurs,
 .calque--decor,
-.calque--tableau {
+.calque--zoom {
   pointer-events: none;
 }
 

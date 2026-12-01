@@ -250,7 +250,7 @@
   font-kerning: none;
   line-height: 11px;
   pointer-events: auto;
-  transform: scale(calc(var(--echelle-craie) / var(--echelle)));
+  transform: scale(calc(var(--echelle-fine) / var(--echelle)));
   transform-origin: 0 0;
   image-rendering: pixelated;
   scrollbar-width: thin;
@@ -410,4 +410,124 @@
 
 .tableau__progression {
   color: $sauge;
+}
+
+.ecran {
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  color: $creme;
+  font-family: 'Departure Mono', monospace;
+  font-size: 11px;
+  font-kerning: none;
+  line-height: 14px;
+  pointer-events: auto;
+  transform: scale(calc(var(--echelle-fine) / var(--echelle)));
+  transform-origin: 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: $menthe transparent;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p,
+  h2,
+  pre {
+    margin: 0;
+    font: inherit;
+  }
+}
+
+.ecran__entete {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.ecran__titre {
+  color: $menthe;
+}
+
+.ecran__serie {
+  flex: 1;
+  color: $sarcelle;
+}
+
+.ecran__consigne,
+.ecran__invite {
+  color: $menthe;
+}
+
+.ecran__code {
+  white-space: pre;
+}
+
+.ecran__reponse {
+  display: flex;
+  gap: 7px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ecran__champ,
+.ecran__bouton {
+  margin: 0;
+  border: 1px solid $menthe;
+  background: none;
+  color: $creme;
+  font: inherit;
+  padding: 0 4px;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 1px solid $ambre;
+    outline-offset: 0;
+  }
+}
+
+.ecran__champ {
+  flex: 1;
+  min-width: 0;
+}
+
+.ecran__bouton {
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $ambre;
+      color: $ambre;
+    }
+  }
+}
+
+.ecran__message {
+  color: $ambre;
+}
+
+.ecran__fin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  code {
+    font: inherit;
+    color: $ambre;
+    white-space: pre;
+  }
+}
+
+.ecran__explication {
+  color: $sarcelle;
 }

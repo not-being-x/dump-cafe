@@ -2,6 +2,7 @@ import { avancerLeCode, codeDeDepart, ligneEnCoursEstFinie, positionDuCurseur, r
 import { couleur } from '../../scene/palette.js';
 import { creerTirage } from '../../scene/tirage.js';
 import { demarrerBoucle } from '../scene/boucle.js';
+import { EVENEMENT_ZOOM } from '../scene/echelle.js';
 
 const SECONDES_PAR_FRAPPE = 0.12;
 const PAUSE_EN_FIN_DE_LIGNE_EN_SECONDES = 0.7;
@@ -47,7 +48,7 @@ export function brancherLeCodeDuLaptop(ecran) {
   };
 
   const suivreLeMouvement = () => {
-    if (preferenceDeMouvement.matches) {
+    if (preferenceDeMouvement.matches || document.documentElement.dataset.zoomSur === 'laptop') {
       arreter?.();
       arreter = null;
       curseur.style.visibility = 'visible';
@@ -57,5 +58,6 @@ export function brancherLeCodeDuLaptop(ecran) {
   };
 
   preferenceDeMouvement.addEventListener('change', suivreLeMouvement);
+  document.addEventListener(EVENEMENT_ZOOM, suivreLeMouvement);
   suivreLeMouvement();
 }

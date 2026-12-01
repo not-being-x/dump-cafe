@@ -56,6 +56,8 @@ src/styles/                  main.scss, _palette.scss (seules couleurs autorisé
 src/assets/                  exports Aseprite (PNG + JSON de coordonnées), polices/ (Silkscreen)
 public/                      coffee.php, cafes.php (compteur), anilist.php, _commun.php (jamais servi), .htaccess, audio/ (pluie-vitre.ogg, musique/*.opus)
 tests/                       Vitest (logique pure)
+defis/                       modèles paramétrés du Daily PHP (modeles.mjs), lus par scripts/defis.mjs
+src/data/defis.json          défis du jour générés d'avance (npm run defis), commités
 ```
 
 ## Ce qui existe déjà
@@ -83,7 +85,9 @@ tests/                       Vitest (logique pure)
 
 - **Étape 8 (mobile) faite** : deux compositions des mêmes sprites (`composer()`, `src/scene/composition.js`) : paysage 320 × 180 et portrait 180 × 320 (fenêtre en haut, étagère à gauche, tableau à droite au-dessus de la lampe, table en bas) ; `choisirComposition()` prend le plus grand facteur entier, `cadrerLaScene()` pose `[data-composition]` et émet `composition-changee` ; décor et ville rendus par composition, objets et interface fine une seule fois placés par `placer()` ; canvas et effets relancés à la rotation sans couper la musique ni le minuteur ; au toucher, tap immédiat et appui long pour les commandes (radio : volume, morceau suivant, crédits ; horloge : remise à zéro), bulle des objets en travaux au tap (décision 0014).
 
-- **V2 (tableau noir) faite** : un clic zoome sur le tableau (`cadrageDuTableau`, facteur multiple de 4, craie à `--echelle-craie`, `data-tableau-ouvert`, reste de la scène `inert`, dialogue modal, Échap) ; heure et date, recherche DuckDuckGo (nouvel onglet), favoris (`src/scene/tableau.js`, `localStorage` protégé, http(s) seulement), séries AniList de Romain par `public/anilist.php` (cache 10 min, pseudo `PSEUDO_ANILIST` à renseigner), code PHP commun dans `public/_commun.php` (décision 0015).
+- **V2 (tableau noir) faite** : un clic zoome sur le tableau (`cadrageSurUnObjet('tableau')`, facteur multiple de 4, craie à `--echelle-fine`, `data-zoom-sur`, zoom modal commun `brancherZoomModal` : reste de la scène `inert`, dialogue modal, Échap) ; heure et date, recherche DuckDuckGo (nouvel onglet), favoris (`src/scene/tableau.js`, `localStorage` protégé, http(s) seulement), séries AniList de Romain par `public/anilist.php` (cache 10 min, pseudo `PSEUDO_ANILIST` à renseigner), code PHP commun dans `public/_commun.php` (décision 0015).
+
+- **Laptop** : le code s'écrit et défile sur l'écran (`src/scene/code-du-laptop.js`, figé en mouvement réduit, 1.3.0) ; **V3 Daily PHP** (décision 0016) : un clic zoome sur l'écran (`ZOOMS.laptop`, multiple de 8, 336 × 224 pixels d'écran, police **Departure Mono** 11 px sur l'écran seulement) ; « que va afficher ce code ? » en 3 essais, date locale, série et historique en `localStorage` protégé, copie du résultat sans la réponse (`src/scene/daily-php.js`, `src/scripts/objets/daily-php.js`) ; défis générés d'avance par `npm run defis` (`scripts/defis.mjs`, modèles dans `defis/modeles.mjs`, exécutés par `php -n`) dans `src/data/defis.json`, commité, chargé au premier clic ; la CI vérifie qu'ils sont à jour et qu'il en reste 60 jours au moins.
 
 - **Dessins enrichis** (01/12/2026) : objets écrits en grilles de caractères (`dessinDepuisGrille`, un caractère par pixel, légende de couleurs de la palette) ; radio, horloge, tasse redessinées ; tableau (craie effacée, rebord), étagère (consoles, livres), lampe (abat-jour arrondi, pied articulé) détaillés ; lueur de l'écran plus présente dans le shader des lueurs (halo, flaque sur le plateau, reflet sur la vitre, `changementDePage`), réglée par `LUEUR_DE_L_ECRAN` et toujours moins vive que la lampe.
 
@@ -99,11 +103,11 @@ tests/                       Vitest (logique pure)
 8. Mobile portrait (**fait**) → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0 (**faite** le 01/12/2026 : https://var-dump.dev)
 
-Après : V2 (tableau noir) **faite** → 1.1.0 ; sprites définitifs ; V3 Daily PHP (pas décidée).
+Après : V2 (tableau noir) **faite** → 1.1.0 ; dessins enrichis → 1.2.0 ; code qui défile → 1.3.0 ; V3 Daily PHP « que va afficher ? » → 1.4.0 ; plus tard « crée une fonction » (PHP en WebAssembly) et sprites définitifs.
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 
-Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : le minuteur oublié pendant une longue absence (étape 5), Daily PHP (V3). Une réponse s'enregistre avec le skill `trancher`.
+Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : le minuteur oublié pendant une longue absence (étape 5). Une réponse s'enregistre avec le skill `trancher`.
 
 ## Versions et CI
 

@@ -136,6 +136,9 @@ jobs:
           php-version: ${{ env.PHP_VERSION }}
           coverage: none
 
+      - name: Défis du Daily PHP à jour
+        run: node scripts/defis.mjs --verifier
+
       - name: Test de fumée du build
         env:
           BASE_URL: http://127.0.0.1:8080

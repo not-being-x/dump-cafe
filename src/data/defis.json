@@ -1,0 +1,3605 @@
+{
+  "premierJour": "2026-12-01",
+  "defis": [
+    {
+      "numero": 1,
+      "date": "2026-12-01",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [38, 7, 45, 9];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "38",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 2,
+      "date": "2026-12-02",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['6.5', '6', 6]);",
+      "sortie": "18.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 3,
+      "date": "2026-12-03",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'pluie'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Eiulp",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 4,
+      "date": "2026-12-04",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(14);\n$b = $a->remplir(5);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "14/19",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 5,
+      "date": "2026-12-05",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(null == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 6,
+      "date": "2026-12-06",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 80.6);",
+      "sortie": "80.6  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 7,
+      "date": "2026-12-07",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 3, 4);\necho str_pad($m, 7, '*', STR_PAD_LEFT);",
+      "sortie": "***ress",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 8,
+      "date": "2026-12-08",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::L->value;",
+      "sortie": "l",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 9,
+      "date": "2026-12-09",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [9, 4, 5];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "45,20,25",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 10,
+      "date": "2026-12-10",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 11,
+      "date": "2026-12-11",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::L->value;",
+      "sortie": "l",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 12,
+      "date": "2026-12-12",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 2);\necho str_pad($m, 3, '*', STR_PAD_BOTH);",
+      "sortie": "sp*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 13,
+      "date": "2026-12-13",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [2, 2, 14, 10, 17];\n$gros = array_filter($t, fn($x) => $x > 12);\necho implode(',', array_keys($gros));",
+      "sortie": "2,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 14,
+      "date": "2026-12-14",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 4);\necho str_pad($m, 6, '*', STR_PAD_LEFT);",
+      "sortie": "**spre",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 15,
+      "date": "2026-12-15",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [1, 1, 1];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "4,4,4",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 16,
+      "date": "2026-12-16",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 25;\necho match (true) {\n    $n < 11 => 'petit',\n    $n < 16 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 17,
+      "date": "2026-12-17",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [43, 5, 3, 6];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "6",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 18,
+      "date": "2026-12-18",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [16, 19, 3, 11, 6];\n$gros = array_filter($t, fn($x) => $x > 7);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 19,
+      "date": "2026-12-19",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 20,
+      "date": "2026-12-20",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 9;\necho match (true) {\n    $n < 13 => 'petit',\n    $n < 34 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "petit",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 21,
+      "date": "2026-12-21",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(74, 5) . ':' . 74 % 5;",
+      "sortie": "14:4",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 22,
+      "date": "2026-12-22",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 23,
+      "date": "2026-12-23",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [4, 1, 9];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "20,5,45",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 24,
+      "date": "2026-12-24",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(85, 8) . ':' . 85 % 8;",
+      "sortie": "10:5",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 25,
+      "date": "2026-12-25",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['1', 1, '8.5']);",
+      "sortie": "10.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 26,
+      "date": "2026-12-26",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('abc' == 0);",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 27,
+      "date": "2026-12-27",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [40, 33, 33, 15];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "33",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 28,
+      "date": "2026-12-28",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(14);\n$b = $a->remplir(6);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "14/20",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 29,
+      "date": "2026-12-29",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 73.2);",
+      "sortie": "73",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 30,
+      "date": "2026-12-30",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[1, 20]);",
+      "sortie": "31",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 31,
+      "date": "2026-12-31",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(26, 8) . ':' . 26 % 8;",
+      "sortie": "3:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 32,
+      "date": "2027-01-01",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 33,
+      "date": "2027-01-02",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::L->value;",
+      "sortie": "l",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 34,
+      "date": "2027-01-03",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(11, ...[5, 2]);",
+      "sortie": "18",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 35,
+      "date": "2027-01-04",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 36,
+      "date": "2027-01-05",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [32, 31, 44, 43];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "43",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 37,
+      "date": "2027-01-06",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [9, 3, 8, 17, 8];\n$gros = array_filter($t, fn($x) => $x > 5);\necho implode(',', array_keys($gros));",
+      "sortie": "0,2,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 38,
+      "date": "2027-01-07",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('0' == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 39,
+      "date": "2027-01-08",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 37.5);",
+      "sortie": "38",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 40,
+      "date": "2027-01-09",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 41,
+      "date": "2027-01-10",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [12, 17, 10, 15];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "15",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 42,
+      "date": "2027-01-11",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 43,
+      "date": "2027-01-12",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(13);\n$b = $a->remplir(7);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "13/20",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 44,
+      "date": "2027-01-13",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[9, 18]);",
+      "sortie": "37",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 45,
+      "date": "2027-01-14",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [5, 3, 9];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "15,9,27",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 46,
+      "date": "2027-01-15",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(58, 6) . ':' . 58 % 6;",
+      "sortie": "9:4",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 47,
+      "date": "2027-01-16",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [49, 4, 17, 43];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "17",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 48,
+      "date": "2027-01-17",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['4.5', 2, '6']);",
+      "sortie": "12.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 49,
+      "date": "2027-01-18",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 13.1);",
+      "sortie": "13.1  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 50,
+      "date": "2027-01-19",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(26, 7) . ':' . 26 % 7;",
+      "sortie": "3:5",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 51,
+      "date": "2027-01-20",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [24, 2, 27, 28];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "27",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 52,
+      "date": "2027-01-21",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([6, '4', '7.5']);",
+      "sortie": "17.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 53,
+      "date": "2027-01-22",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(36, 8) . ':' . 36 % 8;",
+      "sortie": "4:4",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 54,
+      "date": "2027-01-23",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [11, 10, 20, 9, 1];\n$gros = array_filter($t, fn($x) => $x > 14);\necho implode(',', array_keys($gros));",
+      "sortie": "2",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 55,
+      "date": "2027-01-24",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strrev(...)\n    |> strtoupper(...);",
+      "sortie": "OIDAR",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 56,
+      "date": "2027-01-25",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 2];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 57,
+      "date": "2027-01-26",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'pluie'\n    |> ucfirst(...)\n    |> strrev(...);",
+      "sortie": "eiulP",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 58,
+      "date": "2027-01-27",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cappuccino', 1, 4);\necho str_pad($m, 6, '*', STR_PAD_RIGHT);",
+      "sortie": "appu**",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 59,
+      "date": "2027-01-28",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 3];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 60,
+      "date": "2027-01-29",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(15, ...[10, 3]);",
+      "sortie": "28",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 61,
+      "date": "2027-01-30",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 3, 3);\necho str_pad($m, 4, '*', STR_PAD_BOTH);",
+      "sortie": "tad*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 62,
+      "date": "2027-01-31",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['5', 5, '4.5']);",
+      "sortie": "14.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 63,
+      "date": "2027-02-01",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(9, ...[18, 4]);",
+      "sortie": "31",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 64,
+      "date": "2027-02-02",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%b', 52);",
+      "sortie": "110100",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 65,
+      "date": "2027-02-03",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[17, 1]);",
+      "sortie": "28",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 66,
+      "date": "2027-02-04",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 3];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 67,
+      "date": "2027-02-05",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 2, 3);\necho str_pad($m, 4, '*', STR_PAD_BOTH);",
+      "sortie": "rta*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 68,
+      "date": "2027-02-06",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "MOKA",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 69,
+      "date": "2027-02-07",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 13;\necho match (true) {\n    $n < 8 => 'petit',\n    $n < 24 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 70,
+      "date": "2027-02-08",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(80, 4) . ':' . 80 % 4;",
+      "sortie": "20:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 71,
+      "date": "2027-02-09",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 72,
+      "date": "2027-02-10",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [5, 1, 7];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "10,2,14",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 73,
+      "date": "2027-02-11",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [21, 9, 35, 23];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "21",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 74,
+      "date": "2027-02-12",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [1, 8, 4];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "5,40,20",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 75,
+      "date": "2027-02-13",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [5, 11, 7, 18, 2];\n$gros = array_filter($t, fn($x) => $x > 5);\necho implode(',', array_keys($gros));",
+      "sortie": "1,2,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 76,
+      "date": "2027-02-14",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [1, 6, 8];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "5,30,40",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 77,
+      "date": "2027-02-15",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 78,
+      "date": "2027-02-16",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(17);\n$b = $a->remplir(5);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "17/22",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 79,
+      "date": "2027-02-17",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 44;\necho match (true) {\n    $n < 14 => 'petit',\n    $n < 34 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 80,
+      "date": "2027-02-18",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(1, ...[20, 4]);",
+      "sortie": "25",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 81,
+      "date": "2027-02-19",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 82.4);",
+      "sortie": "082.4",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 82,
+      "date": "2027-02-20",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 2, 4);\necho str_pad($m, 7, '*', STR_PAD_LEFT);",
+      "sortie": "***rtad",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 83,
+      "date": "2027-02-21",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Akom",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 84,
+      "date": "2027-02-22",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [47, 50, 27, 23];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "47",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 85,
+      "date": "2027-02-23",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(2, ...[9, 17]);",
+      "sortie": "28",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 86,
+      "date": "2027-02-24",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 2];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 87,
+      "date": "2027-02-25",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 88,
+      "date": "2027-02-26",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [1, 3, 5];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "5,15,25",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 89,
+      "date": "2027-02-27",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%x', 19);",
+      "sortie": "13",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 90,
+      "date": "2027-02-28",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 91,
+      "date": "2027-03-01",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 29;\necho match (true) {\n    $n < 17 => 'petit',\n    $n < 47 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 92,
+      "date": "2027-03-02",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(48, 4) . ':' . 48 % 4;",
+      "sortie": "12:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 93,
+      "date": "2027-03-03",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [19, 30, 1, 31];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "30",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 94,
+      "date": "2027-03-04",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([8, '9', '3.5']);",
+      "sortie": "20.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 95,
+      "date": "2027-03-05",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(20, ...[15, 7]);",
+      "sortie": "42",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 96,
+      "date": "2027-03-06",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(38, 7) . ':' . 38 % 7;",
+      "sortie": "5:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 97,
+      "date": "2027-03-07",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 3];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 98,
+      "date": "2027-03-08",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 53;\necho match (true) {\n    $n < 17 => 'petit',\n    $n < 42 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 99,
+      "date": "2027-03-09",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(6, ...[9, 11]);",
+      "sortie": "26",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 100,
+      "date": "2027-03-10",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 2];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 101,
+      "date": "2027-03-11",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 4);\necho str_pad($m, 7, '*', STR_PAD_LEFT);",
+      "sortie": "***spre",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 102,
+      "date": "2027-03-12",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(5);\n$b = $a->remplir(2);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "5/7",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 103,
+      "date": "2027-03-13",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::M->value;",
+      "sortie": "m",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 104,
+      "date": "2027-03-14",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => null];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 105,
+      "date": "2027-03-15",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "MOKA",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 106,
+      "date": "2027-03-16",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => null];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 107,
+      "date": "2027-03-17",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(39, 4) . ':' . 39 % 4;",
+      "sortie": "9:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 108,
+      "date": "2027-03-18",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [3, 3, 1];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "6,6,2",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 109,
+      "date": "2027-03-19",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [47, 37, 6, 3];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "6",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 110,
+      "date": "2027-03-20",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [3, 8, 2];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "12,32,8",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 111,
+      "date": "2027-03-21",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(71, 7) . ':' . 71 % 7;",
+      "sortie": "10:1",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 112,
+      "date": "2027-03-22",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Oidar",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 113,
+      "date": "2027-03-23",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 2, 4);\necho str_pad($m, 6, '*', STR_PAD_LEFT);",
+      "sortie": "**rtad",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 114,
+      "date": "2027-03-24",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [3, 3, 7];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "12,12,28",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 115,
+      "date": "2027-03-25",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 81.8);",
+      "sortie": "82",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 116,
+      "date": "2027-03-26",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [3, 19, 20, 8, 19];\n$gros = array_filter($t, fn($x) => $x > 6);\necho implode(',', array_keys($gros));",
+      "sortie": "1,2,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 117,
+      "date": "2027-03-27",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "RADIO",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 118,
+      "date": "2027-03-28",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(12, ...[9, 14]);",
+      "sortie": "35",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 119,
+      "date": "2027-03-29",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'nuit'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Tiun",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 120,
+      "date": "2027-03-30",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(49, 6) . ':' . 49 % 6;",
+      "sortie": "8:1",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 121,
+      "date": "2027-03-31",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 77.7);",
+      "sortie": "78",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 122,
+      "date": "2027-04-01",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 3];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 123,
+      "date": "2027-04-02",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [32, 47, 27, 41];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "41",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 124,
+      "date": "2027-04-03",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(73, 9) . ':' . 73 % 9;",
+      "sortie": "8:1",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 125,
+      "date": "2027-04-04",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [25, 22, 14, 24];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "24",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 126,
+      "date": "2027-04-05",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('10' == '1e1');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 127,
+      "date": "2027-04-06",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [47, 27, 14, 38];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "27",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 128,
+      "date": "2027-04-07",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(16, ...[7, 16]);",
+      "sortie": "39",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 129,
+      "date": "2027-04-08",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [2, 2, 6];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "10,10,30",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 130,
+      "date": "2027-04-09",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [28, 24, 11, 36];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "24",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 131,
+      "date": "2027-04-10",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 18.0);",
+      "sortie": "18",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 132,
+      "date": "2027-04-11",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('s')->name;",
+      "sortie": "S",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 133,
+      "date": "2027-04-12",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 20;\necho match (true) {\n    $n < 14 => 'petit',\n    $n < 30 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 134,
+      "date": "2027-04-13",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [46, 28, 23, 20];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "23",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 135,
+      "date": "2027-04-14",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([8, '9', '3.5']);",
+      "sortie": "20.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 136,
+      "date": "2027-04-15",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(6, ...[10, 3]);",
+      "sortie": "19",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 137,
+      "date": "2027-04-16",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 25;\necho match (true) {\n    $n < 14 => 'petit',\n    $n < 21 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 138,
+      "date": "2027-04-17",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(18);\n$b = $a->remplir(4);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "18/22",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 139,
+      "date": "2027-04-18",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 4);\necho str_pad($m, 6, '*', STR_PAD_LEFT);",
+      "sortie": "**spre",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 140,
+      "date": "2027-04-19",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(42, 3) . ':' . 42 % 3;",
+      "sortie": "14:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 141,
+      "date": "2027-04-20",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> ucfirst(...)\n    |> strrev(...);",
+      "sortie": "akoM",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 142,
+      "date": "2027-04-21",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => null];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 143,
+      "date": "2027-04-22",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 144,
+      "date": "2027-04-23",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('s')->name;",
+      "sortie": "S",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 145,
+      "date": "2027-04-24",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => null];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 146,
+      "date": "2027-04-25",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([6, '5.5', '2']);",
+      "sortie": "13.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 147,
+      "date": "2027-04-26",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 148,
+      "date": "2027-04-27",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 38;\necho match (true) {\n    $n < 20 => 'petit',\n    $n < 50 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 149,
+      "date": "2027-04-28",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[19, 14]);",
+      "sortie": "43",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 150,
+      "date": "2027-04-29",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [4, 1, 1];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "8,2,2",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 151,
+      "date": "2027-04-30",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(48, 5) . ':' . 48 % 5;",
+      "sortie": "9:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 152,
+      "date": "2027-05-01",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(9, ...[1, 7]);",
+      "sortie": "17",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 153,
+      "date": "2027-05-02",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(87, 8) . ':' . 87 % 8;",
+      "sortie": "10:7",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 154,
+      "date": "2027-05-03",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('m')->name;",
+      "sortie": "M",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 155,
+      "date": "2027-05-04",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 1];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "1",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 156,
+      "date": "2027-05-05",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['3.5', '4', 2]);",
+      "sortie": "9.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 157,
+      "date": "2027-05-06",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Oidar",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 158,
+      "date": "2027-05-07",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[4, 4]);",
+      "sortie": "18",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 159,
+      "date": "2027-05-08",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(100 == '1e2');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 160,
+      "date": "2027-05-09",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(40, 8) . ':' . 40 % 8;",
+      "sortie": "5:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 161,
+      "date": "2027-05-10",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [12, 15, 5, 15, 15];\n$gros = array_filter($t, fn($x) => $x > 10);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 162,
+      "date": "2027-05-11",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(63, 9) . ':' . 63 % 9;",
+      "sortie": "7:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 163,
+      "date": "2027-05-12",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 164,
+      "date": "2027-05-13",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('macchiato', 0, 4);\necho str_pad($m, 5, '*', STR_PAD_LEFT);",
+      "sortie": "*macc",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 165,
+      "date": "2027-05-14",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(35, 8) . ':' . 35 % 8;",
+      "sortie": "4:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 166,
+      "date": "2027-05-15",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(17);\n$b = $a->remplir(3);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "17/20",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 167,
+      "date": "2027-05-16",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['9', '3.5', 9]);",
+      "sortie": "21.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 168,
+      "date": "2027-05-17",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [6, 2, 6];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "24,8,24",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 169,
+      "date": "2027-05-18",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(17, ...[16, 7]);",
+      "sortie": "40",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 170,
+      "date": "2027-05-19",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cappuccino', 3, 2);\necho str_pad($m, 4, '*', STR_PAD_BOTH);",
+      "sortie": "*pu*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 171,
+      "date": "2027-05-20",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => null];\necho $cafe['cannelle']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 172,
+      "date": "2027-05-21",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 23;\necho match (true) {\n    $n < 7 => 'petit',\n    $n < 31 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 173,
+      "date": "2027-05-22",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(19, ...[4, 8]);",
+      "sortie": "31",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 174,
+      "date": "2027-05-23",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> ucfirst(...)\n    |> strrev(...);",
+      "sortie": "oidaR",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 175,
+      "date": "2027-05-24",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [5, 20, 5, 2, 16];\n$gros = array_filter($t, fn($x) => $x > 10);\necho implode(',', array_keys($gros));",
+      "sortie": "1,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 176,
+      "date": "2027-05-25",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 2];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 177,
+      "date": "2027-05-26",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(9, ...[12, 14]);",
+      "sortie": "35",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 178,
+      "date": "2027-05-27",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 2, 4);\necho str_pad($m, 5, '*', STR_PAD_LEFT);",
+      "sortie": "*pres",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 179,
+      "date": "2027-05-28",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::L->value;",
+      "sortie": "l",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 180,
+      "date": "2027-05-29",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(13);\n$b = $a->remplir(5);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "13/18",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 181,
+      "date": "2027-05-30",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 20;\necho match (true) {\n    $n < 13 => 'petit',\n    $n < 39 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 182,
+      "date": "2027-05-31",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'nuit'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Tiun",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 183,
+      "date": "2027-06-01",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [8, 6, 2];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "32,24,8",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 184,
+      "date": "2027-06-02",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 28;\necho match (true) {\n    $n < 13 => 'petit',\n    $n < 42 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 185,
+      "date": "2027-06-03",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [3, 8, 7];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "9,24,21",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 186,
+      "date": "2027-06-04",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [13, 19, 15, 32];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "19",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 187,
+      "date": "2027-06-05",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(null == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 188,
+      "date": "2027-06-06",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(17);\n$b = $a->remplir(6);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "17/23",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 189,
+      "date": "2027-06-07",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 3];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 190,
+      "date": "2027-06-08",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 2;\necho match (true) {\n    $n < 15 => 'petit',\n    $n < 39 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "petit",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 191,
+      "date": "2027-06-09",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 192,
+      "date": "2027-06-10",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(12);\n$b = $a->remplir(5);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "12/17",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 193,
+      "date": "2027-06-11",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [6, 9, 1];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "12,18,2",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 194,
+      "date": "2027-06-12",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(75, 5) . ':' . 75 % 5;",
+      "sortie": "15:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 195,
+      "date": "2027-06-13",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Oidar",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 196,
+      "date": "2027-06-14",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [5, 7, 16, 2, 13];\n$gros = array_filter($t, fn($x) => $x > 6);\necho implode(',', array_keys($gros));",
+      "sortie": "1,2,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 197,
+      "date": "2027-06-15",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [8, 20, 30, 37];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "30",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 198,
+      "date": "2027-06-16",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 0, 2);\necho str_pad($m, 3, '*', STR_PAD_RIGHT);",
+      "sortie": "co*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 199,
+      "date": "2027-06-17",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 1];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "1",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 200,
+      "date": "2027-06-18",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 4.8);",
+      "sortie": "5",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 201,
+      "date": "2027-06-19",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'nuit'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "NUIT",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 202,
+      "date": "2027-06-20",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [5, 14, 3, 14, 20];\n$gros = array_filter($t, fn($x) => $x > 7);\necho implode(',', array_keys($gros));",
+      "sortie": "1,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 203,
+      "date": "2027-06-21",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'lofi'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Ifol",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 204,
+      "date": "2027-06-22",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [7, 5, 7];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "21,15,21",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 205,
+      "date": "2027-06-23",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 21;\necho match (true) {\n    $n < 12 => 'petit',\n    $n < 19 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 206,
+      "date": "2027-06-24",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(null == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 207,
+      "date": "2027-06-25",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [4, 3, 5];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "16,12,20",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 208,
+      "date": "2027-06-26",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [6, 20, 3, 15, 2];\n$gros = array_filter($t, fn($x) => $x > 5);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 209,
+      "date": "2027-06-27",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('m')->name;",
+      "sortie": "M",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 210,
+      "date": "2027-06-28",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cappuccino', 3, 3);\necho str_pad($m, 4, '*', STR_PAD_LEFT);",
+      "sortie": "*puc",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 211,
+      "date": "2027-06-29",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'tasse'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "TASSE",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 212,
+      "date": "2027-06-30",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 213,
+      "date": "2027-07-01",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['4.5', 2, '3']);",
+      "sortie": "9.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 214,
+      "date": "2027-07-02",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [7, 4, 8];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "14,8,16",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 215,
+      "date": "2027-07-03",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['6.5', 3, '9']);",
+      "sortie": "18.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 216,
+      "date": "2027-07-04",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('10' == '1e1');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 217,
+      "date": "2027-07-05",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['4.5', 8, '2']);",
+      "sortie": "14.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 218,
+      "date": "2027-07-06",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 23.5);",
+      "sortie": "023.5",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 219,
+      "date": "2027-07-07",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [36, 1, 49, 40];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "36",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 220,
+      "date": "2027-07-08",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 48.5);",
+      "sortie": "48.5  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 221,
+      "date": "2027-07-09",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(19, 4) . ':' . 19 % 4;",
+      "sortie": "4:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 222,
+      "date": "2027-07-10",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['4.5', 4, '2']);",
+      "sortie": "10.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 223,
+      "date": "2027-07-11",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 224,
+      "date": "2027-07-12",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 18;\necho match (true) {\n    $n < 13 => 'petit',\n    $n < 33 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 225,
+      "date": "2027-07-13",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [42, 16, 13, 9];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "13",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 226,
+      "date": "2027-07-14",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['7.5', '4', 7]);",
+      "sortie": "18.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 227,
+      "date": "2027-07-15",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(10, ...[17, 6]);",
+      "sortie": "33",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 228,
+      "date": "2027-07-16",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [18, 13, 4, 13, 4];\n$gros = array_filter($t, fn($x) => $x > 12);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 229,
+      "date": "2027-07-17",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'lofi'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Ifol",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 230,
+      "date": "2027-07-18",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => null];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 231,
+      "date": "2027-07-19",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(18, ...[12, 9]);",
+      "sortie": "39",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 232,
+      "date": "2027-07-20",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "MOKA",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 233,
+      "date": "2027-07-21",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('abc' == 0);",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 234,
+      "date": "2027-07-22",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%6.2f|', 77.2);",
+      "sortie": " 77.20|",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 235,
+      "date": "2027-07-23",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(67, 9) . ':' . 67 % 9;",
+      "sortie": "7:4",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 236,
+      "date": "2027-07-24",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 8.0);",
+      "sortie": "008.0",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 237,
+      "date": "2027-07-25",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [50, 26, 14, 50];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "50",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 238,
+      "date": "2027-07-26",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 40.2);",
+      "sortie": "040.2",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 239,
+      "date": "2027-07-27",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('m')->name;",
+      "sortie": "M",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 240,
+      "date": "2027-07-28",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(5, ...[18, 17]);",
+      "sortie": "40",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 241,
+      "date": "2027-07-29",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(72, 9) . ':' . 72 % 9;",
+      "sortie": "8:0",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 242,
+      "date": "2027-07-30",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [7, 1, 9];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "21,3,27",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 243,
+      "date": "2027-07-31",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(54, 4) . ':' . 54 % 4;",
+      "sortie": "13:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 244,
+      "date": "2027-08-01",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 245,
+      "date": "2027-08-02",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'pluie'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Eiulp",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 246,
+      "date": "2027-08-03",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 3];\necho $cafe['sucre']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 247,
+      "date": "2027-08-04",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::S->value;",
+      "sortie": "s",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 248,
+      "date": "2027-08-05",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(19, 7) . ':' . 19 % 7;",
+      "sortie": "2:5",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 249,
+      "date": "2027-08-06",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 0, 4);\necho str_pad($m, 6, '*', STR_PAD_BOTH);",
+      "sortie": "*cort*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 250,
+      "date": "2027-08-07",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'lofi'\n    |> strrev(...)\n    |> strtoupper(...);",
+      "sortie": "IFOL",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 251,
+      "date": "2027-08-08",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => null];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 252,
+      "date": "2027-08-09",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(16, ...[18, 8]);",
+      "sortie": "42",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 253,
+      "date": "2027-08-10",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [2, 3, 4];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "8,12,16",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 254,
+      "date": "2027-08-11",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(6, ...[1, 8]);",
+      "sortie": "15",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 255,
+      "date": "2027-08-12",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['5', 7, '4.5']);",
+      "sortie": "16.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 256,
+      "date": "2027-08-13",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [16, 16, 8, 12, 10];\n$gros = array_filter($t, fn($x) => $x > 8);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 257,
+      "date": "2027-08-14",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['4', 6, '9.5']);",
+      "sortie": "19.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 258,
+      "date": "2027-08-15",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%6.2f|', 34.0);",
+      "sortie": " 34.00|",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 259,
+      "date": "2027-08-16",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['9.5', 6, '1']);",
+      "sortie": "16.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 260,
+      "date": "2027-08-17",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [4, 12, 14, 9, 18];\n$gros = array_filter($t, fn($x) => $x > 9);\necho implode(',', array_keys($gros));",
+      "sortie": "1,2,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 261,
+      "date": "2027-08-18",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::M->value;",
+      "sortie": "m",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 262,
+      "date": "2027-08-19",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [5, 2, 1];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "25,10,5",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 263,
+      "date": "2027-08-20",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([1, '9.5', '1']);",
+      "sortie": "11.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 264,
+      "date": "2027-08-21",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%6.2f|', 78.2);",
+      "sortie": " 78.20|",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 265,
+      "date": "2027-08-22",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 4;\necho match (true) {\n    $n < 19 => 'petit',\n    $n < 24 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "petit",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 266,
+      "date": "2027-08-23",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 2];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 267,
+      "date": "2027-08-24",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 37;\necho match (true) {\n    $n < 12 => 'petit',\n    $n < 23 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 268,
+      "date": "2027-08-25",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['8', 4, '4.5']);",
+      "sortie": "16.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 269,
+      "date": "2027-08-26",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Akom",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 270,
+      "date": "2027-08-27",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(12, ...[15, 3]);",
+      "sortie": "30",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 271,
+      "date": "2027-08-28",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(6);\n$b = $a->remplir(3);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "6/9",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 272,
+      "date": "2027-08-29",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 3, 3);\necho str_pad($m, 5, '*', STR_PAD_RIGHT);",
+      "sortie": "res**",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 273,
+      "date": "2027-08-30",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::M->value;",
+      "sortie": "m",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 274,
+      "date": "2027-08-31",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => 2];\necho $cafe['cannelle']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 275,
+      "date": "2027-09-01",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [5, 9, 7];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "25,45,35",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 276,
+      "date": "2027-09-02",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 3];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 277,
+      "date": "2027-09-03",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%x', 10);",
+      "sortie": "a",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 278,
+      "date": "2027-09-04",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> ucfirst(...)\n    |> strtoupper(...);",
+      "sortie": "MOKA",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 279,
+      "date": "2027-09-05",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [2, 7, 7];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "6,21,21",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 280,
+      "date": "2027-09-06",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'pluie'\n    |> strtoupper(...)\n    |> strrev(...);",
+      "sortie": "EIULP",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 281,
+      "date": "2027-09-07",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 30;\necho match (true) {\n    $n < 9 => 'petit',\n    $n < 31 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 282,
+      "date": "2027-09-08",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(12, ...[6, 2]);",
+      "sortie": "20",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 283,
+      "date": "2027-09-09",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [7, 1, 4];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "28,4,16",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 284,
+      "date": "2027-09-10",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('l')->name;",
+      "sortie": "L",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 285,
+      "date": "2027-09-11",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [3, 8, 6];\necho implode(',', array_map(\n    fn($x) => $x * 2,\n    $t,\n));",
+      "sortie": "6,16,12",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 286,
+      "date": "2027-09-12",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 16;\necho match (true) {\n    $n < 7 => 'petit',\n    $n < 22 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 287,
+      "date": "2027-09-13",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(66, 7) . ':' . 66 % 7;",
+      "sortie": "9:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 288,
+      "date": "2027-09-14",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('s')->name;",
+      "sortie": "S",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 289,
+      "date": "2027-09-15",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(100 == '1e2');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 290,
+      "date": "2027-09-16",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(8);\n$b = $a->remplir(2);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "8/10",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 291,
+      "date": "2027-09-17",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 1];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "1",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 292,
+      "date": "2027-09-18",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 2, 3);\necho str_pad($m, 6, '*', STR_PAD_BOTH);",
+      "sortie": "*rta**",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 293,
+      "date": "2027-09-19",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [3, 2, 5, 5, 19];\n$gros = array_filter($t, fn($x) => $x > 11);\necho implode(',', array_keys($gros));",
+      "sortie": "4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 294,
+      "date": "2027-09-20",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 295,
+      "date": "2027-09-21",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 3, 3);\necho str_pad($m, 6, '*', STR_PAD_LEFT);",
+      "sortie": "***tad",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 296,
+      "date": "2027-09-22",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('l')->name;",
+      "sortie": "L",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 297,
+      "date": "2027-09-23",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(8);\n$b = $a->remplir(6);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "8/14",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 298,
+      "date": "2027-09-24",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 34;\necho match (true) {\n    $n < 15 => 'petit',\n    $n < 36 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 299,
+      "date": "2027-09-25",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(13, ...[2, 14]);",
+      "sortie": "29",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 300,
+      "date": "2027-09-26",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(10);\n$b = $a->remplir(8);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "10/18",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 301,
+      "date": "2027-09-27",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 71.8);",
+      "sortie": "71.8  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 302,
+      "date": "2027-09-28",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 14;\necho match (true) {\n    $n < 17 => 'petit',\n    $n < 39 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "petit",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 303,
+      "date": "2027-09-29",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [11, 5, 14, 16, 9];\n$gros = array_filter($t, fn($x) => $x > 11);\necho implode(',', array_keys($gros));",
+      "sortie": "2,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 304,
+      "date": "2027-09-30",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(17, 5) . ':' . 17 % 5;",
+      "sortie": "3:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 305,
+      "date": "2027-10-01",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%x', 6);",
+      "sortie": "6",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 306,
+      "date": "2027-10-02",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 44;\necho match (true) {\n    $n < 8 => 'petit',\n    $n < 29 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 307,
+      "date": "2027-10-03",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('0' == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 308,
+      "date": "2027-10-04",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['lait' => null];\necho $cafe['cannelle']\n    ?? $cafe['lait']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 309,
+      "date": "2027-10-05",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 85.0);",
+      "sortie": "85",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 310,
+      "date": "2027-10-06",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(0 == 'a');",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 311,
+      "date": "2027-10-07",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 3];\necho $cafe['lait']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "3",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 312,
+      "date": "2027-10-08",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::S->value;",
+      "sortie": "s",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 313,
+      "date": "2027-10-09",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 21;\necho match (true) {\n    $n < 15 => 'petit',\n    $n < 23 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "moyen",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 314,
+      "date": "2027-10-10",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [41, 15, 45, 17];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "41",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 315,
+      "date": "2027-10-11",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 58.9);",
+      "sortie": "58.9  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 316,
+      "date": "2027-10-12",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [7, 7, 7];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "35,35,35",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 317,
+      "date": "2027-10-13",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'tasse'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "TASSE",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 318,
+      "date": "2027-10-14",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(5);\n$b = $a->remplir(9);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "5/14",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 319,
+      "date": "2027-10-15",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%6.2f|', 94.4);",
+      "sortie": " 94.40|",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 320,
+      "date": "2027-10-16",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 1];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "1",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 321,
+      "date": "2027-10-17",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(38, 7) . ':' . 38 % 7;",
+      "sortie": "5:3",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 322,
+      "date": "2027-10-18",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(5, ...[12, 8]);",
+      "sortie": "25",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 323,
+      "date": "2027-10-19",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [2, 2, 7];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "8,8,28",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 324,
+      "date": "2027-10-20",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%.0f', 84.6);",
+      "sortie": "85",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 325,
+      "date": "2027-10-21",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('abc' == 0);",
+      "sortie": "bool(false)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 326,
+      "date": "2027-10-22",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('m')->name;",
+      "sortie": "M",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 327,
+      "date": "2027-10-23",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(7, ...[14, 5]);",
+      "sortie": "26",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 328,
+      "date": "2027-10-24",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => null];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 329,
+      "date": "2027-10-25",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(7);\n$b = $a->remplir(9);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "7/16",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 330,
+      "date": "2027-10-26",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strtoupper(...)\n    |> ucfirst(...);",
+      "sortie": "MOKA",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 331,
+      "date": "2027-10-27",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(14);\n$b = $a->remplir(8);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "14/22",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 332,
+      "date": "2027-10-28",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::M->value;",
+      "sortie": "m",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 333,
+      "date": "2027-10-29",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(14);\n$b = $a->remplir(9);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "14/23",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 334,
+      "date": "2027-10-30",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [2, 5, 1];\necho implode(',', array_map(\n    fn($x) => $x * 4,\n    $t,\n));",
+      "sortie": "8,20,4",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 335,
+      "date": "2027-10-31",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::M->value;",
+      "sortie": "m",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 336,
+      "date": "2027-11-01",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(37, 7) . ':' . 37 % 7;",
+      "sortie": "5:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 337,
+      "date": "2027-11-02",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 39;\necho match (true) {\n    $n < 6 => 'petit',\n    $n < 25 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "grand",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 338,
+      "date": "2027-11-03",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [5, 7, 3];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "25,35,15",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 339,
+      "date": "2027-11-04",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cappuccino', 3, 2);\necho str_pad($m, 5, '*', STR_PAD_BOTH);",
+      "sortie": "*pu**",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 340,
+      "date": "2027-11-05",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(10);\n$b = $a->remplir(2);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "10/12",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 341,
+      "date": "2027-11-06",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [16, 15, 10, 9, 16];\n$gros = array_filter($t, fn($x) => $x > 9);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,2,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 342,
+      "date": "2027-11-07",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(32, 3) . ':' . 32 % 3;",
+      "sortie": "10:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 343,
+      "date": "2027-11-08",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => null];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 344,
+      "date": "2027-11-09",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [4, 2, 9];\necho implode(',', array_map(\n    fn($x) => $x * 3,\n    $t,\n));",
+      "sortie": "12,6,27",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 345,
+      "date": "2027-11-10",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['cannelle' => 1];\necho $cafe['sucre']\n    ?? $cafe['cannelle']\n    ?? 'nature';",
+      "sortie": "1",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 346,
+      "date": "2027-11-11",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [1, 11, 17, 3, 17];\n$gros = array_filter($t, fn($x) => $x > 14);\necho implode(',', array_keys($gros));",
+      "sortie": "2,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 347,
+      "date": "2027-11-12",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Akom",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 348,
+      "date": "2027-11-13",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(15, ...[7, 19]);",
+      "sortie": "41",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 349,
+      "date": "2027-11-14",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [1, 1, 17, 20, 18];\n$gros = array_filter($t, fn($x) => $x > 12);\necho implode(',', array_keys($gros));",
+      "sortie": "2,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 350,
+      "date": "2027-11-15",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'radio'\n    |> strrev(...)\n    |> ucfirst(...);",
+      "sortie": "Oidar",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 351,
+      "date": "2027-11-16",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 71.6);",
+      "sortie": "071.6",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 352,
+      "date": "2027-11-17",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [8, 19, 13, 18, 7];\n$gros = array_filter($t, fn($x) => $x > 6);\necho implode(',', array_keys($gros));",
+      "sortie": "0,1,2,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 353,
+      "date": "2027-11-18",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 2];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 354,
+      "date": "2027-11-19",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 2);\necho str_pad($m, 5, '*', STR_PAD_RIGHT);",
+      "sortie": "sp***",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 355,
+      "date": "2027-11-20",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [6, 4, 7];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "30,20,35",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 356,
+      "date": "2027-11-21",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(6, ...[3, 16]);",
+      "sortie": "25",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 357,
+      "date": "2027-11-22",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%-6s|', 67.4);",
+      "sortie": "67.4  |",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 358,
+      "date": "2027-11-23",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [8, 14, 14, 18, 9];\n$gros = array_filter($t, fn($x) => $x > 12);\necho implode(',', array_keys($gros));",
+      "sortie": "1,2,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 359,
+      "date": "2027-11-24",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(70, 4) . ':' . 70 % 4;",
+      "sortie": "17:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 360,
+      "date": "2027-11-25",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('10' == '1e1');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 361,
+      "date": "2027-11-26",
+      "modele": "map-implode",
+      "theme": "tableaux",
+      "code": "$t = [8, 7, 7];\necho implode(',', array_map(\n    fn($x) => $x * 5,\n    $t,\n));",
+      "sortie": "40,35,35",
+      "explication": "array_map() applique la fonction fléchée à chaque valeur."
+    },
+    {
+      "numero": 362,
+      "date": "2027-11-27",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 363,
+      "date": "2027-11-28",
+      "modele": "match-seuils",
+      "theme": "match",
+      "code": "$n = 13;\necho match (true) {\n    $n < 16 => 'petit',\n    $n < 42 => 'moyen',\n    default => 'grand',\n};",
+      "sortie": "petit",
+      "explication": "match (true) garde le premier bras dont la condition est vraie."
+    },
+    {
+      "numero": 364,
+      "date": "2027-11-29",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [43, 46, 15, 45];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "43",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 365,
+      "date": "2027-11-30",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(100 == '1e2');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 366,
+      "date": "2027-12-01",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [8, 46, 6, 7];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "8",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 367,
+      "date": "2027-12-02",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%05.1f', 72.9);",
+      "sortie": "072.9",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 368,
+      "date": "2027-12-03",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('0' == false);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 369,
+      "date": "2027-12-04",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(34, 3) . ':' . 34 % 3;",
+      "sortie": "11:1",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 370,
+      "date": "2027-12-05",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(13, ...[5, 18]);",
+      "sortie": "36",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 371,
+      "date": "2027-12-06",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 372,
+      "date": "2027-12-07",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum([1, '6', '6.5']);",
+      "sortie": "13.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 373,
+      "date": "2027-12-08",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cortado', 2, 3);\necho str_pad($m, 5, '*', STR_PAD_RIGHT);",
+      "sortie": "rta**",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 374,
+      "date": "2027-12-09",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(14, ...[20, 16]);",
+      "sortie": "50",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 375,
+      "date": "2027-12-10",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'tasse'\n    |> strrev(...)\n    |> strtoupper(...);",
+      "sortie": "ESSAT",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 376,
+      "date": "2027-12-11",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['9', 6, '4.5']);",
+      "sortie": "19.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 377,
+      "date": "2027-12-12",
+      "modele": "readonly-tasse",
+      "theme": "classes",
+      "code": "final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(16);\n$b = $a->remplir(6);\necho $a->cl . '/' . $b->cl;",
+      "sortie": "16/22",
+      "explication": "Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte."
+    },
+    {
+      "numero": 378,
+      "date": "2027-12-13",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('cappuccino', 2, 4);\necho str_pad($m, 5, '*', STR_PAD_BOTH);",
+      "sortie": "ppuc*",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    },
+    {
+      "numero": 379,
+      "date": "2027-12-14",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [3, 12, 23, 11];\nusort($t, fn($a, $b) => $a <=> $b);\necho $t[1];",
+      "sortie": "11",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 380,
+      "date": "2027-12-15",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(64, 9) . ':' . 64 % 9;",
+      "sortie": "7:1",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 381,
+      "date": "2027-12-16",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(18, ...[9, 17]);",
+      "sortie": "44",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 382,
+      "date": "2027-12-17",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => 2];\necho $cafe['lait']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "2",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 383,
+      "date": "2027-12-18",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('' == null);",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 384,
+      "date": "2027-12-19",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(30, 7) . ':' . 30 % 7;",
+      "sortie": "4:2",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 385,
+      "date": "2027-12-20",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump('1' == '01');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 386,
+      "date": "2027-12-21",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [3, 14, 41, 38];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "38",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 387,
+      "date": "2027-12-22",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 388,
+      "date": "2027-12-23",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [10, 8, 19, 16, 8];\n$gros = array_filter($t, fn($x) => $x > 9);\necho implode(',', array_keys($gros));",
+      "sortie": "0,2,3",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 389,
+      "date": "2027-12-24",
+      "modele": "spread-somme",
+      "theme": "fonctions",
+      "code": "function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(7, ...[13, 20]);",
+      "sortie": "40",
+      "explication": "...[] déplie le tableau en arguments, ...$n les rassemble."
+    },
+    {
+      "numero": 390,
+      "date": "2027-12-25",
+      "modele": "filter-cles",
+      "theme": "tableaux",
+      "code": "$t = [15, 7, 12, 9, 17];\n$gros = array_filter($t, fn($x) => $x > 8);\necho implode(',', array_keys($gros));",
+      "sortie": "0,2,3,4",
+      "explication": "array_filter() garde les clés d’origine : on affiche les positions retenues."
+    },
+    {
+      "numero": 391,
+      "date": "2027-12-26",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [13, 11, 5, 17];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "13",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 392,
+      "date": "2027-12-27",
+      "modele": "pipe-chaines",
+      "theme": "pipe",
+      "code": "echo 'moka'\n    |> ucfirst(...)\n    |> strrev(...);",
+      "sortie": "akoM",
+      "explication": "L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre."
+    },
+    {
+      "numero": 393,
+      "date": "2027-12-28",
+      "modele": "intdiv-modulo",
+      "theme": "opérateurs",
+      "code": "echo intdiv(34, 7) . ':' . 34 % 7;",
+      "sortie": "4:6",
+      "explication": "intdiv() donne le quotient entier, % le reste."
+    },
+    {
+      "numero": 394,
+      "date": "2027-12-29",
+      "modele": "sprintf",
+      "theme": "chaînes",
+      "code": "printf('%6.2f|', 46.0);",
+      "sortie": " 46.00|",
+      "explication": "printf() suit le format : largeur, zéros, décimales, base."
+    },
+    {
+      "numero": 395,
+      "date": "2027-12-30",
+      "modele": "tri-vaisseau",
+      "theme": "tableaux",
+      "code": "$t = [42, 34, 16, 27];\nusort($t, fn($a, $b) => $b <=> $a);\necho $t[1];",
+      "sortie": "34",
+      "explication": "<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat."
+    },
+    {
+      "numero": 396,
+      "date": "2027-12-31",
+      "modele": "enum-from",
+      "theme": "enum",
+      "code": "enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::from('m')->name;",
+      "sortie": "M",
+      "explication": "Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom."
+    },
+    {
+      "numero": 397,
+      "date": "2028-01-01",
+      "modele": "coalescence",
+      "theme": "null",
+      "code": "$cafe = ['sucre' => null];\necho $cafe['cannelle']\n    ?? $cafe['sucre']\n    ?? 'nature';",
+      "sortie": "nature",
+      "explication": "?? passe au suivant si la clé manque ou vaut null."
+    },
+    {
+      "numero": 398,
+      "date": "2028-01-02",
+      "modele": "comparaison-souple",
+      "theme": "comparaisons",
+      "code": "var_dump(100 == '1e2');",
+      "sortie": "bool(true)",
+      "explication": "Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres."
+    },
+    {
+      "numero": 399,
+      "date": "2028-01-03",
+      "modele": "somme-chaines",
+      "theme": "types",
+      "code": "echo array_sum(['8.5', 6, '7']);",
+      "sortie": "21.5",
+      "explication": "Les chaînes numériques sont converties en nombres pour l’addition."
+    },
+    {
+      "numero": 400,
+      "date": "2028-01-04",
+      "modele": "str-pad",
+      "theme": "chaînes",
+      "code": "$m = substr('espresso', 1, 4);\necho str_pad($m, 6, '*', STR_PAD_LEFT);",
+      "sortie": "**spre",
+      "explication": "substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur."
+    }
+  ]
+}

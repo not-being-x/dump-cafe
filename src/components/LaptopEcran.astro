@@ -1,0 +1,37 @@
+---
+import { PAYSAGE } from '../scene/composition.js';
+import { placer } from '../scene/placement.js';
+
+const { largeurEcran, hauteurEcran } = PAYSAGE.ecranDuLaptop;
+---
+
+<div
+  id="ecran-laptop"
+  class="ecran place"
+  style={`${placer((c) => c.ecranDuLaptop)} width: ${largeurEcran}px; height: ${hauteurEcran}px;`}
+  role="dialog"
+  tabindex="-1"
+  aria-modal="true"
+  aria-labelledby="titre-daily-php"
+  hidden
+>
+  <header class="ecran__entete">
+    <h2 id="titre-daily-php" class="ecran__titre">daily php <span data-numero></span></h2>
+    <p class="ecran__serie" data-serie></p>
+    <button type="button" class="ecran__bouton" data-fermer>retour</button>
+  </header>
+  <p class="ecran__consigne">que va afficher ce code ?</p>
+  <p class="visuellement-cache">Code PHP du jour :</p>
+  <pre class="ecran__code" data-code></pre>
+  <form class="ecran__reponse" data-formulaire>
+    <label class="ecran__invite" for="sortie-daily-php">&gt;</label>
+    <input id="sortie-daily-php" class="ecran__champ" name="sortie" maxlength="200" autocomplete="off" spellcheck="false" required />
+    <button type="submit" class="ecran__bouton">tester</button>
+  </form>
+  <p class="ecran__message" data-message aria-live="polite"></p>
+  <div class="ecran__fin" data-fin hidden>
+    <p>sortie : <code data-sortie></code></p>
+    <p class="ecran__explication" data-explication></p>
+    <button type="button" class="ecran__bouton" data-copier>copier le résultat</button>
+  </div>
+</div>

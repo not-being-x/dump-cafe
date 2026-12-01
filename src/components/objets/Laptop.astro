@@ -12,7 +12,10 @@ const depart = codeDeDepart();
 const curseur = positionDuCurseur(depart);
 ---
 
-<Objet objet={laptop} />
+<Objet objet={laptop} aidesDescriptives="aide-laptop" />
+<span id="aide-laptop" class="visuellement-cache">
+  Daily PHP : un court code PHP par jour, devine ce qu’il affiche en 3 essais. Échap pour revenir au café.
+</span>
 <svg
   class="laptop__ecran place"
   style={placer((composition) => objetDans(composition, 'laptop'))}
@@ -44,8 +47,12 @@ const curseur = positionDuCurseur(depart);
 </svg>
 
 <script>
+  import { brancherLeDailyPhp } from '../../scripts/objets/daily-php.js';
   import { brancherLeCodeDuLaptop } from '../../scripts/objets/laptop.js';
 
   const ecran = document.querySelector('.laptop__ecran');
   if (ecran instanceof SVGSVGElement) brancherLeCodeDuLaptop(ecran);
+  const bouton = document.querySelector('[data-objet="laptop"]');
+  const contenu = document.getElementById('ecran-laptop');
+  if (bouton instanceof HTMLButtonElement && contenu instanceof HTMLElement) brancherLeDailyPhp(bouton, contenu);
 </script>

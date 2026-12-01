@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { COMPOSITIONS } from '../src/scene/composition.js';
-import { PIXELS_DE_CRAIE_PAR_PIXEL, cadrageDuTableau, calculerCadrage, calculerEchelle, choisirComposition, etapesDuZoom } from '../src/scripts/scene/echelle.js';
+import { ZOOMS, cadrageSurUnObjet, calculerCadrage, calculerEchelle, choisirComposition, etapesDuZoom, zoneDuZoom } from '../src/scripts/scene/echelle.js';
+
+const cadrageDuTableau = (largeur, hauteur, composition) => cadrageSurUnObjet('tableau', largeur, hauteur, composition);
+const PIXELS_DE_CRAIE_PAR_PIXEL = ZOOMS.tableau.pixelsFinsParPixel;
 
 describe('calculerEchelle', () => {
   it('prend le plus grand facteur entier qui tient dans la fenêtre', () => {
@@ -73,7 +76,7 @@ describe('cadrageDuTableau', () => {
   it.each(ecrans)('sur %i × %i (%s), zoome à un facteur multiple de 4, craie entière, tableau centré', (largeur, hauteur, nom) => {
     const composition = COMPOSITIONS[nom];
     const tableau = composition.objets.find((o) => o.id === 'tableau');
-    const { echelle, echelleCraie, decalageX, decalageY } = cadrageDuTableau(largeur, hauteur, composition);
+    const { echelle, echelleFine: echelleCraie, decalageX, decalageY } = cadrageDuTableau(largeur, hauteur, composition);
     expect(echelle % PIXELS_DE_CRAIE_PAR_PIXEL).toBe(0);
     expect(Number.isInteger(echelleCraie)).toBe(true);
     expect([decalageX, decalageY].every(Number.isInteger)).toBe(true);
@@ -87,6 +90,25 @@ describe('cadrageDuTableau', () => {
     expect(cadrageDuTableau(1920, 1080, COMPOSITIONS.paysage).echelle).toBe(16);
     expect(cadrageDuTableau(1866, 892, COMPOSITIONS.paysage).echelle).toBe(12);
     expect(cadrageDuTableau(390, 844, COMPOSITIONS.portrait).echelle).toBe(4);
+  });
+});
+
+describe('cadrage sur l’écran du laptop', () => {
+  const ecrans = [[1866, 892, 'paysage'], [1920, 1080, 'paysage'], [1366, 768, 'paysage'], [390, 844, 'portrait'], [844, 390, 'paysage']];
+
+  it.each(ecrans)('sur %i × %i (%s), zoome à un multiple de 8, écran centré et entièrement visible', (largeur, hauteur, nom) => {
+    const composition = COMPOSITIONS[nom];
+    const dalle = zoneDuZoom('laptop', composition);
+    const { echelle, echelleFine, decalageX, decalageY } = cadrageSurUnObjet('laptop', largeur, hauteur, composition);
+    expect(echelle % 8).toBe(0);
+    expect(Number.isInteger(echelleFine)).toBe(true);
+    expect([decalageX, decalageY].every(Number.isInteger)).toBe(true);
+    const gauche = decalageX + dalle.x * echelle;
+    const haut = decalageY + dalle.y * echelle;
+    expect(gauche).toBeGreaterThanOrEqual(0);
+    expect(haut).toBeGreaterThanOrEqual(0);
+    expect(gauche + dalle.largeur * echelle).toBeLessThanOrEqual(largeur);
+    expect(haut + dalle.hauteur * echelle).toBeLessThanOrEqual(hauteur);
   });
 });
 
