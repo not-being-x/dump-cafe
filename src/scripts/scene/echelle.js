@@ -1,4 +1,4 @@
-import { COMPOSITIONS, PAYSAGE, PIXELS_D_ECRAN_PAR_PIXEL } from '../../scene/composition.js';
+import { COMPOSITIONS, PAYSAGE } from '../../scene/composition.js';
 
 export const EVENEMENT_COMPOSITION_CHANGEE = 'composition-changee';
 export const EVENEMENT_ZOOM = 'zoom-ouvert-ou-ferme';
@@ -31,7 +31,7 @@ export function calculerCadrage(largeurFenetre, hauteurFenetre, taille = PAYSAGE
 // Le zoom est un multiple de ces pixels fins (craie, écran) : ils restent entiers ; en dessous, le cadre peut déborder.
 export const ZOOMS = {
   tableau: { pixelsFinsParPixel: 4, marge: 2, zone: (composition) => objetDeLaComposition(composition, 'tableau') },
-  laptop: { pixelsFinsParPixel: PIXELS_D_ECRAN_PAR_PIXEL, marge: 2, zone: (composition) => composition.dalleDuLaptop },
+  laptop: { pixelsFinsParPixel: 1, marge: 2, zone: (composition) => composition.dalleDuLaptop },
 };
 
 function objetDeLaComposition(composition, id) {

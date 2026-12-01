@@ -27,9 +27,9 @@ export function brancherZoomModal({ id, bouton, contenu, champAuClavier, quandOu
     fermer();
   };
 
-  // Dans un champ de recherche rempli, Échap l'efface d'abord (comportement du navigateur) ; sinon il ferme.
+  // Échap déjà utilisé (recherche de l'éditeur) ou dans un champ de recherche rempli : on ne ferme pas encore.
   const surTouche = (evenement) => {
-    if (evenement.key !== 'Escape' || evenement.isComposing) return;
+    if (evenement.key !== 'Escape' || evenement.isComposing || evenement.defaultPrevented) return;
     const cible = evenement.target;
     if (cible instanceof HTMLInputElement && cible.type === 'search' && cible.value !== '') return;
     evenement.preventDefault();

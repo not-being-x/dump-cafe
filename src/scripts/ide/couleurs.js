@@ -1,0 +1,23 @@
+// Seule exception à la palette EQUPIX 15 : l'IDE de l'écran du laptop (décision 0018), couleurs proches de JetBrains New UI Dark.
+export const COULEURS_DE_L_IDE = {
+  fond: '#1e1f22',
+  barre: '#2b2d30',
+  bordure: '#393b40',
+  texte: '#bcbec4',
+  discret: '#6f737a',
+  numeros: '#4b5059',
+  ligneActive: '#26282e',
+  selection: '#214283',
+  curseur: '#ced0d6',
+  motCle: '#cf8e6d',
+  chaine: '#6aab73',
+  nombre: '#2aacb8',
+  variable: '#c77dbb',
+  fonction: '#56a8f5',
+  commentaire: '#7a7e85',
+  type: '#16baac',
+  accent: '#3574f0',
+  surAccent: '#ffffff',
+  succes: '#5fb865',
+  erreur: '#f75464',
+};

@@ -1,14 +1,12 @@
 ---
-import { PAYSAGE } from '../scene/composition.js';
+import { DALLE_DU_LAPTOP } from '../scene/composition.js';
 import { placer } from '../scene/placement.js';
-
-const { largeurEcran, hauteurEcran } = PAYSAGE.ecranDuLaptop;
 ---
 
 <div
   id="ecran-laptop"
-  class="ecran place"
-  style={`${placer((c) => c.ecranDuLaptop)} width: ${largeurEcran}px; height: ${hauteurEcran}px;`}
+  class="ecran ide place"
+  style={`${placer((c) => c.ecranDuLaptop)} --largeur-dalle: ${DALLE_DU_LAPTOP.largeur}; --hauteur-dalle: ${DALLE_DU_LAPTOP.hauteur};`}
   role="dialog"
   tabindex="-1"
   aria-modal="true"
@@ -16,38 +14,45 @@ const { largeurEcran, hauteurEcran } = PAYSAGE.ecranDuLaptop;
   aria-describedby="aide-ecran-laptop"
   hidden
 >
-  <header class="ecran__entete">
-    <h2 id="titre-daily-php" class="ecran__titre">daily php <span data-numero></span></h2>
-    <p class="ecran__serie" data-serie></p>
-    <button type="button" class="ecran__bouton" data-fermer>retour</button>
-  </header>
-  <p id="aide-ecran-laptop" class="visuellement-cache">
-    Dans l’éditeur, Tab insère quatre espaces ; Ctrl plus M rend à Tab son rôle habituel, pour sortir de l’éditeur. Ctrl ou Cmd plus Entrée exécute le code. Échap revient au café.
-  </p>
-  <p class="ecran__consigne" data-consigne></p>
-  <p class="ecran__enonce" data-enonce hidden></p>
-  <p class="visuellement-cache">Code PHP du jour :</p>
-  <pre class="ecran__code" data-code></pre>
-  <label class="visuellement-cache" for="editeur-daily-php">Ton code PHP</label>
-  <textarea id="editeur-daily-php" class="ecran__editeur" data-editeur spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="4000" aria-describedby="aide-ecran-laptop" hidden></textarea>
-  <div class="ecran__actions" data-actions-code hidden>
-    <button type="button" class="ecran__bouton" data-executer>exécuter</button>
-    <button type="button" class="ecran__bouton" data-solution>voir une solution</button>
-  </div>
-  <form class="ecran__reponse" data-formulaire hidden>
-    <label class="ecran__invite" for="sortie-daily-php">&gt;</label>
-    <input id="sortie-daily-php" class="ecran__champ" name="sortie" maxlength="200" autocomplete="off" spellcheck="false" required />
-    <button type="submit" class="ecran__bouton">tester</button>
-  </form>
-  <p class="ecran__message" data-message aria-live="polite"></p>
-  <pre class="ecran__resultat" data-resultat hidden></pre>
-  <div class="ecran__fin" data-fin hidden>
-    <p data-ligne-sortie>sortie : <code data-sortie></code></p>
-    <p class="ecran__explication" data-explication></p>
-    <pre class="ecran__solution" data-solution-affichee hidden></pre>
-    <div class="ecran__actions">
-      <button type="button" class="ecran__bouton" data-copier>copier le résultat</button>
-      <button type="button" class="ecran__bouton" data-bac-a-sable>modifier et exécuter</button>
+  <div class="ide__surface" data-surface>
+    <header class="ide__titre">
+      <h2 id="titre-daily-php" class="ide__nom">daily php <span data-numero></span></h2>
+      <span class="ide__fichier" data-fichier>defi.php</span>
+      <p class="ide__serie" data-serie></p>
+      <button type="button" class="ide__bouton" data-fermer>retour</button>
+    </header>
+    <p id="aide-ecran-laptop" class="visuellement-cache">
+      Dans l’éditeur, Tab indente ; Ctrl plus M rend à Tab son rôle habituel, pour sortir de l’éditeur. Ctrl ou Cmd plus Entrée
+      exécute le code, Ctrl ou Cmd plus F cherche. Échap revient au café.
+    </p>
+    <div class="ide__outils">
+      <p class="ide__consigne" data-consigne></p>
+      <button type="button" class="ide__bouton ide__bouton--principal" data-executer>▶ exécuter</button>
+      <button type="button" class="ide__bouton" data-solution>voir une solution</button>
+      <button type="button" class="ide__bouton" data-bac-a-sable>modifier et exécuter</button>
+      <form class="ide__reponse" data-formulaire hidden>
+        <label class="ide__invite" for="sortie-daily-php">sortie&nbsp;&gt;</label>
+        <input id="sortie-daily-php" class="ide__champ" name="sortie" maxlength="200" autocomplete="off" autocorrect="off" spellcheck="false" required />
+        <button type="submit" class="ide__bouton ide__bouton--principal">tester</button>
+      </form>
     </div>
+    <p class="ide__enonce" data-enonce hidden></p>
+    <div class="ide__editeur" data-editeur-hote>
+      <pre class="ide__code-brut" data-code></pre>
+    </div>
+    <section class="ide__run" aria-labelledby="titre-run">
+      <h3 id="titre-run" class="ide__run-titre">run</h3>
+      <p class="ide__message" data-message aria-live="polite"></p>
+      <pre class="ide__resultat" data-resultat hidden></pre>
+      <div class="ide__fin" data-fin hidden>
+        <p data-ligne-sortie>sortie attendue : <code data-sortie></code></p>
+        <p class="ide__explication" data-explication></p>
+        <pre class="ide__solution" data-solution-affichee hidden></pre>
+        <button type="button" class="ide__bouton" data-copier>copier le résultat</button>
+      </div>
+    </section>
+    <footer class="ide__etat">
+      <span>PHP 8.5.2</span><span>UTF-8</span><span>LF</span><span data-position>Ln 1, Col 1</span>
+    </footer>
   </div>
 </div>

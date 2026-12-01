@@ -22,7 +22,7 @@ Détail et justification : `docs/decisions/0003-scene-au-repere-320x180.md` et `
 - Couleurs en JS (SVG généré, canvas) : `couleur('ambre')` de `src/scene/palette.js`, jamais une valeur hexadécimale. `tests/palette.test.js` garde `palette.js` et `_palette.scss` identiques.
 - Formes provisoires : listes de rectangles rendues en SVG par `src/components/Rectangles.astro` (`shape-rendering="crispEdges"`). L'extérieur est généré au build par `src/scene/exterieur.js` (graine fixe `GRAINE_DU_PAYSAGE`) : changer la graine change la ville.
 - Le paysage et la pluie sont découpés à la vitre (`insetDeLaVitre()`), le mur est le fond de `.scene` (`$mur`, `ardoise` : la pénombre, décision 0006).
-- Texte dans la scène : police **Silkscreen** en 8 px (sa grille native), jamais une autre taille. Seule exception : le code sur l'écran du laptop, en **Departure Mono** 11 px (décision 0016).
+- Texte dans la scène : police **Silkscreen** en 8 px (sa grille native), jamais une autre taille. Seule exception : l'écran zoomé du laptop, devenu un IDE en texte natif (**JetBrains Mono**, barre de titre en Departure Mono, décisions 0016 et 0018).
 
 ## Calques (du fond vers l'avant)
 

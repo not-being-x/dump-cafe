@@ -10,6 +10,7 @@ paths:
 
 - Résolution de référence **320 × 180** (bureau) et environ **180 × 320** (mobile portrait), mêmes sprites.
 - Agrandissement par facteur entier, `image-rendering: pixelated` ; jamais de lissage, jamais de `scale` non entier sur un sprite.
+- **Exception** (décision 0018) : l'IDE de l'écran zoomé du laptop a son propre thème, proche de JetBrains, dans `src/scripts/ide/couleurs.js` et `src/styles/_ecran-ide.scss` seulement, avec du texte lissé ; tout le reste suit les règles ci-dessous.
 - **Palette EQUPIX 15** (15 couleurs, [Lospec](https://lospec.com/palette-list/equpix15), tranchée le 30/11/2026) : couleurs uniquement depuis `src/styles/_palette.scss` (bleus nuit dehors, tons chauds dedans). Pas de couleur en dur ailleurs, ni dans le CSS, ni dans le JS du canvas, ni dans les sprites.
 - Dans Aseprite, charger la palette EQUPIX 15 (Lospec propose le fichier `.gpl`/`.ase`) et ne dessiner qu'avec elle. La transparence est la seule « couleur » en plus.
 - Le JS du canvas lit les couleurs de la palette (variables CSS exposées depuis `_palette.scss` ou constantes recopiées à l'identique), jamais une teinte voisine.

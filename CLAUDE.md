@@ -91,6 +91,8 @@ src/data/defis.json          défis du jour générés d'avance (npm run defis),
 
 - **Daily PHP interactif** (décision 0017) : PHP 8.5 en WebAssembly (`php-wasm` 0.2.0 épinglé, copié au build par `scripts/copier-php-wasm.mjs` dans `public/php-wasm/`, ignoré par git, licences dans `licences/php-wasm/`), exécuté dans un Web Worker (`src/scripts/php/`, délai de 3 s, moteur chargé au premier « exécuter ») ; familles en alternance affiche, fonction, affiche, bug ; lanceur de tests commun au générateur et au navigateur (`src/scene/tests-php.js`) ; éditeur sur l'écran (Tab, Ctrl+Entrée), bac à sable après « que va afficher ? ».
 
+- **IDE du laptop** (décision 0018) : l'écran zoomé est un IDE en texte natif (surface à la taille de la dalle zoomée, réduite de 1/échelle ; plein écran sous 560 × 360 px) ; CodeMirror 6 et `@lezer/php` (`src/scripts/ide/editeur.js`, chargé à l'ouverture, environ 140 Ko en gzip), thème proche de JetBrains (`src/scripts/ide/couleurs.js`, `src/styles/_ecran-ide.scss`, seule exception à la palette), JetBrains Mono ; ligne en erreur surlignée (`src/scene/ide.js`) ; avis MIT servis dans `/licences-ide.txt` (`scripts/copier-licences-ide.mjs`).
+
 - **Dessins enrichis** (01/12/2026) : objets écrits en grilles de caractères (`dessinDepuisGrille`, un caractère par pixel, légende de couleurs de la palette) ; radio, horloge, tasse redessinées ; tableau (craie effacée, rebord), étagère (consoles, livres), lampe (abat-jour arrondi, pied articulé) détaillés ; lueur de l'écran plus présente dans le shader des lueurs (halo, flaque sur le plateau, reflet sur la vitre, `changementDePage`), réglée par `LUEUR_DE_L_ECRAN` et toujours moins vive que la lampe.
 
 ## Étapes (détail : `docs/conception/plan.md`)
@@ -105,7 +107,7 @@ src/data/defis.json          défis du jour générés d'avance (npm run defis),
 8. Mobile portrait (**fait**) → 0.6.0
 9. Mise en ligne sur var-dump.dev → 1.0.0 (**faite** le 01/12/2026 : https://var-dump.dev)
 
-Après : V2 (tableau noir) **faite** → 1.1.0 ; dessins enrichis → 1.2.0 ; code qui défile → 1.3.0 ; V3 Daily PHP « que va afficher ? » → 1.4.0 ; Daily PHP interactif (WebAssembly) → 1.5.0 ; sprites définitifs plus tard.
+Après : V2 (tableau noir) **faite** → 1.1.0 ; dessins enrichis → 1.2.0 ; code qui défile → 1.3.0 ; V3 Daily PHP « que va afficher ? » → 1.4.0 ; Daily PHP interactif (WebAssembly) → 1.5.0 ; IDE du laptop → 1.6.0 ; sprites définitifs plus tard.
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 

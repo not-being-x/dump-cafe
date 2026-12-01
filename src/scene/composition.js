@@ -7,7 +7,6 @@ export const COULEUR_DU_MUR = 'ardoise';
 
 const TAILLE_DU_TABLEAU = { largeur: 80, hauteur: 52 };
 const TAILLE_DU_LAPTOP = { largeur: 54, hauteur: 42 };
-export const PIXELS_D_ECRAN_PAR_PIXEL = 8;
 export const DALLE_DU_LAPTOP = { x: 6, y: 2, largeur: 42, hauteur: 28 };
 const LARGEUR_DE_L_ETAGERE = 88;
 const LARGEUR_DE_L_ARDOISE = 20;
@@ -340,12 +339,7 @@ export function composer(parametres) {
       largeurCraie: (cadreDuTableau.largeur - 4) * 4,
       hauteurCraie: (cadreDuTableau.hauteur - 4) * 4,
     },
-    ecranDuLaptop: {
-      x: laptop.x + DALLE_DU_LAPTOP.x,
-      y: laptop.y + DALLE_DU_LAPTOP.y,
-      largeurEcran: DALLE_DU_LAPTOP.largeur * PIXELS_D_ECRAN_PAR_PIXEL,
-      hauteurEcran: DALLE_DU_LAPTOP.hauteur * PIXELS_D_ECRAN_PAR_PIXEL,
-    },
+    ecranDuLaptop: { x: laptop.x + DALLE_DU_LAPTOP.x, y: laptop.y + DALLE_DU_LAPTOP.y },
     ardoise,
     craie: { x: ardoise.x + 1, y: ardoise.y + 1, largeurInterface: 2 * (LARGEUR_DE_L_ARDOISE - 2), hauteurInterface: 2 * (HAUTEUR_DE_L_ARDOISE - 3) },
     bandesDuProlongement: regrouperLesRangees([...mur, ...table]).map(({ y, couleur }) => ({ y, couleur })),

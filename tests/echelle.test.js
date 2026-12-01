@@ -96,11 +96,12 @@ describe('cadrageDuTableau', () => {
 describe('cadrage sur l’écran du laptop', () => {
   const ecrans = [[1866, 892, 'paysage'], [1920, 1080, 'paysage'], [1366, 768, 'paysage'], [390, 844, 'portrait'], [844, 390, 'paysage']];
 
-  it.each(ecrans)('sur %i × %i (%s), zoome à un multiple de 8, écran centré et entièrement visible', (largeur, hauteur, nom) => {
+  it.each(ecrans)('sur %i × %i (%s), zoome au plus grand facteur entier, écran centré et entièrement visible', (largeur, hauteur, nom) => {
     const composition = COMPOSITIONS[nom];
     const dalle = zoneDuZoom('laptop', composition);
     const { echelle, echelleFine, decalageX, decalageY } = cadrageSurUnObjet('laptop', largeur, hauteur, composition);
-    expect(echelle % 8).toBe(0);
+    expect(Number.isInteger(echelle)).toBe(true);
+    expect((dalle.largeur + 4) * (echelle + 1) > largeur || (dalle.hauteur + 4) * (echelle + 1) > hauteur).toBe(true);
     expect(Number.isInteger(echelleFine)).toBe(true);
     expect([decalageX, decalageY].every(Number.isInteger)).toBe(true);
     const gauche = decalageX + dalle.x * echelle;

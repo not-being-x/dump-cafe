@@ -9,9 +9,9 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath scripts/git-hooks || true",
-    "predev": "node scripts/copier-php-wasm.mjs",
+    "predev": "node scripts/copier-php-wasm.mjs && node scripts/copier-licences-ide.mjs",
     "dev": "node scripts/dev.mjs",
-    "prebuild": "node scripts/copier-php-wasm.mjs",
+    "prebuild": "node scripts/copier-php-wasm.mjs && node scripts/copier-licences-ide.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -25,6 +25,14 @@
     "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "@lezer/highlight": "1.2.5",
+    "@lezer/php": "1.0.6",
     "astro": "^7.4.13",
     "php-wasm": "0.2.0"
   },

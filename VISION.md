@@ -26,7 +26,7 @@ Via le tableau noir : horloge, barre de recherche, liens favoris, widget "curren
 Tranché le 01/12/2026 (décision 0015) : un clic zoome sur le tableau, écrit à la craie ; recherche DuckDuckGo ; favoris de Romain modifiables par chaque visiteur ; les séries en cours de Romain, lues par le serveur.
 
 ### V3 — Daily PHP
-Tranché le 01/12/2026 (décision 0016) : on commence par « que va afficher ce code ? », réponses calculées d'avance par PHP 8.5, rien n'est exécuté dans le navigateur ; zoom sur l'écran du laptop. Le 01/12/2026 (décision 0017) : PHP 8.5 en WebAssembly dans le navigateur, servi par le site ; familles « crée une fonction », « corrige le bug » et bac à sable, un défi par jour en alternance.
+Tranché le 01/12/2026 (décision 0016) : on commence par « que va afficher ce code ? », réponses calculées d'avance par PHP 8.5, rien n'est exécuté dans le navigateur ; zoom sur l'écran du laptop. Le 01/12/2026 (décision 0017) : PHP 8.5 en WebAssembly dans le navigateur, servi par le site ; familles « crée une fonction », « corrige le bug » et bac à sable, un défi par jour en alternance. Le 01/12/2026 (décision 0018) : l'écran zoomé devient un petit IDE (CodeMirror, JetBrains Mono, thème proche de JetBrains), seule zone hors pixel art.
 
 Un défi PHP court par jour (format Wordle), ouvert depuis le laptop :
 - PHP exécuté **dans le navigateur** via WebAssembly (jamais côté serveur), dans un Web Worker avec timeout.

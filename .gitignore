@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public/php-wasm/
+public/licences-ide.txt
 .astro/
 
 .env

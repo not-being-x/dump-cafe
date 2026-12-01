@@ -2,6 +2,21 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — L'écran du laptop devient un IDE
+
+**Fait**
+
+- Choix de Romain : CodeMirror 6, thème proche de JetBrains, JetBrains Mono ; sortir du pixel art sur cet écran seulement (décision 0018).
+- Barre de titre (fichier `defi-NNN.php`), barre d'outils (exécuter, solution, bac à sable, champ de sortie), éditeur, panneau « Run », barre d'état (Ln, Col).
+- Texte natif : la surface fait la taille de la dalle zoomée et se réduit de 1/échelle ; environ 110 colonnes et 35 lignes en bureau ; plein écran sur les petits écrans.
+- Vérifié sur le build servi par `php -S` : coloration, indentation automatique, accolades, ligne en erreur surlignée, Échap (d'abord la recherche, puis le zoom), lecture seule puis bac à sable, plein écran simulé, tableau intact.
+
+**Problèmes rencontrés**
+
+- La taille de l'écran était mesurée pendant qu'il était caché : on la calcule maintenant d'après la dalle.
+- La grille de l'IDE décalait ses rangées quand l'énoncé est caché : passée en colonne souple.
+- Les paquets CodeMirror n'ont aucun commentaire `@license` : les avis MIT sont générés au build dans `/licences-ide.txt`.
+
 ## 01/12/2026 — Daily PHP interactif : PHP 8.5 en WebAssembly
 
 **Fait**
