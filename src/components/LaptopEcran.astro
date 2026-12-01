@@ -29,12 +29,6 @@ import { placer } from '../scene/placement.js';
       <p class="ide__consigne" data-consigne></p>
       <button type="button" class="ide__bouton ide__bouton--principal" data-executer>▶ exécuter</button>
       <button type="button" class="ide__bouton" data-solution>voir une solution</button>
-      <button type="button" class="ide__bouton" data-bac-a-sable>modifier et exécuter</button>
-      <form class="ide__reponse" data-formulaire hidden>
-        <label class="ide__invite" for="sortie-daily-php">sortie&nbsp;&gt;</label>
-        <input id="sortie-daily-php" class="ide__champ" name="sortie" maxlength="200" autocomplete="off" autocorrect="off" spellcheck="false" required />
-        <button type="submit" class="ide__bouton ide__bouton--principal">tester</button>
-      </form>
     </div>
     <p class="ide__enonce" data-enonce hidden></p>
     <div class="ide__editeur" data-editeur-hote>
@@ -45,8 +39,6 @@ import { placer } from '../scene/placement.js';
       <p class="ide__message" data-message aria-live="polite"></p>
       <pre class="ide__resultat" data-resultat hidden></pre>
       <div class="ide__fin" data-fin hidden>
-        <p data-ligne-sortie>sortie attendue : <code data-sortie></code></p>
-        <p class="ide__explication" data-explication></p>
         <pre class="ide__solution" data-solution-affichee hidden></pre>
         <button type="button" class="ide__bouton" data-copier>copier le résultat</button>
       </div>

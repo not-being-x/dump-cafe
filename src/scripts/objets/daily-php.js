@@ -3,14 +3,11 @@ import {
   dateLocale,
   defiDuJour,
   enregistrerExecution,
-  essaisRestants,
-  estInteractif,
-  jouer,
   lireBrouillon,
   lireHistorique,
   LONGUEUR_MAXIMALE_DU_BROUILLON,
-  nouvellePartie,
   partieEstFinie,
+  partiePourLeDefi,
   redresserLesGuillemets,
   serieEnCours,
   texteDePartage,
@@ -25,7 +22,7 @@ import { brancherZoomModal } from './zoom-modal.js';
 
 const CLE_DE_L_HISTORIQUE = 'daily-php:historique';
 const CLE_DU_BROUILLON = 'daily-php:brouillon';
-const CONSIGNES = { affiche: 'que va afficher ce code ?', fonction: 'crée la fonction', bug: 'corrige le bug' };
+const CONSIGNES = { fonction: 'crée la fonction', bug: 'corrige le bug' };
 // executerPhp ajoute « <?php » sur sa propre ligne devant le code : les numéros de ligne de PHP sont décalés d'une.
 const LIGNES_AJOUTEES_PAR_L_EXECUTION = 1;
 
@@ -44,11 +41,9 @@ function marqueAuHasard() {
 function lignesDuResultat({ sortie, erreurs, delaiDepasse }, defi, marque) {
   if (delaiDepasse) return { lignes: ['délai dépassé (3 s) : une boucle infinie ?'], etat: 'echec' };
   const lignes = [];
-  const interactif = defi && estInteractif(defi.famille);
-  const sortieVisible = interactif ? sortieDuVisiteur(sortie, marque) : sortie.replace(/\s+$/, '');
+  const sortieVisible = sortieDuVisiteur(sortie, marque);
   if (sortieVisible) lignes.push(sortieVisible);
   if (erreurs.trim()) lignes.push(erreurs.trim());
-  if (!interactif) return { lignes: lignes.length > 0 ? lignes : ['(aucune sortie)'], etat: null };
   const { reussis, total, premierEcart } = lireLesResultats(sortie, defi, marque);
   lignes.push(`${reussis === total ? '✓' : '✗'} tests : ${reussis}/${total}`);
   if (premierEcart) {
@@ -71,32 +66,23 @@ export function brancherLeDailyPhp(bouton, contenu) {
     codeBrut: trouver('[data-code]'),
     executer: trouver('[data-executer]'),
     solution: trouver('[data-solution]'),
-    bacASable: trouver('[data-bac-a-sable]'),
-    formulaire: trouver('[data-formulaire]'),
     message: trouver('[data-message]'),
     resultat: trouver('[data-resultat]'),
     fin: trouver('[data-fin]'),
-    ligneSortie: trouver('[data-ligne-sortie]'),
-    sortie: trouver('[data-sortie]'),
-    explication: trouver('[data-explication]'),
     solutionAffichee: trouver('[data-solution-affichee]'),
     copier: trouver('[data-copier]'),
     position: trouver('[data-position]'),
   };
-  if (Object.values(e).some((element) => !element)) return;
-  const { formulaire } = e;
-  if (!(formulaire instanceof HTMLFormElement) || !(e.hote instanceof HTMLElement)) return;
+  if (Object.values(e).some((element) => !element) || !(e.hote instanceof HTMLElement)) return;
 
   let defi = null;
   let partie = null;
-  let enBacASable = false;
   let execution = false;
   let editeur = null;
 
   const historique = () => lireHistorique(lirePreference(CLE_DE_L_HISTORIQUE, {}));
   const enregistrerLaPartie = () => ecrirePreference(CLE_DE_L_HISTORIQUE, { ...historique(), [partie.date]: partie });
-  const codeModifiable = () => defi !== null && partie !== null && (estInteractif(defi.famille) ? !partieEstFinie(partie) : enBacASable);
-  const texteDeDepart = () => (defi ? (estInteractif(defi.famille) ? defi.depart : defi.code) : '');
+  const codeModifiable = () => defi !== null && partie !== null && !partieEstFinie(partie);
 
   const montrerLeCode = (texte) => {
     if (editeur) editeur.remplacer(texte);
@@ -109,39 +95,27 @@ export function brancherLeDailyPhp(bouton, contenu) {
       e.numero.textContent = '';
       e.fichier.textContent = nomDuFichier(null);
       e.consigne.textContent = 'pas de défi aujourd’hui.';
-      for (const element of [e.enonce, e.executer, e.solution, e.bacASable, formulaire, e.resultat, e.fin]) element.hidden = true;
+      for (const element of [e.enonce, e.executer, e.solution, e.resultat, e.fin]) element.hidden = true;
       return;
     }
-    const interactif = estInteractif(defi.famille);
     const finie = partieEstFinie(partie);
     e.numero.textContent = `#${defi.numero}`;
     e.fichier.textContent = nomDuFichier(defi);
-    e.consigne.textContent = enBacASable ? 'bac à sable : modifie et exécute' : CONSIGNES[defi.famille];
-    e.enonce.hidden = !interactif;
-    e.enonce.textContent = interactif ? defi.enonce : '';
+    e.consigne.textContent = CONSIGNES[defi.famille] ?? '';
+    e.enonce.hidden = false;
+    e.enonce.textContent = defi.enonce;
     editeur?.changerLectureSeule(!codeModifiable());
-    e.executer.hidden = !codeModifiable();
+    e.executer.hidden = finie;
     e.executer.setAttribute('aria-disabled', String(execution));
-    e.solution.hidden = !interactif || finie;
-    e.bacASable.hidden = interactif || !finie || enBacASable;
-    formulaire.hidden = interactif || finie;
+    e.solution.hidden = finie;
     e.fin.hidden = !finie;
-    e.ligneSortie.hidden = interactif;
-    e.solutionAffichee.hidden = !interactif;
     if (!finie) {
-      if (!interactif) e.message.textContent = partie.essais.length > 0 ? `non. encore ${pluriel(essaisRestants(partie), 'essai')}.` : 'tape la sortie attendue : 3 essais.';
-      else e.message.textContent ||= 'écris ton code, puis exécute (Ctrl+Entrée).';
+      e.message.textContent ||= 'écris ton code, puis exécute (Ctrl+Entrée).';
       return;
     }
-    if (interactif) {
-      e.message.textContent = partie.reussi ? `bravo, tous les tests passent en ${pluriel(partie.executions, 'exécution')}.` : 'une solution possible :';
-      e.solutionAffichee.textContent = defi.solution;
-      e.explication.textContent = '';
-    } else {
-      if (!enBacASable) e.message.textContent = partie.reussi ? `bravo, en ${pluriel(partie.essais.length, 'essai')}.` : 'raté pour aujourd’hui.';
-      e.sortie.textContent = defi.sortie;
-      e.explication.textContent = defi.explication;
-    }
+    e.message.textContent = partie.reussi ? `bravo, tous les tests passent en ${pluriel(partie.executions, 'exécution')}.` : 'une solution possible :';
+    e.solutionAffichee.hidden = false;
+    e.solutionAffichee.textContent = defi.solution;
   };
 
   const montrerLeResultat = ({ lignes, etat }) => {
@@ -155,32 +129,31 @@ export function brancherLeDailyPhp(bouton, contenu) {
     if (!defi || !partie || execution || !editeur || !codeModifiable()) return;
     execution = true;
     afficher();
-    const interactif = estInteractif(defi.famille);
     try {
       e.message.textContent = 'chargement de php…';
       const moteur = await chargerLeMoteur();
       e.message.textContent = 'exécution…';
       const marque = marqueAuHasard();
       const code = redresserLesGuillemets(editeur.lire());
-      const resultat = await moteur.executerPhp(interactif ? programmeDeTest(code, defi, marque) : code);
-      const affichage = lignesDuResultat(resultat, interactif ? defi : null, marque);
+      const resultat = await moteur.executerPhp(programmeDeTest(code, defi, marque));
+      const affichage = lignesDuResultat(resultat, defi, marque);
       montrerLeResultat(affichage);
       editeur.marquerErreur(ligneDeLErreur(`${resultat.sortie}\n${resultat.erreurs}`, LIGNES_AJOUTEES_PAR_L_EXECUTION));
-      let annonce = resultat.delaiDepasse ? affichage.lignes[0] : `sortie affichée, ${pluriel(affichage.lignes.length, 'ligne')}.`;
-      if (interactif && !resultat.delaiDepasse) {
+      let annonce = affichage.lignes[0];
+      if (!resultat.delaiDepasse) {
         const { reussis, total } = lireLesResultats(resultat.sortie, defi, marque);
         partie = enregistrerExecution(partie, { reussis, total });
         enregistrerLaPartie();
         annonce = `tests : ${reussis}/${total}. pas encore : corrige et relance.`;
       }
       e.message.textContent = '';
-      if (!interactif || !partieEstFinie(partie)) e.message.textContent = annonce;
+      if (!partieEstFinie(partie)) e.message.textContent = annonce;
     } catch {
       e.message.textContent = 'php n’a pas pu démarrer ici.';
     } finally {
       execution = false;
       afficher();
-      if (interactif && partieEstFinie(partie)) e.copier.focus({ preventScroll: true });
+      if (partieEstFinie(partie)) e.copier.focus({ preventScroll: true });
     }
   };
 
@@ -204,7 +177,7 @@ export function brancherLeDailyPhp(bouton, contenu) {
           e.position.textContent = positionLisible(position);
         },
         quandModifie: (texte) => {
-          if (defi && partie && estInteractif(defi.famille)) {
+          if (defi && partie) {
             ecrirePreference(CLE_DU_BROUILLON, { date: partie.date, code: texte.slice(0, LONGUEUR_MAXIMALE_DU_BROUILLON) });
           }
         },
@@ -246,29 +219,16 @@ export function brancherLeDailyPhp(bouton, contenu) {
       } catch {
         defi = null;
       }
-      partie = defi ? (historique()[aujourdHui] ?? nouvellePartie(aujourdHui, defi.famille)) : null;
-      enBacASable = false;
+      partie = defi ? partiePourLeDefi(historique(), defi, aujourdHui) : null;
       e.resultat.hidden = true;
       e.message.textContent = '';
-      const brouillon = defi && estInteractif(defi.famille) ? lireBrouillon(lirePreference(CLE_DU_BROUILLON, null), aujourdHui) : null;
-      montrerLeCode(brouillon ?? texteDeDepart());
+      const brouillon = defi ? lireBrouillon(lirePreference(CLE_DU_BROUILLON, null), aujourdHui) : null;
+      montrerLeCode(brouillon ?? defi?.depart ?? '');
     }
     afficher();
     await creerLEditeur();
     afficher();
   };
-
-  formulaire.addEventListener('submit', (evenement) => {
-    evenement.preventDefault();
-    if (!defi || !partie) return;
-    const champ = formulaire.elements.namedItem('sortie');
-    if (!(champ instanceof HTMLInputElement)) return;
-    partie = jouer(partie, champ.value, defi);
-    enregistrerLaPartie();
-    champ.value = '';
-    afficher();
-    (partieEstFinie(partie) ? e.copier : champ).focus({ preventScroll: true });
-  });
 
   e.executer.addEventListener('click', executerLeCode);
 
@@ -278,14 +238,6 @@ export function brancherLeDailyPhp(bouton, contenu) {
     enregistrerLaPartie();
     afficher();
     e.copier.focus({ preventScroll: true });
-  });
-
-  e.bacASable.addEventListener('click', () => {
-    if (!defi) return;
-    enBacASable = true;
-    e.message.textContent = '';
-    afficher();
-    editeur?.concentrer();
   });
 
   e.copier.addEventListener('click', async () => {
@@ -302,7 +254,7 @@ export function brancherLeDailyPhp(bouton, contenu) {
     id: 'laptop',
     bouton,
     contenu,
-    champAuClavier: 'form:not([hidden]) #sortie-daily-php, .cm-content[contenteditable="true"]',
+    champAuClavier: '.cm-content[contenteditable="true"]',
     quandOuvert: preparer,
   });
 }

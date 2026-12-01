@@ -1,6 +1,6 @@
 # 0016 — Daily PHP : « que va afficher ce code ? », réponses calculées d'avance
 
-Date : 01/12/2026 · Statut : acceptée, complète [0015](0015-tableau-noir-page-de-demarrage.md) · Décidé par : Romain
+Date : 01/12/2026 · Statut : remplacée en partie par [0019](0019-retrait-de-que-va-afficher.md) (plus de « que va afficher ? »), complète [0015](0015-tableau-noir-page-de-demarrage.md) · Décidé par : Romain
 
 ## Contexte
 

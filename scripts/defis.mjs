@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { MODELES_AFFICHE, MODELES_BUG, MODELES_FONCTION } from '../defis/modeles.mjs';
+import { MODELES_BUG, MODELES_FONCTION } from '../defis/modeles.mjs';
 import { lireLesResultats, programmeDeTest, resultatsBruts } from '../src/scene/tests-php.js';
 import { creerTirage, entierEntre } from '../src/scene/tirage.js';
 
@@ -9,12 +9,11 @@ const FICHIER = new URL('../src/data/defis.json', import.meta.url);
 const PREMIER_JOUR = '2026-12-01';
 const NOMBRE_DE_JOURS = 400;
 const MARGE_MINIMALE_EN_JOURS = 60;
-const LONGUEUR_MAXIMALE_DE_LA_SORTIE = 40;
 const ESSAIS_PAR_JOUR = 20;
-const FAMILLES_EN_ALTERNANCE = ['affiche', 'fonction', 'affiche', 'bug'];
-const MODELES_PAR_FAMILLE = { affiche: MODELES_AFFICHE, fonction: MODELES_FONCTION, bug: MODELES_BUG };
-export const COLONNES_DE_L_ECRAN = 48;
-export const LIGNES_DE_CODE_MAXIMALES = 11;
+const FAMILLES_EN_ALTERNANCE = ['fonction', 'bug'];
+const MODELES_PAR_FAMILLE = { fonction: MODELES_FONCTION, bug: MODELES_BUG };
+export const COLONNES_DE_L_ECRAN = 72;
+export const LIGNES_DE_CODE_MAXIMALES = 24;
 
 function graineDeLaDate(date) {
   let empreinte = 2166136261;
@@ -55,14 +54,6 @@ function tientSurLEcran(texte) {
   return lignes.length <= LIGNES_DE_CODE_MAXIMALES && lignes.every((ligne) => ligne.length <= COLONNES_DE_L_ECRAN);
 }
 
-function defiAffiche(modele, tirage) {
-  const { code, explication } = modele.gabarit(tirage);
-  if (!tientSurLEcran(code)) return null;
-  const sortie = executer(code);
-  if (sortie === null || sortie === '' || sortie.includes('\n') || sortie.length > LONGUEUR_MAXIMALE_DE_LA_SORTIE) return null;
-  return { code, sortie, explication };
-}
-
 function defiInteractif(modele, tirage, famille) {
   const entrees = modele.entrees(tirage);
   const sansAttendus = { fonction: modele.fonction, tests: entrees.map((entree) => ({ entree, attendu: '' })) };
@@ -85,8 +76,7 @@ function defiDuJour(date, numero, modelePrecedent) {
   for (let essai = 0; essai < ESSAIS_PAR_JOUR; essai++) {
     const modele = modeles[entierEntre(tirage, 0, modeles.length - 1)];
     if (modele.id === modelePrecedent) continue;
-    const contenu = famille === 'affiche' ? defiAffiche(modele, tirage) : defiInteractif(modele, tirage, famille);
-    if (contenu) return { numero, date, famille, modele: modele.id, theme: modele.theme ?? famille, ...contenu };
+    return { numero, date, famille, modele: modele.id, ...defiInteractif(modele, tirage, famille) };
   }
   throw new Error(`aucun défi valable pour le ${date}`);
 }

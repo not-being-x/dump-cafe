@@ -2,6 +2,15 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Défis seulement interactifs, 30 modèles, CI sans scripts d'installation
+
+**Fait**
+
+- Choix de Romain : plus de « que va afficher ? », puisque l'IDE exécute le code (décision 0019) ; plus de modèles de défis ; `npm ci --ignore-scripts` en CI.
+- 16 nouveaux modèles : 10 « fonction » (enum, pipe, match, readonly, chiffres romains, anagrammes, mot le plus fréquent, aplatir, slug, parenthèses) et 6 « bug » (`==`, `?:`, référence `foreach`, `array_search`, prix arrondis, `sort`) ; les 30 sont utilisés sur les 400 jours.
+- Écran allégé : plus de champ de sortie ni de bac à sable. Une ancienne partie « affiche » du jour repart en partie neuve, et la série est gardée.
+- CI : les trois `npm ci` sans scripts d'installation, vérifiés sur une copie propre du dépôt (validate, tests, build avec copie du moteur PHP et des licences).
+
 ## 01/12/2026 — L'écran du laptop devient un IDE
 
 **Fait**

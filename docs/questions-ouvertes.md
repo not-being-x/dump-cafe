@@ -15,6 +15,7 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 ## Tranchées
 
+- [x] 01/12/2026 — « Que va afficher ? » retiré : on peut exécuter le code dans l'IDE ; seulement « crée une fonction » et « corrige le bug » en alternance, 30 modèles (décision [0019](decisions/0019-retrait-de-que-va-afficher.md)).
 - [x] 01/12/2026 — Daily PHP interactif : PHP 8.5 en WebAssembly (`php-wasm`, Apache-2.0), servi par var-dump.dev ; familles « crée une fonction », « corrige le bug », bac à sable ; un défi par jour en alternance ; LGPL-2.1 de libbcmath acceptée (décision [0017](decisions/0017-php-en-webassembly.md)).
 - [x] 01/12/2026 — Daily PHP (V3) : oui, sur le laptop. Première famille « que va afficher ce code ? », réponses calculées d'avance par PHP 8.5, zoom sur l'écran, police Departure Mono sur l'écran seulement (décision [0016](decisions/0016-daily-php-que-va-afficher.md)). « Crée une fonction » avec PHP en WebAssembly plus tard.
 - [x] 01/12/2026 — V2, le tableau noir : zoom sur le tableau, craie lisible ; favoris par défaut de Romain (GitHub pour l'instant), modifiables par chaque visiteur dans son navigateur ; séries AniList **de Romain**, par le serveur avec cache ; recherche DuckDuckGo (décision [0015](decisions/0015-tableau-noir-page-de-demarrage.md)).

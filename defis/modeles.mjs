@@ -3,193 +3,8 @@ import { entierEntre } from '../src/scene/tirage.js';
 const choisir = (tirage, liste) => liste[entierEntre(tirage, 0, liste.length - 1)];
 const melanger = (tirage, liste) => [...liste].sort(() => tirage() - 0.5);
 
-export const MODELES_AFFICHE = [
-  {
-    id: 'match-seuils',
-    theme: 'match',
-    gabarit(tirage) {
-      const petit = entierEntre(tirage, 5, 20);
-      const moyen = petit + entierEntre(tirage, 5, 30);
-      const n = entierEntre(tirage, 0, moyen + 15);
-      return {
-        code: `$n = ${n};\necho match (true) {\n    $n < ${petit} => 'petit',\n    $n < ${moyen} => 'moyen',\n    default => 'grand',\n};`,
-        explication: 'match (true) garde le premier bras dont la condition est vraie.',
-      };
-    },
-  },
-  {
-    id: 'intdiv-modulo',
-    theme: 'opérateurs',
-    gabarit(tirage) {
-      const a = entierEntre(tirage, 17, 99);
-      const b = entierEntre(tirage, 3, 9);
-      return {
-        code: `echo intdiv(${a}, ${b}) . ':' . ${a} % ${b};`,
-        explication: 'intdiv() donne le quotient entier, % le reste.',
-      };
-    },
-  },
-  {
-    id: 'map-implode',
-    theme: 'tableaux',
-    gabarit(tirage) {
-      const valeurs = Array.from({ length: 3 }, () => entierEntre(tirage, 1, 9));
-      const facteur = entierEntre(tirage, 2, 5);
-      return {
-        code: `$t = [${valeurs.join(', ')}];\necho implode(',', array_map(\n    fn($x) => $x * ${facteur},\n    $t,\n));`,
-        explication: 'array_map() applique la fonction fléchée à chaque valeur.',
-      };
-    },
-  },
-  {
-    id: 'filter-cles',
-    theme: 'tableaux',
-    gabarit(tirage) {
-      const valeurs = Array.from({ length: 5 }, () => entierEntre(tirage, 1, 20));
-      const seuil = entierEntre(tirage, 5, 15);
-      return {
-        code: `$t = [${valeurs.join(', ')}];\n$gros = array_filter($t, fn($x) => $x > ${seuil});\necho implode(',', array_keys($gros));`,
-        explication: 'array_filter() garde les clés d’origine : on affiche les positions retenues.',
-      };
-    },
-  },
-  {
-    id: 'coalescence',
-    theme: 'null',
-    gabarit(tirage) {
-      const cle = choisir(tirage, ['lait', 'sucre', 'cannelle']);
-      const autre = choisir(tirage, ['lait', 'sucre', 'cannelle'].filter((c) => c !== cle));
-      const valeur = entierEntre(tirage, 1, 3);
-      const nul = tirage() < 0.5;
-      return {
-        code: `$cafe = ['${cle}' => ${nul ? 'null' : valeur}];\necho $cafe['${autre}']\n    ?? $cafe['${cle}']\n    ?? 'nature';`,
-        explication: '?? passe au suivant si la clé manque ou vaut null.',
-      };
-    },
-  },
-  {
-    id: 'pipe-chaines',
-    theme: 'pipe',
-    gabarit(tirage) {
-      const mot = choisir(tirage, ['lofi', 'pluie', 'tasse', 'radio', 'nuit', 'moka']);
-      const etapes = melanger(tirage, ['strrev(...)', 'ucfirst(...)', 'strtoupper(...)']).slice(0, 2);
-      return {
-        code: `echo '${mot}'\n    |> ${etapes[0]}\n    |> ${etapes[1]};`,
-        explication: 'L’opérateur |> (PHP 8.5) passe le résultat à la fonction suivante, dans l’ordre.',
-      };
-    },
-  },
-  {
-    id: 'spread-somme',
-    theme: 'fonctions',
-    gabarit(tirage) {
-      const [a, b, c] = Array.from({ length: 3 }, () => entierEntre(tirage, 1, 20));
-      return {
-        code: `function somme(int ...$n): int {\n    return array_sum($n);\n}\necho somme(${c}, ...[${a}, ${b}]);`,
-        explication: '...[] déplie le tableau en arguments, ...$n les rassemble.',
-      };
-    },
-  },
-  {
-    id: 'enum-from',
-    theme: 'enum',
-    gabarit(tirage) {
-      const tailles = [['S', 's'], ['M', 'm'], ['L', 'l']];
-      const [nom, valeur] = choisir(tirage, tailles);
-      const parNom = tirage() < 0.5;
-      return {
-        code: `enum Taille: string {\n    case S = 's';\n    case M = 'm';\n    case L = 'l';\n}\necho Taille::${parNom ? `${nom}->value` : `from('${valeur}')->name`};`,
-        explication: 'Une enum adossée : ->value donne la valeur, from() retrouve le cas, ->name son nom.',
-      };
-    },
-  },
-  {
-    id: 'readonly-tasse',
-    theme: 'classes',
-    gabarit(tirage) {
-      const depart = entierEntre(tirage, 5, 20);
-      const ajout = entierEntre(tirage, 2, 9);
-      return {
-        code: `final readonly class Tasse {\n    public function __construct(\n        public int $cl,\n    ) {}\n    public function remplir(int $cl): self {\n        return new self($this->cl + $cl);\n    }\n}\n$a = new Tasse(${depart});\n$b = $a->remplir(${ajout});\necho $a->cl . '/' . $b->cl;`,
-        explication: 'Une classe readonly ne change pas : remplir() renvoie une nouvelle tasse, $a reste intacte.',
-      };
-    },
-  },
-  {
-    id: 'comparaison-souple',
-    theme: 'comparaisons',
-    gabarit(tirage) {
-      const [gauche, droite] = choisir(tirage, [
-        ['0', "'a'"],
-        ["'1'", "'01'"],
-        ["'10'", "'1e1'"],
-        ['100', "'1e2'"],
-        ["'abc'", '0'],
-        ['null', 'false'],
-        ["'0'", 'false'],
-        ["''", 'null'],
-      ]);
-      return {
-        code: `var_dump(${gauche} == ${droite});`,
-        explication: 'Depuis PHP 8, une chaîne non numérique n’est plus égale à 0 ; deux chaînes numériques se comparent comme des nombres.',
-      };
-    },
-  },
-  {
-    id: 'tri-vaisseau',
-    theme: 'tableaux',
-    gabarit(tirage) {
-      const valeurs = Array.from({ length: 4 }, () => entierEntre(tirage, 1, 50));
-      const decroissant = tirage() < 0.5;
-      return {
-        code: `$t = [${valeurs.join(', ')}];\nusort($t, fn($a, $b) => ${decroissant ? '$b <=> $a' : '$a <=> $b'});\necho $t[1];`,
-        explication: '<=> renvoie -1, 0 ou 1 ; usort() trie selon ce résultat.',
-      };
-    },
-  },
-  {
-    id: 'str-pad',
-    theme: 'chaînes',
-    gabarit(tirage) {
-      const mot = choisir(tirage, ['espresso', 'cappuccino', 'macchiato', 'cortado']);
-      const debut = entierEntre(tirage, 0, 3);
-      const longueur = entierEntre(tirage, 2, 4);
-      const largeur = longueur + entierEntre(tirage, 1, 3);
-      const cote = choisir(tirage, ['STR_PAD_LEFT', 'STR_PAD_RIGHT', 'STR_PAD_BOTH']);
-      return {
-        code: `$m = substr('${mot}', ${debut}, ${longueur});\necho str_pad($m, ${largeur}, '*', ${cote});`,
-        explication: 'substr() découpe à partir de la position (0 au début), str_pad() complète jusqu’à la largeur.',
-      };
-    },
-  },
-  {
-    id: 'sprintf',
-    theme: 'chaînes',
-    gabarit(tirage) {
-      const valeur = (entierEntre(tirage, 10, 999) / 10).toFixed(1);
-      const format = choisir(tirage, ['%05.1f', '%.0f', '%6.2f|', '%-6s|', '%x', '%b']);
-      const argument = ['%x', '%b'].includes(format) ? String(entierEntre(tirage, 5, 60)) : valeur;
-      return {
-        code: `printf('${format}', ${argument});`,
-        explication: 'printf() suit le format : largeur, zéros, décimales, base.',
-      };
-    },
-  },
-  {
-    id: 'somme-chaines',
-    theme: 'types',
-    gabarit(tirage) {
-      const valeurs = [`'${entierEntre(tirage, 1, 9)}'`, String(entierEntre(tirage, 1, 9)), `'${entierEntre(tirage, 1, 9)}.5'`];
-      return {
-        code: `echo array_sum([${melanger(tirage, valeurs).join(', ')}]);`,
-        explication: 'Les chaînes numériques sont converties en nombres pour l’addition.',
-      };
-    },
-  },
-];
-
 const PHRASES = [
-  'un café pour la route',
+  'un cafe pour la route',
   'la pluie tombe sur la vitre',
   'php tourne dans le navigateur',
   'une tasse de moka bien chaud',
@@ -268,6 +83,86 @@ export const MODELES_FONCTION = [
     solution: 'function moyenne(array $notes): float\n{\n    if ($notes === []) {\n        return 0.0;\n    }\n    return round(array_sum($notes) / count($notes), 1);\n}',
     entrees: (tirage) => [[[]], [[10, 20]], [tirerListe(tirage, 3, 0, 20)], [tirerListe(tirage, 4, 0, 20)], [[7]]],
   },
+  {
+    id: 'enum-nom',
+    fonction: 'nomDeLaTaille',
+    enonce: 'Renvoie le nom du cas de l’enum Taille\npour la valeur donnée (s, m ou l).',
+    depart: "enum Taille: string\n{\n    case Petite = 's';\n    case Moyenne = 'm';\n    case Grande = 'l';\n}\n\nfunction nomDeLaTaille(string $valeur): string\n{\n    \n}",
+    solution: "enum Taille: string\n{\n    case Petite = 's';\n    case Moyenne = 'm';\n    case Grande = 'l';\n}\n\nfunction nomDeLaTaille(string $valeur): string\n{\n    return Taille::from($valeur)->name;\n}",
+    entrees: (tirage) => melanger(tirage, ['s', 'm', 'l']).concat([choisir(tirage, ['s', 'm', 'l']), 'm']).map((v) => [v]),
+  },
+  {
+    id: 'pipe-nettoyer',
+    fonction: 'nettoyer',
+    enonce: 'Enlève les espaces autour, met en minuscules,\npuis la première lettre en majuscule.',
+    depart: signature('function nettoyer(string $texte): string'),
+    solution: 'function nettoyer(string $texte): string\n{\n    return $texte\n        |> trim(...)\n        |> strtolower(...)\n        |> ucfirst(...);\n}',
+    entrees: (tirage) => melanger(tirage, ['  CAFE noir ', 'lofi', '  PLUIE', 'Tasse  ', ' rAdIo ', 'NUIT']).slice(0, 5).map((t) => [t]),
+  },
+  {
+    id: 'mention',
+    fonction: 'mention',
+    enonce: 'Note sur 20 : « très bien » dès 16,\n« bien » dès 14, « assez bien » dès 12, sinon « - ».',
+    depart: signature('function mention(float $note): string'),
+    solution: "function mention(float $note): string\n{\n    return match (true) {\n        $note >= 16 => 'très bien',\n        $note >= 14 => 'bien',\n        $note >= 12 => 'assez bien',\n        default => '-',\n    };\n}",
+    entrees: (tirage) => [16, 15.5, 12, 11.9, entierEntre(tirage, 0, 20)].map((n) => [n]),
+  },
+  {
+    id: 'readonly-copie',
+    fonction: 'resumer',
+    enonce: 'Écris Commande::avecQuantite(), qui renvoie\nune copie : la commande d’origine ne change pas.',
+    depart: "final readonly class Commande\n{\n    public function __construct(\n        public string $boisson,\n        public int $quantite,\n    ) {}\n\n    public function avecQuantite(int $quantite): self\n    {\n        \n    }\n}\n\nfunction resumer(string $boisson, int $avant, int $apres): string\n{\n    $a = new Commande($boisson, $avant);\n    $b = $a->avecQuantite($apres);\n    return \"{$a->quantite} → {$b->quantite} {$b->boisson}\";\n}",
+    solution: "final readonly class Commande\n{\n    public function __construct(\n        public string $boisson,\n        public int $quantite,\n    ) {}\n\n    public function avecQuantite(int $quantite): self\n    {\n        return new self($this->boisson, $quantite);\n    }\n}\n\nfunction resumer(string $boisson, int $avant, int $apres): string\n{\n    $a = new Commande($boisson, $avant);\n    $b = $a->avecQuantite($apres);\n    return \"{$a->quantite} → {$b->quantite} {$b->boisson}\";\n}",
+    entrees: (tirage) => [['café', 1, 2], ['thé', 3, 1], [choisir(tirage, ['moka', 'latte']), entierEntre(tirage, 1, 5), entierEntre(tirage, 6, 9)], ['eau', 0, 0], ['chocolat', 2, 5]],
+  },
+  {
+    id: 'chiffres-romains',
+    fonction: 'enRomain',
+    enonce: 'Écris le nombre (1 à 3999) en chiffres romains.',
+    depart: signature('function enRomain(int $n): string'),
+    solution: "function enRomain(int $n): string\n{\n    $valeurs = [\n        'M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400,\n        'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40,\n        'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1,\n    ];\n    $romain = '';\n    foreach ($valeurs as $symbole => $valeur) {\n        while ($n >= $valeur) {\n            $romain .= $symbole;\n            $n -= $valeur;\n        }\n    }\n    return $romain;\n}",
+    entrees: (tirage) => [4, 9, 14, 2026, entierEntre(tirage, 40, 3999)].map((n) => [n]),
+  },
+  {
+    id: 'anagrammes',
+    fonction: 'sontAnagrammes',
+    enonce: 'Vrai si les deux mots utilisent les mêmes lettres,\nautant de fois chacune (sans tenir compte de la casse).',
+    depart: signature('function sontAnagrammes(string $a, string $b): bool'),
+    solution: "function sontAnagrammes(string $a, string $b): bool\n{\n    $lettres = function (string $mot): array {\n        $tableau = str_split(strtolower($mot));\n        sort($tableau);\n        return $tableau;\n    };\n    return $lettres($a) === $lettres($b);\n}",
+    entrees: (tirage) => melanger(tirage, [['chien', 'niche'], ['Marie', 'aimer'], ['lofi', 'foil'], ['tasse', 'tasses'], ['radio', 'radar'], ['Nuit', 'tuni']]).slice(0, 5),
+  },
+  {
+    id: 'compter-les-mots',
+    fonction: 'motLePlusFrequent',
+    enonce: 'Le mot le plus fréquent de la phrase\n(le premier rencontré en cas d’égalité).',
+    depart: signature('function motLePlusFrequent(string $phrase): string'),
+    solution: "function motLePlusFrequent(string $phrase): string\n{\n    $comptes = array_count_values(explode(' ', $phrase));\n    return array_search(max($comptes), $comptes, true);\n}",
+    entrees: (tirage) => melanger(tirage, ['le café et le thé', 'la pluie la nuit la radio', 'un deux un deux trois', 'lofi lofi pluie', 'seul', 'a b c a b c c']).slice(0, 5).map((p) => [p]),
+  },
+  {
+    id: 'aplatir',
+    fonction: 'aplatir',
+    enonce: 'Aplatis un tableau de tableaux d’un niveau :\n[[1, 2], [3]] → [1, 2, 3].',
+    depart: signature('function aplatir(array $tableaux): array'),
+    solution: 'function aplatir(array $tableaux): array\n{\n    return array_merge(...$tableaux);\n}',
+    entrees: (tirage) => [[[[1, 2], [3]]], [[[], [4]]], [[]], [[tirerListe(tirage, 2, 0, 9), tirerListe(tirage, 3, 0, 9)]], [[['a'], ['b', 'c'], ['d']]]],
+  },
+  {
+    id: 'slug',
+    fonction: 'slug',
+    enonce: 'Transforme un titre en adresse : minuscules ; toute suite\nde caractères hors a-z et 0-9 devient un seul tiret,\nsans tiret au début ni à la fin.',
+    depart: signature('function slug(string $titre): string'),
+    solution: "function slug(string $titre): string\n{\n    $titre = strtolower(trim($titre));\n    $titre = preg_replace('/[^a-z0-9]+/', '-', $titre);\n    return trim($titre, '-');\n}",
+    entrees: (tirage) => melanger(tirage, ['Mon Cafe !', '  Daily PHP 8.5 ', 'La pluie, la nuit', 'lofi--beats', 'Hello World']).map((t) => [t]),
+  },
+  {
+    id: 'parentheses',
+    fonction: 'estEquilibre',
+    enonce: 'Vrai si les parenthèses, crochets et accolades\nsont bien ouverts et fermés dans l’ordre.',
+    depart: signature('function estEquilibre(string $code): bool'),
+    solution: "function estEquilibre(string $code): bool\n{\n    $paires = [')' => '(', ']' => '[', '}' => '{'];\n    $pile = [];\n    foreach (str_split($code) as $c) {\n        if (in_array($c, $paires, true)) {\n            $pile[] = $c;\n        } elseif (isset($paires[$c])) {\n            if (array_pop($pile) !== $paires[$c]) {\n                return false;\n            }\n        }\n    }\n    return $pile === [];\n}",
+    entrees: (tirage) => melanger(tirage, ['f($a[0])', '{[}]', '((x)', 'match ($x) { 1 => [] }', '', ')(']).slice(0, 5).map((c) => [c]),
+  },
 ];
 
 export const MODELES_BUG = [
@@ -298,7 +193,7 @@ export const MODELES_BUG = [
   {
     id: 'bug-premier-pair',
     fonction: 'premierPair',
-    enonce: 'Doit renvoyer le premier nombre pair,\nou null. Ça plante parfois. Corrige.',
+    enonce: 'Doit renvoyer le premier nombre pair, ou null.\nRenvoie parfois null à tort. Corrige.',
     depart: 'function premierPair(array $nombres): ?int\n{\n    $pairs = array_filter(\n        $nombres,\n        fn($n) => $n % 2 === 0,\n    );\n    return $pairs[0] ?? null;\n}',
     solution: 'function premierPair(array $nombres): ?int\n{\n    return array_find($nombres, fn($n) => $n % 2 === 0);\n}',
     entrees: (tirage) => [[[2, 3]], [[1, 4, 6]], [[1, 3, 5]], [tirerListe(tirage, 4, 1, 9).map((n) => n * 2 + 1).concat([entierEntre(tirage, 1, 9) * 2])], [[7, 8]]],
@@ -318,5 +213,53 @@ export const MODELES_BUG = [
     depart: "function boisson(int $heure): string\n{\n    return match (true) {\n        $heure < 12 => 'café',\n        $heure < 17 => 'thé',\n        $heure < 22 => 'tisane',\n    };\n}",
     solution: "function boisson(int $heure): string\n{\n    return match (true) {\n        $heure < 12 => 'café',\n        $heure < 17 => 'thé',\n        $heure < 22 => 'tisane',\n        default => 'eau',\n    };\n}",
     entrees: (tirage) => [8, 13, 20, 23, entierEntre(tirage, 0, 23)].map((h) => [h]),
+  },
+  {
+    id: 'bug-comparaison-souple',
+    fonction: 'estLeCodeSecret',
+    enonce: 'Doit dire si le code saisi est exactement\n« 0e1 ». Il accepte des codes faux. Corrige.',
+    depart: "function estLeCodeSecret(string $code): bool\n{\n    return $code == '0e1';\n}",
+    solution: "function estLeCodeSecret(string $code): bool\n{\n    return $code === '0e1';\n}",
+    entrees: (tirage) => ['0e1', '0', '0e5', '00', choisir(tirage, ['0e9', '0.0', '0E1'])].map((c) => [c]),
+  },
+  {
+    id: 'bug-coalescence',
+    fonction: 'sucres',
+    enonce: 'Doit renvoyer le nombre de sucres demandé,\n2 s’il n’est pas précisé. 0 est faux. Corrige.',
+    depart: "function sucres(array $commande): int\n{\n    return $commande['sucres'] ?: 2;\n}",
+    solution: "function sucres(array $commande): int\n{\n    return $commande['sucres'] ?? 2;\n}",
+    entrees: (tirage) => [[{ sucres: 1 }], [{ sucres: 0 }], [{}], [{ sucres: entierEntre(tirage, 3, 5) }], [{ lait: true }]],
+  },
+  {
+    id: 'bug-reference',
+    fonction: 'doublerPuisLister',
+    enonce: 'Doit doubler chaque nombre puis les lister.\nLe dernier est faux. Corrige.',
+    depart: "function doublerPuisLister(array $nombres): string\n{\n    foreach ($nombres as &$n) {\n        $n *= 2;\n    }\n    $liste = [];\n    foreach ($nombres as $n) {\n        $liste[] = $n;\n    }\n    return implode(',', $liste);\n}",
+    solution: "function doublerPuisLister(array $nombres): string\n{\n    return implode(',', array_map(fn($n) => $n * 2, $nombres));\n}",
+    entrees: (tirage) => [[[1, 2, 3]], [[5, 10]], [tirerListe(tirage, 4, 1, 9)], [[7]], [[0, 1]]],
+  },
+  {
+    id: 'bug-array-search',
+    fonction: 'aLaCarte',
+    enonce: 'Doit dire si la boisson est à la carte.\nLa première boisson n’est jamais trouvée. Corrige.',
+    depart: "function aLaCarte(string $boisson): bool\n{\n    $carte = ['café', 'thé', 'chocolat'];\n    if (array_search($boisson, $carte)) {\n        return true;\n    }\n    return false;\n}",
+    solution: "function aLaCarte(string $boisson): bool\n{\n    $carte = ['café', 'thé', 'chocolat'];\n    return in_array($boisson, $carte, true);\n}",
+    entrees: (tirage) => ['café', 'thé', 'soda', 'chocolat', choisir(tirage, ['café', 'eau'])].map((b) => [b]),
+  },
+  {
+    id: 'bug-prix',
+    fonction: 'prixParPersonne',
+    enonce: 'Doit partager l’addition (en euros) à parts\négales, arrondie au centime. Corrige.',
+    depart: 'function prixParPersonne(float $total, int $personnes): float\n{\n    return intdiv((int) $total, $personnes);\n}',
+    solution: 'function prixParPersonne(float $total, int $personnes): float\n{\n    return round($total / $personnes, 2);\n}',
+    entrees: (tirage) => [[10, 4], [7.5, 2], [20, 3], [entierEntre(tirage, 100, 999) / 10, entierEntre(tirage, 2, 6)], [9.99, 1]],
+  },
+  {
+    id: 'bug-sort',
+    fonction: 'trier',
+    enonce: 'Doit renvoyer les nombres triés du plus petit\nau plus grand. Ça renvoie n’importe quoi. Corrige.',
+    depart: 'function trier(array $nombres): array\n{\n    return sort($nombres);\n}',
+    solution: 'function trier(array $nombres): array\n{\n    sort($nombres);\n    return $nombres;\n}',
+    entrees: (tirage) => [[[3, 1, 2]], [[]], [tirerListe(tirage, 5, -9, 9)], [[1]], [[5, 5, 1]]],
   },
 ];

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { lireLesResultats, MARQUE_DES_RESULTATS, programmeDeTest, sortieDuVisiteur } from '../src/scene/tests-php.js';
-import donnees from '../src/data/defis.json';
 
 const defi = { fonction: 'double', tests: [{ entree: [2], attendu: '4' }, { entree: ["l'été"], attendu: '"x"' }] };
 
@@ -32,23 +31,5 @@ describe('lanceur de tests PHP', () => {
 
   it('ne réussit rien sans résultats (erreur fatale avant le lanceur)', () => {
     expect(lireLesResultats('Fatal error: syntax error', defi)).toMatchObject({ reussis: 0, total: 2 });
-  });
-});
-
-describe('défis interactifs générés', () => {
-  const interactifs = donnees.defis.filter((d) => d.famille === 'fonction' || d.famille === 'bug');
-
-  it('alternent les familles : affiche, fonction, affiche, bug', () => {
-    expect(donnees.defis.slice(0, 8).map((d) => d.famille)).toEqual(['affiche', 'fonction', 'affiche', 'bug', 'affiche', 'fonction', 'affiche', 'bug']);
-  });
-
-  it('ont un énoncé, un code de départ qui tient sur l’écran, une solution et 5 tests avec leurs attendus', () => {
-    expect(interactifs.length).toBeGreaterThan(150);
-    for (const d of interactifs) {
-      for (const texte of [d.enonce, d.depart]) for (const ligne of texte.split('\n')) expect(ligne.length).toBeLessThanOrEqual(48);
-      expect(d.solution).toContain(`function ${d.fonction}(`);
-      expect(d.tests).toHaveLength(5);
-      for (const test of d.tests) expect(() => JSON.parse(test.attendu)).not.toThrow();
-    }
   });
 });

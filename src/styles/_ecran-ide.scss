@@ -4,7 +4,6 @@ $ide-barre: #2b2d30;
 $ide-bordure: #393b40;
 $ide-texte: #bcbec4;
 $ide-discret: #6f737a;
-$ide-chaine: #6aab73;
 $ide-accent: #3574f0;
 $ide-sur-accent: #ffffff;
 $ide-succes: #5fb865;
@@ -104,8 +103,7 @@ $ide-erreur: #f75464;
   color: $ide-texte;
 }
 
-.ide__bouton,
-.ide__champ {
+.ide__bouton {
   margin: 0;
   border: 1px solid $ide-bordure;
   border-radius: 4px;
@@ -144,26 +142,6 @@ $ide-erreur: #f75464;
   border-color: $ide-accent;
   background: $ide-accent;
   color: $ide-sur-accent;
-}
-
-.ide__reponse {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  &[hidden] {
-    display: none;
-  }
-}
-
-.ide__invite {
-  color: $ide-discret;
-}
-
-.ide__champ {
-  width: 22ch;
-  background: $ide-fond;
-  font-size: 16px;
 }
 
 .ide__enonce {
@@ -244,15 +222,6 @@ $ide-erreur: #f75464;
   &[hidden] {
     display: none;
   }
-
-  code {
-    font: inherit;
-    color: $ide-chaine;
-  }
-}
-
-.ide__explication {
-  color: $ide-texte;
 }
 
 .ide__etat {
@@ -280,8 +249,7 @@ $ide-erreur: #f75464;
     }
   }
 
-  .ide__bouton,
-  .ide__champ {
+  .ide__bouton {
     min-height: 44px;
   }
 }
