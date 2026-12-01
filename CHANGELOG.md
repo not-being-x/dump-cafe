@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.3.0] - 2026-12-01
+
+### Nouveautés
+
+- **laptop** : faire défiler le code sur l'écran (7ca3a06)
+
 ## [1.2.0] - 2026-12-01
 
 ### Nouveautés
