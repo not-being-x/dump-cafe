@@ -2,6 +2,22 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.1.0] - 2026-12-01
+
+### Nouveautés
+
+- **tableau** : ouvrir le tableau noir en page de démarrage (horloge, recherche, favoris, AniList) (25bc171)
+
+### Documentation
+
+- **deploiement** : noter la mise en ligne sur var-dump.dev (29144a5)
+
+### Maintenance
+
+- **code** : retirer les commentaires inutiles du PHP, de la CI et des tests (6cc72e4)
+- **code** : retirer les commentaires inutiles du JavaScript (c02d59d)
+- **code** : retirer les commentaires inutiles du balisage et des styles (ec87a34)
+
 ## [1.0.0] - 2026-12-01
 
 ### Maintenance
