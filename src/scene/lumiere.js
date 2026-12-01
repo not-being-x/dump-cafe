@@ -4,23 +4,42 @@ import { couleurEnZones } from './tramage.js';
 
 export { LAMPE, LUMIERE };
 
+const DEMI_LARGEURS_DE_L_ABAT_JOUR = [3, 5, 6, 7, 8, 8, 9];
+const DECALAGES_DE_LA_TIGE = [0, 0, -1, -1, -2, -2, -3, -4, -3, -3, -2, -2, -1, -1, 0, 0];
+
 export function formesDeLaLampe(composition = PAYSAGE) {
   const { x, abatJourY, abatJourHauteur, ampouleY, socleY } = composition.lampe;
-  const marches = Array.from({ length: abatJourHauteur }, (_, rang) => {
-    const demiLargeur = 3 + rang;
-    return { x: x - demiLargeur, y: abatJourY + rang, largeur: 2 * demiLargeur + 1, hauteur: 1, couleur: 'bois' };
+  const abatJour = DEMI_LARGEURS_DE_L_ABAT_JOUR.slice(0, abatJourHauteur).flatMap((demiLargeur, rang) => {
+    const y = abatJourY + rang;
+    const rangee = [
+      { x: x - demiLargeur, y, largeur: 2 * demiLargeur + 1, hauteur: 1, couleur: 'bois' },
+      { x: x + demiLargeur, y, largeur: 1, hauteur: 1, couleur: 'vieux-rose' },
+    ];
+    if (rang >= 1 && rang <= 3) rangee.push({ x: x - demiLargeur, y, largeur: 1, hauteur: 1, couleur: 'ambre' });
+    return rangee;
   });
   const demiBase = 2 + abatJourHauteur;
+  const debutDeLaTige = ampouleY + 2;
+  const tige = DECALAGES_DE_LA_TIGE.slice(0, socleY - debutDeLaTige).map((decalage, rang) => ({
+    x: x + decalage,
+    y: debutDeLaTige + rang,
+    largeur: 1,
+    hauteur: 1,
+    couleur: 'encre',
+  }));
+  const coude = DECALAGES_DE_LA_TIGE.indexOf(Math.min(...DECALAGES_DE_LA_TIGE));
   return [
     { x: x - 1, y: abatJourY - 1, largeur: 3, hauteur: 1, couleur: 'bois' },
-    ...marches,
+    ...abatJour,
     { x: x - demiBase, y: abatJourY + abatJourHauteur - 1, largeur: 2 * demiBase + 1, hauteur: 1, couleur: 'orange' },
-    { x, y: ampouleY + 2, largeur: 1, hauteur: socleY - (ampouleY + 2), couleur: 'encre' },
+    ...tige,
+    { x: x - 4, y: debutDeLaTige + coude - 1, largeur: 2, hauteur: 2, couleur: 'bois' },
     { x: x - 2, y: ampouleY, largeur: 5, hauteur: 1, couleur: 'ambre' },
     { x: x - 1, y: ampouleY, largeur: 3, hauteur: 2, couleur: 'creme' },
     { x: x - 6, y: socleY, largeur: 13, hauteur: composition.yDuPlateau - socleY, couleur: 'encre' },
     { x: x - 6, y: socleY, largeur: 13, hauteur: 1, couleur: 'ardoise' },
     { x: x - 6, y: socleY, largeur: 2, hauteur: 1, couleur: 'orange' },
+    { x: x + 3, y: socleY - 1, largeur: 2, hauteur: 1, couleur: 'rouge' },
   ];
 }
 
