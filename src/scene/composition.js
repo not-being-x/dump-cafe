@@ -198,6 +198,36 @@ function rangeesDuMur(yDuPlateau) {
   ]);
 }
 
+function formesDeLEtagere({ x, y }) {
+  const console = (xDuMontant, sens, couleur) =>
+    [5, 4, 3, 2, 1, 1].map((largeur, rang) => ({
+      x: sens > 0 ? xDuMontant : xDuMontant - largeur + 1,
+      y: y + 4 + rang,
+      largeur,
+      hauteur: 1,
+      couleur,
+    }));
+  return [
+    { x, y, largeur: LARGEUR_DE_L_ETAGERE, hauteur: 4, couleur: 'vieux-rose' },
+    { x, y, largeur: 10, hauteur: 4, couleur: 'bois' },
+    { x, y: y + 3, largeur: LARGEUR_DE_L_ETAGERE, hauteur: 1, couleur: 'prune' },
+    { x: x + 2, y: y + 4, largeur: LARGEUR_DE_L_ETAGERE - 4, hauteur: 1, couleur: 'prune', motif: 'damier' },
+    ...console(x + 6, 1, 'bois'),
+    ...console(x + 81, -1, 'vieux-rose'),
+  ];
+}
+
+export function livresSurLEtagere({ x, y }) {
+  return [
+    { x: x + 76, y: y - 2, largeur: 10, couleur: 'rouge' },
+    { x: x + 76, y: y - 4, largeur: 9, couleur: 'sarcelle' },
+    { x: x + 77, y: y - 6, largeur: 8, couleur: 'bois' },
+  ].flatMap((livre) => [
+    { ...livre, hauteur: 2 },
+    { x: livre.x + livre.largeur - 1, y: livre.y, largeur: 1, hauteur: 2, couleur: livre.couleur === 'bois' ? 'vieux-rose' : 'bois' },
+  ]);
+}
+
 function grainDuCadre({ x, y, largeur, hauteur }) {
   return [
     ...[14, 37, 61].map((dx) => ({ x: x + dx, y: y - 1, largeur: 3, hauteur: 1, couleur: 'prune' })),
@@ -262,10 +292,8 @@ export function composer(parametres) {
 
     ...decaler(PLANTE_DE_REFERENCE, xDeLaPlante - X_DE_REFERENCE_DE_LA_PLANTE, yDuPlateau - PLATEAU_DE_REFERENCE_DE_LA_PLANTE),
 
-    { x: etagere.x, y: etagere.y, largeur: LARGEUR_DE_L_ETAGERE, hauteur: 4, couleur: 'vieux-rose' },
-    { x: etagere.x, y: etagere.y, largeur: 10, hauteur: 4, couleur: 'bois' },
-    { x: etagere.x + 6, y: etagere.y + 4, largeur: 3, hauteur: 5, couleur: 'bois' },
-    { x: etagere.x + 79, y: etagere.y + 4, largeur: 3, hauteur: 5, couleur: 'vieux-rose' },
+    ...formesDeLEtagere(etagere),
+    ...livresSurLEtagere(etagere),
 
     ...cadreAutourDe(cadreDuTableau, 2, 'vieux-rose'),
     { x: cadreDuTableau.x - 2, y: cadreDuTableau.y - 2, largeur: 2, hauteur: cadreDuTableau.hauteur + 4, couleur: 'bois' },

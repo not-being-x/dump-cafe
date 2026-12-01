@@ -5,7 +5,7 @@ import { flaqueSurLePlateau, formesDeLaLampe, niveauDeLumiere, pixelsDeLaLumiere
 import { genererExterieur, rectanglesDansLOrdre } from '../src/scene/exterieur.js';
 import { PALETTE } from '../src/scene/palette.js';
 import { largeurDuTexte } from '../src/scene/texte.js';
-import { rectangleDuRebordDuTableau } from '../src/scene/composition.js';
+import { livresSurLEtagere, rectangleDuRebordDuTableau } from '../src/scene/composition.js';
 
 const estEntier = (r) => [r.x, r.y, r.largeur, r.hauteur].every(Number.isInteger);
 const estDans = (r, cadre) => r.x >= cadre.x && r.y >= cadre.y && r.x + r.largeur <= cadre.x + cadre.largeur && r.y + r.hauteur <= cadre.y + cadre.hauteur;
@@ -157,5 +157,25 @@ describe.each(Object.values(COMPOSITIONS))('rebord du tableau, composition $nom'
       rebord.y + rebord.hauteur + 2 <= abatJour.y;
     expect(separesDe2px).toBe(true);
     expect(rebord.y + rebord.hauteur).toBeLessThanOrEqual(composition.yDuPlateau - 2);
+  });
+});
+
+describe.each([
+  [COMPOSITIONS.paysage, { x: 222, y: 44 }],
+  [COMPOSITIONS.portrait, { x: 4, y: 140 }],
+])('livres de l’étagère, composition %#', (composition, etagere) => {
+  const livres = livresSurLEtagere(etagere);
+  const horloge = composition.objets.find((o) => o.id === 'horloge');
+  const minuteur = composition.minuteur;
+
+  it('pose la pile sur la planche, à 2 px au moins de l’horloge et sous le minuteur', () => {
+    expect(Math.max(...livres.map((l) => l.y + l.hauteur))).toBe(etagere.y);
+    for (const livre of livres) {
+      expect(livre.x).toBeGreaterThanOrEqual(horloge.x + horloge.largeur + 2);
+      expect(livre.x + livre.largeur).toBeLessThanOrEqual(etagere.x + 88);
+      const sousLeMinuteur = livre.y >= minuteur.y + 6;
+      const aCoteDuMinuteur = livre.x + livre.largeur <= minuteur.x - 2 || livre.x >= minuteur.x + minuteur.largeurMaximaleInterface / 2;
+      expect(sousLeMinuteur || aCoteDuMinuteur).toBe(true);
+    }
   });
 });
