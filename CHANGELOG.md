@@ -2,6 +2,13 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [0.5.0] - 2026-12-01
+
+### Nouveautés
+
+- **bonus** : mettre un petit lien GitHub en haut à gauche et lancer PHP avec npm run dev (6e42058)
+- **bonus** : servir des cafés à tous sur une ardoise du comptoir et accrocher le logo GitHub au mur (37fb4dc)
+
 ## [0.4.0] - 2026-12-01
 
 ### Nouveautés
