@@ -1,6 +1,6 @@
 # dump-cafe — contexte du projet
 
-Site perso et projet fun de Romain, hébergé sur **var-dump.dev** (alwaysdata). Un **café de nuit en pixel art** : on y pose son navigateur pour travailler au calme, vue sur une rue de nuit sous la pluie, musique lofi, tasse fumante. Pas de visée commerciale ni de SEO.
+Site perso et projet fun de Romain, en ligne sur **https://var-dump.dev** (alwaysdata, offre Plus) depuis la 1.0.0. Un **café de nuit en pixel art** : on y pose son navigateur pour travailler au calme, vue sur une rue de nuit sous la pluie, musique lofi, tasse fumante. Pas de visée commerciale ni de SEO.
 La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 
 ## Où trouver quoi
@@ -93,19 +93,19 @@ tests/                       Vitest (logique pure)
 6. Tasse fumante (**vapeur faite**), laptop et tableau noir « fermé pour travaux »
 7. Petits bonus (**faits** : lien GitHub, cafés servis sur l'ardoise) → 0.5.0
 8. Mobile portrait (**fait**) → 0.6.0
-9. Mise en ligne sur var-dump.dev → 1.0.0
+9. Mise en ligne sur var-dump.dev → 1.0.0 (**faite** le 01/12/2026 : https://var-dump.dev)
 
 Après : pluie enrichie, V2 (page de démarrage via le tableau noir, AniList), V3 Daily PHP (pas décidée).
 
 ## Questions ouvertes (à demander à Romain, ne pas inventer)
 
-Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : le minuteur oublié pendant une longue absence (étape 5), Safari (Opus, Vorbis, WebGL) avant la mise en ligne. Une réponse s'enregistre avec le skill `trancher`.
+Liste complète et étape bloquée : `docs/questions-ouvertes.md`. Les plus proches : le minuteur oublié pendant une longue absence (étape 5), Daily PHP (V3). Une réponse s'enregistre avec le skill `trancher`.
 
 ## Versions et CI
 
 - Branches : `dev` (travail) et `prod` (releases). Commits en Conventional Commits : type anglais, description française (`feat(pluie): animer la pluie sur le canvas`).
 - SemVer : 0.1.0 à la première release (le socle), 1.0.0 à la mise en ligne sur var-dump.dev. `npm run release:patch|minor|major` sur `prod` uniquement, puis ramener le commit de release sur `dev` (`git merge --ff-only prod`).
-- CI : `dev` → validate + build ; `prod`/PR → + test (Vitest, test de fumée) ; tag → + GitHub Release, déploiement rsync sur alwaysdata (lien `current`), vérification, rollback. Déploiement sauté tant que les secrets manquent (décision 0002).
+- CI : `dev` → validate + build ; `prod`/PR → + test (Vitest, test de fumée) ; tag → + GitHub Release, déploiement rsync sur alwaysdata (`/home/vardump/dump-cafe`, hors de `www/`, lien `current`), vérification sur https://var-dump.dev, rollback. Secrets de déploiement dans l'environnement `production`, réservé aux tags `v*.*.*` (précision du 01/12/2026 dans la décision 0002).
 - **Claude ne commite et ne pousse jamais** : il donne à Romain les commandes à taper et un message de commit d'une ligne.
 - `npm run validate` et `npm test` avant de pousser. Détail : `.claude/rules/git-et-versions.md`.
 

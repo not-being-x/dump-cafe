@@ -29,6 +29,14 @@ Romain utilise déjà dans rp-one-piece : branches `dev`/`prod`, SemVer, CHANGEL
 - Côté alwaysdata : site de type PHP, racine `DEPLOY_PATH/current`.
 - Le passage à var-dump.dev ne change que `SITE_URL` et le site alwaysdata (offre Plus, HTTPS imposé par le `.dev`).
 
+## Précision du 01/12/2026 : mise en ligne
+
+- Valeurs réelles : `DEPLOY_PATH=/home/vardump/dump-cafe`, **hors de `www/`** (le site par défaut `vardump.alwaysdata.net` sert `www/` et aurait exposé `donnees/` et les anciennes versions) ; racine du site alwaysdata `dump-cafe/current` ; `SITE_URL=https://var-dump.dev` (variable du dépôt).
+- Les secrets `HOST`, `USER`, `SSH_KEY`, `SSH_KNOWN_HOSTS` et `DEPLOY_PATH` vivent dans l'**environnement `production`**, réservé aux tags `v*.*.*` : un workflow d'une autre branche ne peut pas lire la clé. Le job de rollback tourne dans cet environnement.
+- Clé SSH ed25519 dédiée au déploiement ; `SSH_KNOWN_HOSTS` obligatoire (plus de `ssh-keyscan` à l'aveugle).
+- Premier déploiement : pas de `--link-dest` tant qu'aucune version n'est en ligne, et rien à restaurer en cas d'échec (une correction part dans la version suivante). Redéployer la version en ligne est refusé ; l'élagage des anciennes versions se fait par numéro de version, à part.
+- Pas de déploiement sans `SITE_URL` (ni vérification ni rollback possibles sinon).
+
 ## Options écartées
 
 - Clone Git sur le serveur : le serveur aurait besoin de Node pour construire.

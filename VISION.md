@@ -66,17 +66,16 @@ Un défi PHP court par jour (format Wordle), ouvert depuis le laptop :
 
 ### Mobile (portrait)
 Composition dédiée (environ 180 × 320) qui réutilise les mêmes sprites :
-- Fenêtre en hauteur sur la moitié haute.
-- Table, tasse, laptop et plante en bas.
-- Étagère et tableau noir retirés : radio, minuteur et liens regroupés dans une **barre de contrôle** en bas, avec de gros boutons pixel art.
-- Bascule entre les deux scènes via media query sur l'orientation.
+- Fenêtre en hauteur sur le haut de l'écran.
+- Étagère (radio, horloge) et tableau noir au milieu, table, tasse, laptop et plante en bas.
+- Pas de barre de contrôle : les objets restent la commande, avec un appui long pour les réglages (tranché le 01/12/2026, décision 0014).
+- Bascule entre les deux scènes selon la taille de l'écran, sans recharger la page.
 
 ## Hébergement et déploiement
 
 - **alwaysdata**, compte `vardump`.
-- Développement sur `vardump.alwaysdata.net` (offre Free : pas de domaine personnalisé pour les sites).
-- Passage à l'offre **Plus** au moment de la mise en ligne pour brancher `var-dump.dev`.
-- Site de type **PHP** (sert aussi les fichiers statiques), dossier racine dédié dans `~/www/`.
+- Offre **Plus** : en ligne sur `https://var-dump.dev` depuis le 01/12/2026 (version 1.0.0).
+- Site de type **PHP** (sert aussi les fichiers statiques), dossier dédié `~/dump-cafe/`, hors de `~/www/` (tranché le 01/12/2026).
 - Déploiement du build Astro (`dist/`) en **SSH** (`rsync`, `scp` ou clone Git sur le serveur).
 - Le **.dev impose le HTTPS** (certificat Let's Encrypt géré par alwaysdata).
 

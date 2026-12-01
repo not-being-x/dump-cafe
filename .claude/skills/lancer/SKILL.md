@@ -116,6 +116,13 @@ Une trame « Tester … (étape N) » s'ajoute ici à chaque fin d'étape (skill
 7. Lecteur d'écran : « Radio », l'aide (stations, morceau suivant, volume), puis « Station : lofi. Crescent Moon, par Purrple Cat », « Volume 3 sur 5 ».
 8. Écouter : boucle de pluie sans couture, enchaînement des morceaux, équilibre pluie et musique (`PART_DE_LA_MUSIQUE` dans `src/scene/radio.js` ; la pluie garde toujours son volume).
 
+### Vérifier le site en ligne (étape 9)
+
+1. `gh run list --limit 5` : le run du tag `vX.Y.Z` doit être vert jusqu'à Verify (le push sur `dev` ne fait que validate et build, c'est normal).
+2. `curl -s https://var-dump.dev/version.txt` donne la version publiée ; `/coffee` répond 418, `/cafes` le total, `/.htaccess` 403.
+3. `curl -sI https://var-dump.dev/` : `strict-transport-security`, `x-content-type-options`, `x-frame-options`, `referrer-policy`, `permissions-policy`, pas de `x-powered-by`.
+4. Sur le serveur (`ssh vardump@ssh-vardump.alwaysdata.net`) : `readlink ~/dump-cafe/current` pointe sur la version, `ls -la ~/dump-cafe/donnees` (fichiers en 600).
+
 ### Tester le mobile (étape 8)
 
 1. Chrome DevTools, barre d'appareils (Ctrl/Cmd + Maj + M), iPhone 14 : composition portrait (`document.documentElement.dataset.composition`), facteur 2, interface fine nette. Tourner l'appareil : la scène de bureau ; la musique et le minuteur continuent.

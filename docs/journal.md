@@ -2,6 +2,27 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 01/12/2026 — Étape 9 : en ligne sur var-dump.dev (1.0.0)
+
+**Fait**
+
+- Offre Plus d'alwaysdata ; `var-dump.dev` géré par les DNS d'alwaysdata, HTTP → HTTPS, certificat Let's Encrypt ; site PHP 8.5, racine `dump-cafe/current`.
+- Clé SSH ed25519 dédiée au déploiement (une première clé, collée par erreur dans la conversation, a été supprimée et remplacée avant tout usage).
+- Revue `auditeur-securite` de la chaîne de déploiement, suivie :
+  - dossier du site sorti de `www/` (le site par défaut l'aurait servi, données du compteur comprises) ;
+  - secrets dans l'environnement `production`, réservé aux tags `v*.*.*`, rollback dans cet environnement ;
+  - `SSH_KNOWN_HOSTS` obligatoire, version validée avant d'aller sur le serveur, redéploiement de la version en ligne refusé, élagage à part et par numéro de version, droits fixes (750/640), `SITE_URL` obligatoire pour déployer, pas de chemin dans le résumé, checkouts sans jeton, action de release épinglée sur un commit ;
+  - `.htaccess` : HSTS (un an), `X-Powered-By` retiré.
+- Premier déploiement : pas de `--link-dest` tant qu'aucune version n'est en ligne.
+- Release 1.0.0 : Validate, Build, Test, GitHub Release, Deploy et Verify verts.
+- Vérifié en ligne : `/` 200, `/coffee` 418, `/cafes` et `/version.txt` (1.0.0), `/.htaccess` 403, café refusé hors du site (403), données du compteur introuvables par `vardump.alwaysdata.net` (404), en-têtes de sécurité, effets WebGL, console sans erreur ; premier café servi (`cafes.json` et `sel` en 600 dans `donnees/`) ; `REMOTE_ADDR` est bien l'adresse du visiteur ; Romain a testé sur iPhone (Safari) : rien à redire.
+
+**Reste**
+
+- Sprites définitifs (Aseprite) à la place des rectangles, au fil de l'eau.
+- V2 : le tableau noir (page de démarrage) ; V3 : Daily PHP, pas encore décidé.
+- Facultatif : restreindre la clé de déploiement (`restrict`) dans `authorized_keys`, politique CSP.
+
 ## 01/12/2026 — Étape 8 : le café sur téléphone
 
 **Fait**

@@ -15,7 +15,7 @@ Les étapes, dans l'ordre. Chaque étape se clôt avec le skill `fin-etape` ; ce
 | 6 | Tasse et objets en travaux | Vapeur animée (**faite** en WebGL, décision 0010) ; laptop et tableau noir « fermé pour travaux » au survol (déjà en place) | — | en partie faite |
 | 7 | Petits bonus | Petit lien GitHub en haut à gauche de l’écran (`rel="me"`, décision 0013) ; tasse active : cafés servis à tous, total sur une ardoise du comptoir, compteur en PHP dans un fichier plat hors des versions (décision 0011), vapeur ravivée | 0.5.0 | fait |
 | 8 | Mobile portrait | Composition portrait 180 × 320 des mêmes sprites, choisie selon l'écran et changée sans rechargement ; tap immédiat, appui long pour les commandes secondaires (volume, morceau suivant, crédits, remise à zéro) ; crédits accessibles au toucher (décision 0014) | 0.6.0 | fait |
-| 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement, sprites définitifs | 1.0.0 | à faire |
+| 9 | Mise en ligne | Offre Plus, var-dump.dev en HTTPS, secrets de déploiement dans l'environnement `production`, dossier hors de `www/`, déploiement et vérification par la CI ; sprites définitifs (Aseprite) reportés après la V1 | 1.0.0 | fait, en ligne le 01/12/2026 |
 
 Les sprites dessinés à la main remplacent les rectangles au fil des étapes, sans attendre l'étape 9.
 

@@ -10,14 +10,13 @@ Une question tranchée est cochée avec la date et la réponse, puis reportée d
 
 | Question | Bloque |
 | --- | --- |
-| Nom du dossier du site sur alwaysdata (`DEPLOY_PATH`, ex. `~/www/dump-cafe`) et version PHP du site | É9 (déploiement) |
-| Quand passer à l'offre Plus pour brancher var-dump.dev ? | É9 |
 | Pomodoro resté en marche pendant une longue absence (des heures, des jours) : il se rattrape et sonne au retour ; le remettre plutôt à l'arrêt au-delà d'un tour complet (2 h 10) ? | É5 (finition) |
 | Daily PHP (V3) : on le fait ? | après V1 |
-| La pluie enregistrée est en Ogg **Vorbis** (fichier Freesound, copié sans réencodage) : Safari ne la décode peut-être pas et jouerait alors la pluie générée de repli ; la musique est en Opus (`.opus`), que Safari pourrait aussi refuser (la station lofi s'arrête alors proprement). Fournir aussi des `.m4a` (AAC) ? À vérifier sur un Safari réel. | É9 (mise en ligne) |
 
 ## Tranchées
 
+- [x] 01/12/2026 — Hébergement : offre **Plus** d'alwaysdata prise, site en ligne sur https://var-dump.dev (1.0.0). `DEPLOY_PATH` = `/home/vardump/dump-cafe`, **hors de `www/`** (servi par le site par défaut `vardump.alwaysdata.net`, qui aurait exposé les données du compteur) ; racine du site `dump-cafe/current` ; PHP 8.5 (la version de la CI).
+- [x] 01/12/2026 — Safari : testé par Romain sur iPhone, rien à redire (pluie, lofi, WebGL, toucher) ; pas besoin de fichiers AAC.
 - [x] 01/12/2026 — `rel="me"` : pas de Mastodon ; lien vers le GitHub de Romain (`https://github.com/not-being-x`), en petit logo en haut à gauche de l'écran, hors de la scène (décision [0013](decisions/0013-lien-github-hors-de-la-scene.md)), après plusieurs essais dans la scène, et en `<link rel="me">`.
 - [x] 01/12/2026 — Compteur de cafés : un clic sur la tasse sert un café, total commun à tous les visiteurs, toujours visible sur une ardoise du comptoir, fichier plat hors de la racine web et hors des versions (décision [0011](decisions/0011-compteur-de-cafes-en-fichier-plat.md)).
 - [x] 01/12/2026 — Durées du Pomodoro et signal de fin : 25 min de travail, 5 min de pause, pause longue de 15 min tous les 4 cycles, fixes en V1, enchaînés seuls ; à la fin d'une phase, une **clochette de porte de café** (comme quelqu'un qui entre). Romain garde la clochette générée en Web Audio (pas de fichier, pas de crédit).
