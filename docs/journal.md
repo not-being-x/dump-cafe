@@ -2,6 +2,15 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 03/12/2026 — Ligatures coupées, AniList, CSP
+
+**Fait**
+
+- IDE : ligatures de JetBrains Mono coupées (`=>`, `<=>`, `!==` tels qu'on les tape), à la demande de Romain.
+- Tableau : pseudo AniList `notBeingX` ; vérifié en local, trois séries en cours remontent.
+- CSP (décision 0020) dans `public/.htaccess`, testée sous l'en-tête exact (serveur Node local) : aucune violation sur la scène, la radio, l'horloge, la tasse, le tableau et l'IDE avec PHP ; la vérification en ligne l'exige.
+- `restrict` sur la clé de déploiement : commandes données à Romain, à poser lui-même sur alwaysdata.
+
 ## 01/12/2026 — Défis seulement interactifs, 30 modèles, CI sans scripts d'installation
 
 **Fait**

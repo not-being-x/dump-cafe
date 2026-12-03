@@ -42,6 +42,15 @@ if [ "$code_anilist" != "200" ] && [ "$code_anilist" != "503" ]; then
   exit 1
 fi
 
+if [ -n "${EXIGER_CSP:-}" ]; then
+  csp_attendue=$(sed -n 's/^[[:space:]]*Header always set Content-Security-Policy "\(.*\)"$/\1/p' public/.htaccess)
+  lignes_csp=$(curl -fsSI --max-time 15 "$BASE_URL/" | tr -d '\r' | grep -i '^content-security-policy:' || true)
+  if [ -z "$csp_attendue" ] || [ "$(printf '%s\n' "$lignes_csp" | grep -c .)" != "1" ] || [ "${lignes_csp#*: }" != "$csp_attendue" ]; then
+    echo "::error::La Content-Security-Policy en ligne n'est pas exactement celle de public/.htaccess : « $lignes_csp »"
+    exit 1
+  fi
+fi
+
 moteur_php=$(curl -s --max-time 15 -o /dev/null -w '%{http_code} %{content_type}' "$BASE_URL/php-wasm/PhpWeb.mjs")
 case "$moteur_php" in
   200\ *javascript*) ;;
