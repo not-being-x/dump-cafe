@@ -2,6 +2,16 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.9.0] - 2026-12-03
+
+### Nouveautés
+
+- **laptop** : ajouter 20 modèles de défis et une difficulté qui monte dans la semaine (a0b38ca)
+
+### Documentation
+
+- **ci** : noter le durcissement de l'accès SSH (6040cf2)
+
 ## [1.8.0] - 2026-12-03
 
 ### Nouveautés
