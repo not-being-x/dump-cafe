@@ -2,6 +2,12 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.10.0] - 2026-12-03
+
+### Nouveautés
+
+- **scene** : utiliser la tasse de café comme favicon (c8a9c3f)
+
 ## [1.9.0] - 2026-12-03
 
 ### Nouveautés
