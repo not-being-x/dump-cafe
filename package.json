@@ -2,6 +2,7 @@
   "name": "dump-cafe",
   "version": "1.10.0",
   "private": true,
+  "license": "MIT",
   "description": "Un café de nuit en pixel art pour travailler au calme sous la pluie : var-dump.dev",
   "type": "module",
   "engines": {

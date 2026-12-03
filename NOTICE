@@ -1,0 +1,24 @@
+dump-cafe
+Copyright (c) 2026 not-being-x. The project's own code and content are
+licensed under the MIT license (see LICENSE).
+
+Third-party files keep their own licenses and are NOT covered by the MIT
+license:
+
+- music and ambient sounds (public/audio/): CC0 1.0 or CC BY 4.0. The CC BY
+  tracks and the rain recording must keep a visible credit (author, source,
+  license, modifications): it is shown by the radio in the scene
+  (src/components/objets/Radio.astro, src/scene/musique.js). Keep it in forks.
+- fonts (src/assets/polices/): SIL Open Font License 1.1 (OFL-*.txt).
+- GitHub logo (Octicons "mark-github", src/components/LienGithub.astro):
+  MIT, Copyright (c) GitHub, Inc.; the logo is a GitHub trademark.
+- EQUPIX 15 palette by Night (src/styles/_palette.scss): no published
+  license, credited as a courtesy.
+- PHP WebAssembly engine copied at build time (php-wasm: Apache-2.0;
+  Emscripten glue: MIT; PHP: PHP License 4 and Zend Engine License 3.0;
+  Lexbor: Apache-2.0; libbcmath: LGPL-2.1; other bundled components listed
+  in README.REDIST.BINS; texts in licences/php-wasm/).
+- CodeMirror and Lezer packages (MIT, notices generated at build time in
+  /licences-ide.txt).
+
+Each one, with its author, source and license, is listed in docs/credits.md.
