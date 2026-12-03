@@ -64,7 +64,12 @@ const theme = EditorView.theme(
   {
     '&': { height: '100%', color: c.texte, backgroundColor: c.fond, fontSize: 'var(--taille-du-code, 13px)' },
     '&.cm-focused': { outline: 'none' },
-    '.cm-scroller': { fontFamily: "'JetBrains Mono', ui-monospace, monospace", lineHeight: '1.6' },
+    '.cm-scroller': {
+      fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+      fontVariantLigatures: 'none',
+      fontFeatureSettings: '"liga" 0, "calt" 0',
+      lineHeight: '1.6',
+    },
     '.cm-content': { caretColor: c.curseur, padding: '6px 0' },
     '.cm-cursor, .cm-dropCursor': { borderLeftColor: c.curseur, borderLeftWidth: '2px' },
     '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': { backgroundColor: c.selection },

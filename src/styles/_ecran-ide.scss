@@ -40,6 +40,8 @@ $ide-erreur: #f75464;
   background: $ide-fond;
   color: $ide-texte;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
   font-size: 13px;
   line-height: 1.5;
   image-rendering: auto;
