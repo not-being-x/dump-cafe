@@ -2,6 +2,14 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 03/12/2026 — Favicon en tasse de café
+
+**Fait**
+
+- Demande de Romain : la tasse de la scène en favicon.
+- Générée au build depuis la grille de la tasse (`pixelsDuFavicon`, sans la couche « café servi », deux filets de vapeur fixes) : `favicon.ico` (16, 32 et 48 px en PNG), `favicon.svg` (net à toutes les tailles), `apple-touch-icon.png` (180 px sur fond `encre`, iOS remplissant la transparence en noir).
+- Encodage PNG et ICO sans dépendance (`src/construction/icones.js`, `CompressionStream`) ; seule source : si la tasse change, le favicon suit.
+
 ## 03/12/2026 — 20 nouveaux modèles, difficulté dans la semaine
 
 **Fait**

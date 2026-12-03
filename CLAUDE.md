@@ -42,6 +42,7 @@ La vision complète est dans `VISION.md` (texte de Romain, fait foi).
 ```text
 src/pages/index.astro        la page unique
 src/pages/version.txt.js     /version.txt, lu par la CI après déploiement
+src/pages/favicon.ico.js, favicon.svg.js, apple-touch-icon.png.js  icônes générées au build depuis la tasse de la scène (src/scene/favicon.js, encodage PNG et ICO dans src/construction/icones.js)
 src/scene/                   données et logique pure : tableau.js (favoris, heure, progression), composition.js (composer, PAYSAGE, PORTRAIT), placement.js (placer), appui-long.js, pomodoro.js (minuteur), cafes.js (compteur), musique.js (MORCEAUX, stations, file de lecture), texte.js (largeurs Silkscreen), palette.js, disposition.js (FENETRE, MUR, TABLE, DECOR, OBJETS), exterieur.js (ville générée), pluie.js (deux couches), lumiere.js (lampe, cône et lueur), formes.js (dessinDepuisGrille, ellipses, trapèzes, ombre en diagonale en motifs SVG), tramage.js, tirage.js
 src/components/Scene.astro   la scène et ses calques
 src/components/Rectangles.astro  rectangles de la palette en SVG net (formes provisoires)
