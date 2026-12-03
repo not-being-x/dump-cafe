@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/_commun.php';
 
 // Pseudo AniList public de Romain ; vide, le tableau affiche « rien en cours ».
-const PSEUDO_ANILIST = '';
+const PSEUDO_ANILIST = 'notBeingX';
 
 const ADRESSE_DE_L_API = 'https://graphql.anilist.co';
 const SECONDES_DE_CACHE = 600;
