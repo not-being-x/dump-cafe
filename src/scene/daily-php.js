@@ -13,16 +13,30 @@ export function defiDuJour(defis, date) {
   return defis.find((defi) => defi.date === date) ?? null;
 }
 
-export function nouvellePartie(date, famille) {
-  return { date, famille, executions: 0, reussi: false, abandon: false };
+export const NIVEAUX = ['facile', 'moyen', 'difficile'];
+// Index = jour de la semaine (0 dimanche) : facile lundi et mardi, moyen du mercredi au vendredi, difficile le week-end.
+const NIVEAU_PAR_JOUR = ['difficile', 'facile', 'facile', 'moyen', 'moyen', 'moyen', 'difficile'];
+
+export function niveauDuJour(date) {
+  return NIVEAU_PAR_JOUR[new Date(`${date}T12:00:00Z`).getUTCDay()];
+}
+
+export function niveauDuDefi(defi) {
+  return defi.niveau ?? niveauDuJour(defi.date);
+}
+
+export function nouvellePartie(date, famille, modele) {
+  return { date, famille, modele, executions: 0, reussi: false, abandon: false };
 }
 
 // Une réussite d'une ancienne famille, le même jour, reste acquise pour la série, sans clore le nouveau défi.
 export function partiePourLeDefi(historique, defi, date) {
   const enregistree = historique[date];
-  if (enregistree?.famille === defi.famille) return enregistree;
+  const memeDefi = enregistree?.famille === defi.famille && (enregistree.modele === undefined || enregistree.modele === defi.modele);
+  if (memeDefi) return enregistree;
   const acquis = enregistree?.reussi === true || enregistree?.acquis === true;
-  return acquis ? { ...nouvellePartie(date, defi.famille), acquis: true } : nouvellePartie(date, defi.famille);
+  const neuve = nouvellePartie(date, defi.famille, defi.modele);
+  return acquis ? { ...neuve, acquis: true } : neuve;
 }
 
 const jourCompte = (partie) => partie?.reussi === true || partie?.acquis === true;
@@ -40,12 +54,11 @@ export function abandonner(partie) {
   return partieEstFinie(partie) ? partie : { ...partie, abandon: true };
 }
 
+// Sans JSON.parse : il réordonnerait les clés numériques, et deux valeurs différentes sembleraient identiques.
 export function valeurLisible(json) {
-  try {
-    return JSON.stringify(JSON.parse(json));
-  } catch {
-    return String(json);
-  }
+  return String(json)
+    .replace(/\\u([0-9a-f]{4})/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+    .replaceAll('\\/', '/');
 }
 
 function veille(date) {
@@ -67,7 +80,7 @@ export function serieEnCours(historique, aujourdHui) {
 
 export function texteDePartage(defi, partie, serie) {
   const score = partie.reussi ? `${partie.executions} exécution${partie.executions > 1 ? 's' : ''} ☕` : 'solution vue';
-  return `Daily PHP #${defi.numero} · ${defi.famille} · ${score} · série ${serie}\nhttps://var-dump.dev`;
+  return `Daily PHP #${defi.numero} · ${defi.famille} · ${niveauDuDefi(defi)} · ${score} · série ${serie}\nhttps://var-dump.dev`;
 }
 
 export function lireHistorique(valeur) {
@@ -80,6 +93,7 @@ export function lireHistorique(valeur) {
     const executions = Number.isInteger(partie.executions) ? Math.max(0, Math.min(EXECUTIONS_MAXIMALES_RETENUES, partie.executions)) : 0;
     historique[date] = { date, famille, executions, reussi: partie.reussi === true, abandon: partie.abandon === true };
     if (partie.acquis === true) historique[date].acquis = true;
+    if (typeof partie.modele === 'string' && /^[a-z0-9-]{1,40}$/.test(partie.modele)) historique[date].modele = partie.modele;
   }
   return historique;
 }

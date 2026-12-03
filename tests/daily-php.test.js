@@ -6,6 +6,9 @@ import {
   enregistrerExecution,
   lireBrouillon,
   lireHistorique,
+  niveauDuDefi,
+  niveauDuJour,
+  NIVEAUX,
   nouvellePartie,
   partieEstFinie,
   partiePourLeDefi,
@@ -37,14 +40,14 @@ describe('Daily PHP', () => {
     expect(partie).toMatchObject({ executions: 2, reussi: true });
     expect(partieEstFinie(partie)).toBe(true);
     expect(enregistrerExecution(partie, { reussis: 5, total: 5 })).toBe(partie);
-    expect(texteDePartage(defi, partie, 3)).toBe('Daily PHP #2 · fonction · 2 exécutions ☕ · série 3\nhttps://var-dump.dev');
+    expect(texteDePartage(defi, partie, 3)).toBe('Daily PHP #2 · fonction · moyen · 2 exécutions ☕ · série 3\nhttps://var-dump.dev');
   });
 
   it('finit sur un abandon, sans réussite', () => {
     const partie = abandonner(nouvellePartie('2026-12-04', 'bug'));
     expect(partie).toMatchObject({ abandon: true, reussi: false });
     expect(partieEstFinie(partie)).toBe(true);
-    expect(texteDePartage({ ...defi, famille: 'bug' }, partie, 0)).toContain('bug · solution vue');
+    expect(texteDePartage({ ...defi, famille: 'bug' }, partie, 0)).toContain('bug · moyen · solution vue');
   });
 
   it('repart d’une partie neuve si celle du jour était d’une autre famille (ancien « que va afficher »)', () => {
@@ -59,6 +62,23 @@ describe('Daily PHP', () => {
     expect(partiePourLeDefi(rate, defiDuPremier, '2026-12-01')).toEqual(nouvellePartie('2026-12-01', 'fonction'));
     const enCours = { '2026-12-01': { date: '2026-12-01', famille: 'fonction', executions: 2, reussi: false, abandon: false } };
     expect(partiePourLeDefi(enCours, defiDuPremier, '2026-12-01').executions).toBe(2);
+  });
+
+  it('repart à neuf si le défi du jour a changé de modèle, en gardant le jour acquis', () => {
+    const defiDuJourDit = { numero: 5, date: '2026-12-05', famille: 'fonction', modele: 'slug' };
+    const memeModele = { '2026-12-05': { date: '2026-12-05', famille: 'fonction', modele: 'slug', executions: 3, reussi: false, abandon: false } };
+    expect(partiePourLeDefi(memeModele, defiDuJourDit, '2026-12-05').executions).toBe(3);
+    const autreModele = { '2026-12-05': { date: '2026-12-05', famille: 'fonction', modele: 'aplatir', executions: 1, reussi: true, abandon: false } };
+    expect(partiePourLeDefi(autreModele, defiDuJourDit, '2026-12-05')).toEqual({ ...nouvellePartie('2026-12-05', 'fonction', 'slug'), acquis: true });
+    const ancienSansModele = { '2026-12-05': { date: '2026-12-05', famille: 'fonction', executions: 2, reussi: false, abandon: false } };
+    expect(partiePourLeDefi(ancienSansModele, defiDuJourDit, '2026-12-05').executions).toBe(2);
+  });
+
+  it('monte en difficulté dans la semaine : lundi et mardi faciles, mercredi à vendredi moyens, week-end difficile', () => {
+    const semaine = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'].map(niveauDuJour);
+    expect(semaine).toEqual(['facile', 'facile', 'moyen', 'moyen', 'moyen', 'difficile', 'difficile']);
+    expect(niveauDuDefi({ date: '2026-12-07', niveau: 'difficile' })).toBe('difficile');
+    expect(niveauDuDefi({ date: '2026-12-07' })).toBe('facile');
   });
 
   it('compte la série de jours réussis, anciennes parties « affiche » comprises', () => {
@@ -107,13 +127,27 @@ describe('défis générés', () => {
     });
   });
 
+  it('gardent les jours déjà publiés, puis suivent le niveau du jour', () => {
+    expect(donnees.defis.slice(0, 3).map((d) => d.modele)).toEqual(['anagrammes', 'bug-sort', 'plus-long-mot']);
+    for (const d of donnees.defis.slice(3)) expect(d.niveau).toBe(niveauDuJour(d.date));
+  });
+
   it('utilisent tous les modèles, chacun avec énoncé, code de départ, solution et 5 tests', () => {
-    expect(new Set(donnees.defis.map((d) => d.modele)).size).toBeGreaterThanOrEqual(30);
+    expect(new Set(donnees.defis.map((d) => d.modele)).size).toBeGreaterThanOrEqual(50);
     for (const d of donnees.defis) {
-      for (const ligne of d.depart.split('\n')) expect(ligne.length).toBeLessThanOrEqual(72);
+      for (const ligne of d.depart.split('\n')) expect(ligne.length).toBeLessThanOrEqual(80);
       expect(d.solution).toContain(`function ${d.fonction}(`);
       expect(d.tests).toHaveLength(5);
       for (const test of d.tests) expect(() => JSON.parse(test.attendu)).not.toThrow();
+    }
+  });
+});
+
+describe('modèles de défis', () => {
+  it('ont au moins 3 modèles par famille et par niveau', async () => {
+    const { MODELES_FONCTION, MODELES_BUG } = await import('../defis/modeles.mjs');
+    for (const modeles of [MODELES_FONCTION, MODELES_BUG]) {
+      for (const niveau of NIVEAUX) expect(modeles.filter((m) => m.niveau === niveau).length).toBeGreaterThanOrEqual(3);
     }
   });
 });

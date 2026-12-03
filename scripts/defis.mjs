@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { MODELES_BUG, MODELES_FONCTION } from '../defis/modeles.mjs';
+import { niveauDuJour } from '../src/scene/daily-php.js';
 import { lireLesResultats, programmeDeTest, resultatsBruts } from '../src/scene/tests-php.js';
 import { creerTirage, entierEntre } from '../src/scene/tirage.js';
 
@@ -12,8 +13,10 @@ const MARGE_MINIMALE_EN_JOURS = 60;
 const ESSAIS_PAR_JOUR = 20;
 const FAMILLES_EN_ALTERNANCE = ['fonction', 'bug'];
 const MODELES_PAR_FAMILLE = { fonction: MODELES_FONCTION, bug: MODELES_BUG };
-export const COLONNES_DE_L_ECRAN = 72;
-export const LIGNES_DE_CODE_MAXIMALES = 24;
+export const COLONNES_DE_L_ECRAN = 80;
+export const LIGNES_DE_CODE_MAXIMALES = 40;
+// Jours déjà publiés : recopiés tels quels, pour ne jamais changer un défi qu'un visiteur a pu jouer. À avancer à chaque release qui change le tirage.
+const DERNIER_JOUR_FIGE = '2026-12-03';
 
 function graineDeLaDate(date) {
   let empreinte = 2166136261;
@@ -72,19 +75,37 @@ function defiInteractif(modele, tirage, famille) {
 function defiDuJour(date, numero, modelePrecedent) {
   const tirage = creerTirage(graineDeLaDate(date));
   const famille = FAMILLES_EN_ALTERNANCE[(numero - 1) % FAMILLES_EN_ALTERNANCE.length];
-  const modeles = MODELES_PAR_FAMILLE[famille];
+  const niveau = niveauDuJour(date);
+  const modeles = MODELES_PAR_FAMILLE[famille].filter((modele) => modele.niveau === niveau);
   for (let essai = 0; essai < ESSAIS_PAR_JOUR; essai++) {
     const modele = modeles[entierEntre(tirage, 0, modeles.length - 1)];
     if (modele.id === modelePrecedent) continue;
-    return { numero, date, famille, modele: modele.id, ...defiInteractif(modele, tirage, famille) };
+    const consigne = modele.consigne ? { consigne: modele.consigne } : {};
+    return { numero, date, famille, niveau, modele: modele.id, ...consigne, ...defiInteractif(modele, tirage, famille) };
   }
   throw new Error(`aucun défi valable pour le ${date}`);
 }
 
+function defisFiges() {
+  try {
+    const { defis } = JSON.parse(readFileSync(FICHIER, 'utf8'));
+    const niveauDuModele = new Map([...MODELES_FONCTION, ...MODELES_BUG].map((modele) => [modele.id, modele.niveau]));
+    return new Map(
+      defis
+        .filter((defi) => defi.date <= DERNIER_JOUR_FIGE)
+        .map((defi) => [defi.date, { ...defi, niveau: defi.niveau ?? niveauDuModele.get(defi.modele) }]),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
 function genererLesDefis() {
+  const figes = defisFiges();
   const defis = [];
   for (let rang = 0; rang < NOMBRE_DE_JOURS; rang++) {
-    defis.push(defiDuJour(jourSuivant(PREMIER_JOUR, rang), rang + 1, defis.at(-1)?.modele));
+    const date = jourSuivant(PREMIER_JOUR, rang);
+    defis.push(figes.get(date) ?? defiDuJour(date, rang + 1, defis.at(-1)?.modele));
   }
   return `${JSON.stringify({ premierJour: PREMIER_JOUR, defis }, null, 2)}\n`;
 }

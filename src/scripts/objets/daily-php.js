@@ -5,6 +5,7 @@ import {
   enregistrerExecution,
   lireBrouillon,
   lireHistorique,
+  niveauDuDefi,
   LONGUEUR_MAXIMALE_DU_BROUILLON,
   partieEstFinie,
   partiePourLeDefi,
@@ -59,6 +60,7 @@ export function brancherLeDailyPhp(bouton, contenu) {
   const e = {
     numero: trouver('[data-numero]'),
     fichier: trouver('[data-fichier]'),
+    niveau: trouver('[data-niveau]'),
     serie: trouver('[data-serie]'),
     consigne: trouver('[data-consigne]'),
     enonce: trouver('[data-enonce]'),
@@ -94,6 +96,7 @@ export function brancherLeDailyPhp(bouton, contenu) {
     if (!defi || !partie) {
       e.numero.textContent = '';
       e.fichier.textContent = nomDuFichier(null);
+      e.niveau.textContent = '';
       e.consigne.textContent = 'pas de défi aujourd’hui.';
       for (const element of [e.enonce, e.executer, e.solution, e.resultat, e.fin]) element.hidden = true;
       return;
@@ -101,7 +104,9 @@ export function brancherLeDailyPhp(bouton, contenu) {
     const finie = partieEstFinie(partie);
     e.numero.textContent = `#${defi.numero}`;
     e.fichier.textContent = nomDuFichier(defi);
-    e.consigne.textContent = CONSIGNES[defi.famille] ?? '';
+    e.consigne.textContent = defi.consigne ?? CONSIGNES[defi.famille] ?? '';
+    e.niveau.textContent = niveauDuDefi(defi);
+    e.niveau.dataset.niveau = niveauDuDefi(defi);
     e.enonce.hidden = false;
     e.enonce.textContent = defi.enonce;
     editeur?.changerLectureSeule(!codeModifiable());

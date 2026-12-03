@@ -2,6 +2,18 @@
 
 L'avancement, du plus récent au plus ancien. Une entrée par étape terminée ou par séance importante : ce qui a été fait, ce qui reste, les problèmes rencontrés.
 
+## 03/12/2026 — 20 nouveaux modèles, difficulté dans la semaine
+
+**Fait**
+
+- Choix de Romain : PHP moderne avancé, pièges réels, mini-POO ; difficulté visible qui monte dans la semaine ; une vingtaine de modèles (décision 0021).
+- 20 modèles :
+  - 7 en PHP moderne : enum avec méthode et avec interface, callable `strtoupper(...)`, property hook, `private(set)`, `array_any` et `array_all`, `clone` avec propriétés ;
+  - 7 pièges : flottants, `DateTime` mutable, `array_merge`, `json_decode`, `in_array` souple, `usort` faussé par des flottants, modulo négatif ;
+  - 6 mini-POO : pile, panier, compte, `Argent`, `Countable`, `IteratorAggregate`.
+- Niveau pour les 50 modèles, badge dans l'IDE, niveau dans le partage. Jours déjà publiés gelés jusqu'au 03/12/2026, vérifiés identiques.
+- Vérifié dans le moteur WebAssembly (PHP 8.5.2), sous la CSP : 8 modèles, dont les fonctions de PHP 8.4 et 8.5, échouent avec le code de départ et réussissent avec la solution, sans violation.
+
 ## 03/12/2026 — Ligatures coupées, AniList, CSP
 
 **Fait**

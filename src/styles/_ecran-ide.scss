@@ -85,6 +85,29 @@ $ide-erreur: #f75464;
   border-bottom: 2px solid $ide-accent;
 }
 
+.ide__niveau {
+  padding: 0 8px;
+  border: 1px solid currentcolor;
+  border-radius: 10px;
+  font-size: 11px;
+
+  &:empty {
+    display: none;
+  }
+
+  &[data-niveau='facile'] {
+    color: $ide-succes;
+  }
+
+  &[data-niveau='moyen'] {
+    color: $ide-accent;
+  }
+
+  &[data-niveau='difficile'] {
+    color: $ide-erreur;
+  }
+}
+
 .ide__serie {
   flex: 1;
   color: $ide-discret;
