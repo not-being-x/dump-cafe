@@ -2,6 +2,14 @@
 
 Toutes les versions du projet. Généré par `npm run release:*` à partir des Conventional Commits.
 
+## [1.8.0] - 2026-12-03
+
+### Nouveautés
+
+- **php** : poser une Content-Security-Policy (ba64fbb)
+- **tableau** : afficher les séries AniList de notBeingX (c0231dd)
+- **laptop** : couper les ligatures de l'IDE (b83e254)
+
 ## [1.7.0] - 2026-12-01
 
 ### Nouveautés
