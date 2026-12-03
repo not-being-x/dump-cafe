@@ -37,6 +37,12 @@ Romain utilise déjà dans rp-one-piece : branches `dev`/`prod`, SemVer, CHANGEL
 - Premier déploiement : pas de `--link-dest` tant qu'aucune version n'est en ligne, et rien à restaurer en cas d'échec (une correction part dans la version suivante). Redéployer la version en ligne est refusé ; l'élagage des anciennes versions se fait par numéro de version, à part.
 - Pas de déploiement sans `SITE_URL` (ni vérification ni rollback possibles sinon).
 
+## Précision du 03/12/2026 : accès SSH
+
+- `restrict` sur la clé de déploiement est **impossible chez alwaysdata** : les clés se déclarent dans l'administration (pas de `~/.ssh/authorized_keys`), qui refuse toute option devant la clé.
+- Un utilisateur SSH dédié au déploiement n'est pas retenu : alwaysdata ne le cloisonne pas, il aurait les mêmes droits que le compte.
+- Retenu : Romain se connecte en SSH avec une clé (celle de son Mac, phrase de passe dans le trousseau), et la connexion SSH par mot de passe est coupée. La clé de la CI reste seulement dans l'environnement `production` de GitHub.
+
 ## Options écartées
 
 - Clone Git sur le serveur : le serveur aurait besoin de Node pour construire.
